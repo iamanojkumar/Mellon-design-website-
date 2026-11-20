@@ -81,12 +81,32 @@ export async function generateMetadata({
   if (!project) return {};
 
   const seo = resolveSeo(project);
+  // hreflang only for locales where this exact URL is a live page. Projects are
+  // written per locale and many exist in one market only (or carry a localised
+  // slug), so listing every locale would point search engines at 404s.
+  const live = await Promise.all(
+    enabledLocaleCodes.map(async (code) => {
+      if (code === locale) return code;
+      try {
+        const other = await getProject(code, project.slug);
+        return other && other.status === "published" && !other.noindex ? code : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  // The declared share-image size is only trustworthy when the share image is the hero.
+  const ogIsHero = !!project.heroImage && seo.ogImage === project.heroImage;
   return buildMetadata({
     locale,
     path: `/projects/${slug}`,
     title: seo.metaTitle,
     description: seo.metaDescription,
     ogImage: seo.ogImage,
+    ogImageWidth: ogIsHero ? (project.heroImageWidth ?? undefined) : undefined,
+    ogImageHeight: ogIsHero ? (project.heroImageHeight ?? undefined) : undefined,
+    ogImageAlt: ogIsHero ? (project.heroImageAlt ?? project.title) : project.title,
+    locales: live.filter((code): code is string => code !== null),
     ogType: ogTypeForSchema(project.schemaType),
     // A real hero earns the large card; without one the summary card is honest.
     twitterCard: project.heroImage ? "summary_large_image" : "summary",

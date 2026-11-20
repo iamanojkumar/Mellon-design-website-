@@ -1,7 +1,7 @@
 import type { Block } from "@/lib/blocks";
 import { getIndustries, getServices, getSiteContent } from "@/lib/content";
 import { getPublishedProjects } from "@/lib/projects";
-import { isGalleryService, projectImages } from "@/lib/project-gallery";
+import { isGalleryService, projectCardVideo, projectImages } from "@/lib/project-gallery";
 import { Container } from "@/components/ui/Container";
 import {
   ProjectsExplorer,
@@ -64,6 +64,7 @@ export async function ProjectCards({
       serviceName.get(project.service) ?? project.service
     }`,
     images: projectImages(project),
+    video: projectCardVideo(project),
   }));
 
   // Image-led services list as a masonry wall. Only in the service grouping:

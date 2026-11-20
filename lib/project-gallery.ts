@@ -77,3 +77,43 @@ export function projectImages(project: {
   }
   return images;
 }
+
+/** A project's loop video, as a masonry tile plays it. */
+export type CardVideo = {
+  src: string;
+  /** The frame shown before the video plays; the cover image when the video has none. */
+  poster: string | null;
+};
+
+function htmlAttribute(tag: string, name: string): string | null {
+  const match = new RegExp(`\\b${name}="([^"]*)"`, "i").exec(tag);
+  return match ? match[1].replace(/&amp;/g, "&") : null;
+}
+
+function playableUrl(url: string | null): string | null {
+  return url && (url.startsWith("https://") || url.startsWith("/")) ? url : null;
+}
+
+/**
+ * The first GIF-style loop video (`<video data-loop>`, see CLAUDE.md) in a
+ * project's body, or null. A project that has one is a "video card" in the
+ * masonry wall: the tile plays that video instead of showing a still. Read from
+ * the body so existing projects work without any extra field to fill in.
+ */
+export function projectCardVideo(project: {
+  content: string;
+  heroImage: string | null;
+}): CardVideo | null {
+  const videos = /<video\b([^>]*)>([\s\S]*?)<\/video>/gi;
+  for (let match = videos.exec(project.content); match; match = videos.exec(project.content)) {
+    const [, attributes, inner] = match;
+    if (!/\bdata-loop\b/i.test(attributes)) continue;
+    const src = playableUrl(
+      htmlAttribute(attributes, "src") ??
+        htmlAttribute(/<source\b[^>]*>/i.exec(inner)?.[0] ?? "", "src"),
+    );
+    if (!src) continue;
+    return { src, poster: playableUrl(htmlAttribute(attributes, "poster")) ?? project.heroImage };
+  }
+  return null;
+}

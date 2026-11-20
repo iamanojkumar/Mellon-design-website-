@@ -1,6 +1,6 @@
 import { getServices, getSiteContent } from "@/lib/content";
 import { getPublishedProjects, type Project } from "@/lib/projects";
-import { projectImages } from "@/lib/project-gallery";
+import { projectCardVideo, projectImages } from "@/lib/project-gallery";
 import { projectMatchesPage } from "@/lib/related-pick";
 import { Container } from "@/components/ui/Container";
 import { RevealGroup } from "@/components/motion/RevealGroup";
@@ -40,7 +40,12 @@ export async function MoreGalleryWork({ locale, project }: { locale: string; pro
             <MasonryCard
               key={match.id}
               locale={locale}
-              project={{ slug: match.slug, title: match.title, images: projectImages(match) }}
+              project={{
+                slug: match.slug,
+                title: match.title,
+                images: projectImages(match),
+                video: projectCardVideo(match),
+              }}
               labels={site.projectsPage.gallery}
             />
           ))}

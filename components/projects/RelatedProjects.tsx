@@ -1,6 +1,6 @@
 import { getIndustries, getServices, getSiteContent } from "@/lib/content";
 import { getPublishedProjects } from "@/lib/projects";
-import { isGalleryService, projectImages } from "@/lib/project-gallery";
+import { isGalleryService, projectCardVideo, projectImages } from "@/lib/project-gallery";
 import { getRelatedPicks } from "@/lib/related-work";
 import { orderRelated, projectMatchesPage } from "@/lib/related-pick";
 import { Container } from "@/components/ui/Container";
@@ -70,6 +70,7 @@ export async function RelatedProjects({
       serviceName.get(project.service) ?? project.service
     }`,
     images: projectImages(project),
+    video: projectCardVideo(project),
   }));
 
   return (

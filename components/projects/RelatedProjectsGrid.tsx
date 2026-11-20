@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/motion/HeroSequence";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { ProjectCard } from "@/components/blocks/ProjectCard";
 import { MASONRY_STEP } from "@/components/blocks/ProjectsExplorer";
-import type { GalleryImage } from "@/lib/project-gallery";
+import type { CardVideo, GalleryImage } from "@/lib/project-gallery";
 import { MasonryCard, type MasonryLabels } from "./MasonryCard";
 import cardStyles from "@/components/blocks/ProjectCards.module.css";
 import explorer from "@/components/blocks/ProjectsExplorer.module.css";
@@ -24,6 +24,8 @@ export type RelatedGridProject = {
   meta: string;
   /** Hero first, then the gallery — what a masonry tile shows. */
   images: GalleryImage[];
+  /** The project's loop video, when it has one: its masonry tile plays it. */
+  video: CardVideo | null;
 };
 
 /** Cards shown at first, and added by each "Show more" — same steps as the projects index. */

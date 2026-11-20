@@ -10,6 +10,14 @@ type BuildMetadataArgs = {
   title: string;
   description: string;
   ogImage?: string;
+  /**
+   * The share image's real size and description, when known (a project hero).
+   * Without them the default 500x500 / "Mellon" is declared, which is wrong for
+   * any other image and makes scrapers crop it or ignore the declared size.
+   */
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
   /** "article" for editorial pieces (case studies, posts); marketing pages stay "website". */
   ogType?: "website" | "article";
   /** Editorial pieces with a real hero earn the bigger card. */
@@ -34,6 +42,9 @@ export function buildMetadata({
   title,
   description,
   ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
   ogType = "website",
   twitterCard = "summary",
   noindex = false,
@@ -73,7 +84,14 @@ export function buildMetadata({
       description,
       url: canonical,
       siteName: "Mellon",
-      images: [{ url: image, width: 500, height: 500, alt: "Mellon" }],
+      images: [
+        {
+          url: image,
+          width: ogImageWidth ?? 500,
+          height: ogImageHeight ?? 500,
+          alt: ogImageAlt || "Mellon",
+        },
+      ],
       locale: locale.replace("-", "_"),
       alternateLocale: alternates
         .filter((alt) => alt.code !== locale)

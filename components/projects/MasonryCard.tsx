@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { GalleryImage } from "@/lib/project-gallery";
+import type { CardVideo, GalleryImage } from "@/lib/project-gallery";
 import { registerSlideshow } from "./slideshow";
+import { registerVideoTile } from "./videoQueue";
 import styles from "./Masonry.module.css";
 
 export type MasonryLabels = {
@@ -39,6 +40,11 @@ function easeInOutCubic(t: number) {
  * going "next" from the last image slides onto the copy and then quietly resets
  * to the real first, so the loop always moves forward instead of rewinding.
  *
+ * A project with a loop video (`project.video`) is a video card instead: the
+ * tile plays that video, one at a time across the page, through the queue in
+ * ./videoQueue.ts (first on-screen tile first; hovering a tile plays only that
+ * one). It shows its poster until then and for reduced motion.
+ *
  * The title is the link that names the card for keyboards and screen readers;
  * the image strip is a second, mouse-only link to the same page, hidden from
  * assistive tech so each card is announced once. The arrows and dots sit
@@ -50,11 +56,12 @@ export function MasonryCard({
   labels,
 }: {
   locale: string;
-  project: { slug: string; title: string; images: GalleryImage[] };
+  project: { slug: string; title: string; images: GalleryImage[]; video?: CardVideo | null };
   labels: MasonryLabels;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLAnchorElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const animating = useRef(false);
   const [current, setCurrent] = useState(0);
   // Images after the first load only once the tile is near the screen, and
@@ -65,7 +72,9 @@ export function MasonryCard({
   const count = images.length;
   const first = images[0];
   const ratio = first?.width && first?.height ? `${first.width} / ${first.height}` : FALLBACK_RATIO;
-  const multiple = count > 1;
+  const video = project.video ?? null;
+  // A video card is one moving tile, not a slider.
+  const multiple = count > 1 && !video;
 
   /** Eased scroll to slide `target` (0..count, where count is the copy of the first). */
   function slideTo(target: number): Promise<void> {
@@ -192,6 +201,47 @@ export function MasonryCard({
     };
   }, [multiple]);
 
+  // Video card: join the page-wide video queue. Hover (mouse) or keyboard focus
+  // plays this tile alone; touch has no hover, so it only takes part in the queue.
+  useEffect(() => {
+    const card = cardRef.current;
+    const element = videoRef.current;
+    if (!card || !element || !video) return;
+    element.muted = true; // React does not reliably render the muted attribute
+    const tile = registerVideoTile(card, element);
+    let hovering = false;
+    let focused = false;
+    const sync = () => tile.setHovered(hovering || focused);
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      hovering = true;
+      sync();
+    };
+    const onLeave = () => {
+      hovering = false;
+      sync();
+    };
+    const onFocusIn = () => {
+      focused = true;
+      sync();
+    };
+    const onFocusOut = () => {
+      focused = false;
+      sync();
+    };
+    card.addEventListener("pointerenter", onEnter);
+    card.addEventListener("pointerleave", onLeave);
+    card.addEventListener("focusin", onFocusIn);
+    card.addEventListener("focusout", onFocusOut);
+    return () => {
+      tile.unregister();
+      card.removeEventListener("pointerenter", onEnter);
+      card.removeEventListener("pointerleave", onLeave);
+      card.removeEventListener("focusin", onFocusIn);
+      card.removeEventListener("focusout", onFocusOut);
+    };
+  }, [video]);
+
   // The strip plus, for a slider, the copy of the first image at the end.
   const slides = multiple ? [...images, images[0]] : images;
 
@@ -217,22 +267,37 @@ export function MasonryCard({
               setCurrent(index % count);
             }}
           >
-            {slides.map((image, index) => (
-              // Plain <img>: project media is already AVIF from the admin
-              // pipeline (see ProjectCard), so next/image would re-encode it.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={index === count ? "loop-copy" : `${image.src}-${index}`}
+            {video ? (
+              <video
+                ref={videoRef}
                 className={styles.slide}
-                src={image.src}
-                alt=""
-                width={image.width ?? undefined}
-                height={image.height ?? undefined}
-                loading={index === 0 || !warm ? "lazy" : "eager"}
-                decoding="async"
+                src={video.src}
+                poster={video.poster ?? first?.src}
+                muted
+                playsInline
+                preload="none"
+                disablePictureInPicture
+                disableRemotePlayback
                 draggable={false}
               />
-            ))}
+            ) : (
+              slides.map((image, index) => (
+                // Plain <img>: project media is already AVIF from the admin
+                // pipeline (see ProjectCard), so next/image would re-encode it.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={index === count ? "loop-copy" : `${image.src}-${index}`}
+                  className={styles.slide}
+                  src={image.src}
+                  alt=""
+                  width={image.width ?? undefined}
+                  height={image.height ?? undefined}
+                  loading={index === 0 || !warm ? "lazy" : "eager"}
+                  decoding="async"
+                  draggable={false}
+                />
+              ))
+            )}
           </Link>
 
           {multiple && (

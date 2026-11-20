@@ -7,7 +7,7 @@ import { Cta } from "@/components/cta/Cta";
 import { FadeIn } from "@/components/motion/HeroSequence";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { MasonryCard, type MasonryLabels } from "@/components/projects/MasonryCard";
-import type { GalleryImage } from "@/lib/project-gallery";
+import type { CardVideo, GalleryImage } from "@/lib/project-gallery";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./ProjectsExplorer.module.css";
 import cardStyles from "./ProjectCards.module.css";
@@ -26,6 +26,8 @@ export type ExplorerProject = {
   meta: string;
   /** Hero first, then the gallery — what a masonry tile shows. */
   images: GalleryImage[];
+  /** The project's loop video, when it has one: its masonry tile plays it. */
+  video: CardVideo | null;
 };
 
 export type ExplorerGroup = {
