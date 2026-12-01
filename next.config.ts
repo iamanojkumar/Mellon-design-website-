@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         source,
         headers: MEDIA_RIGHTS_HEADERS,
       })),
+      // An app's raw editor files (public/apps/{slug}/) are only ever shown
+      // framed in /{locale}/apps/{slug}/editor; the details page is what gets indexed.
+      {
+        source: "/apps/:slug/:file(.*\\..*)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, noimageai" }],
+      },
     ];
   },
 };

@@ -49,6 +49,12 @@ One base token file defines the full palette/type/spacing scale. Per-market file
 
 One shared `ContactForm` component/validation schema used on every locale's contact page — locale only changes displayed copy/fields, never logic. Required fields (name, email, message) carry a red asterisk on their label; optional ones say "(optional)" in the label copy. Flow on submit (`actions.ts`, a server action): honeypot check → zod validation (schema built per-locale from `site.forms.contact.validation` copy) → `saveContactSubmission` (writes to Supabase via direct PostgREST call, `lib/submissions.ts`, using `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`) → best-effort `notifyNewSubmission` (POSTs to a Zoho Flow webhook, `lib/notify.ts`, `CONTACT_WEBHOOK_URL`). A failed Supabase write must surface as an error to the visitor; a failed notification must not (the enquiry is already safely stored). See `.env.example` for the required server-only env vars and `supabase/migrations/` for the table schema.
 
+**Subscribe forms (`components/subscribe-form/`, `lib/subscribers.ts`, `/api/subscribe`).** These are email-only sign-ups for upcoming apps. They are collect only: the address is stored and nothing is sent, so there's no webhook and no confirmation email. `handleSubscription` runs honeypot, then email check, then Turnstile (action `subscribe`), then a Supabase insert into `subscribers`. The table is unique on email + list (migration `20261201…`), so a repeat sign-up is silently ignored. Two front ends share that pipeline:
+- `SubscribeForm` is a reusable block for any page, like `ContactForm`, with copy in `site.forms.subscribe`.
+- `/api/subscribe` takes same-origin JSON for static apps that can't call a server action, such as `public/apps/dot-matrix-logo-animator/subscribe.js`, the block at the bottom of the app's control panel. The host page passes `?locale=` and `?sitekey=` in the iframe URL.
+
+A failed save shows an error, never a fake success.
+
 **The contact page leads with the assistant** (`components/assistant/ContactAssistant.tsx`): the same quick-chat conversation as the floating button (`useAssistantChat.ts` + `/api/assistant`, both surfaces share the hook), embedded at the site's content width, centered (`max-width: var(--content-max)`, same gutter as `Container`; no borders, radius, shadow or section tint) with no intro column (the card's heading is the page `h1` and its intro is the contact block's `headline`/`subhead`, written to work above both the chat and the form; the direct email address sits in the card footer). It has its own larger type scale in `ContactAssistant.module.css`. In the chat view the card is exactly the screen below the sticky header (the component measures the header into `--header-h`; minimum 34rem), so only the log scrolls; the log takes over the wheel (`data-lenis-prevent`) only while it overflows and chains to the page at its ends, which is what avoids a page-scroll / chat-scroll conflict. The form view is its natural height. At the end of the chat it shows `ContactForm` (`wide`: four columns on a wide screen, two on a tablet, one on a phone, inside a 64rem cap; the message box takes the full form width and is tall) pre-filled for the visitor to check and send; "Prefer to fill in the form yourself?" swaps to the plain form at any point, and if the assistant cannot answer at all the page opens on the form. The floating button is hidden on the contact page. Copy is `site.assistant` (`contactUseForm` added to en-US; other locales inherit it).
 
 ### Motion system (`components/motion/`, `lib/motion-settings.ts`)
@@ -64,7 +70,7 @@ One shared `ContactForm` component/validation schema used on every locale's cont
 
 ### Route groups and landing pages (`app/[locale]/(site)/`, `app/[locale]/(landing-pages)/`, `lib/landing-pages.ts`)
 
-`app/[locale]/layout.tsx` owns only `<html>`/`<body>`, fonts, head tags and the motion effects. Header/footer/`<main>` live one level down, in three route groups (which add nothing to the URL): `(site)` holds every marketing route and renders the site header/footer; `(landing-pages)` renders its own minimal header/footer (`components/landing/`); `(legal)` (currently just `privacy`) reuses that minimal chrome so the site and landing pages can link *to* a legal page but it links to nothing else. New marketing routes go in `(site)`; new legal pages go in `(legal)`.
+`app/[locale]/layout.tsx` owns only `<html>`/`<body>`, fonts, head tags and the motion effects. Header/footer/`<main>` live one level down, in route groups (which add nothing to the URL; `(fullscreen)` holds chrome-free pages such as a running app, see Mellon Apps below): `(site)` holds every marketing route and renders the site header/footer; `(landing-pages)` renders its own minimal header/footer (`components/landing/`); `(legal)` (currently just `privacy`) reuses that minimal chrome so the site and landing pages can link *to* a legal page but it links to nothing else. New marketing routes go in `(site)`; new legal pages go in `(legal)`.
 
 Landing pages are lead-magnet / search-traffic pages at `/{locale}/{slug}`. **Nothing on the site links to them** — they're reached from search results and campaigns only, so never add them to nav, footer, or a listing; the sitemap is how they're discovered. Unlike core pages, each exists only in the locales listed for it in `lib/landing-pages.ts` — others 404 (per-page `generateStaticParams` + `dynamicParams = false`), and that same list limits the page's hreflang (`buildMetadata({ locales })`) and sitemap entries. `indexable: false` makes a page `noindex` and drops it from the sitemap. Start a new one by copying `_template/`; see the README in the group folder.
 
@@ -115,6 +121,25 @@ Blog media: the editor inserts images (alt text or "decorative" required), GIFs,
 ### Company pages (`app/[locale]/(site)/about/[slug]/`, `lib/company-pages.ts`)
 
 Brand and trust pages (how Mellon uses AI, process, security; ownership etc. later) live under `/{locale}/about/{slug}` as a group, with About as the hub. Each is a normal `PageDoc` (`content/en-US/pages/about-<slug>.json`, page key `about-<slug>`) registered in `lib/company-pages.ts`, which lists the locales it exists in (others 404) and a `draft` flag. A `draft` page is `noindex`, left out of the sitemap, 404s on production deploys (visible in dev and previews), and is not linked from anywhere. Flipping `draft` to `false` publishes it: the About hub (`pageLinks` block) and the service pages ("How we use AI" link) start linking to it. Draft copy marks every fact the owner must supply as `[Confirm: …]`; remove all markers before publishing. Adding a page = a JSON file, a registry entry, an entry in `lib/company-pages.ts`.
+
+### Mellon Apps (`lib/apps.ts`, `content/apps.json`, `app/[locale]/(site)/apps/`, `app/[locale]/(fullscreen)/`)
+
+Small browser apps Mellon designs. There are three routes:
+- `/{locale}/apps` is the card index.
+- `/{locale}/apps/{slug}` is the SEO details page, with a "Try" button.
+- `/{locale}/apps/{slug}/editor` is the app itself, full screen. It lives in the `(fullscreen)` route group, so it has no site header, footer or chat widget.
+
+The index and details pages use the normal site chrome. The footer links to the index ("Apps", after "Shop", in each locale's `site.json`).
+
+**Shared, not translated.** The copy is English and lives once in `content/apps.json`, not per locale. The pages are served in every locale so visitors keep their own chrome, but every locale declares the `en-US` URL canonical (`APPS_CANONICAL_LOCALE`) with only that in hreflang. Only those URLs are in the sitemap, and the `/editor` page is `noindex`.
+
+**What an app is:**
+- its static editor files in `public/apps/{slug}/` (served `noindex`, framed by `components/apps/AppFrame.tsx`)
+- sample loops and posters in `public/media/apps/{slug}/`
+- images in `public/images/apps/`
+- a JSON entry in `content/apps.json`
+
+**Sample videos** are silent H.264 MP4s trimmed to the exact loop length, 30 fps, at display size (`-c:v libx264 -preset slow -crf 25 -tune animation -movflags +faststart -an`), plus a WebP poster. They play through `components/apps/LoopVideo.tsx`: loaded only near the screen, playing only while visible, with a pause button, and on the poster under reduced motion. The details page hero is a full-bleed `components/apps/VideoMarquee.tsx`. It drifts and loops continuously; unlike the project gallery marquee, hover, focus, wheel, swipe and drag never stop it, and it can't be scrolled by hand, because its pace times the videos. Only its pause button stops it. Only the tile nearest the middle of the screen plays, once, and play passes along as the row moves. The rest of the details page reuses `PageHero`/`Process`/`ClosingCta` and adds WebApplication, FAQPage and breadcrumb JSON-LD.
 
 ### Static generation pattern
 

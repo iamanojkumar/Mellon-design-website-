@@ -47,16 +47,29 @@
             "href": "/industries"
           },
           {
-            "label": "Blog",
-            "href": "/blog"
-          },
-          {
-            "label": "Tienda",
-            "href": "https://shop.mellon.design/"
+            "label": "Proyectos",
+            "href": "/projects"
           },
           {
             "label": "Contacto",
             "href": "/contact"
+          }
+        ]
+      },
+      {
+        "heading": "Recursos",
+        "links": [
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Aplicaciones",
+            "href": "/apps"
+          },
+          {
+            "label": "Tienda",
+            "href": "https://shop.mellon.design/"
           }
         ]
       }
@@ -167,6 +180,19 @@
     "home": "Volver al inicio"
   },
   "forms": {
+    "subscribe": {
+      "heading": "Suscríbete",
+      "subtext": "Sé de los primeros en probar nuestras próximas aplicaciones. Tenemos algo para todos.",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@empresa.com",
+      "submitLabel": "Suscribirme",
+      "sending": "Suscribiendo…",
+      "successMessage": "Ya estás en la lista. Te escribiremos cuando haya una aplicación nueva.",
+      "invalidEmail": "Introduce un correo electrónico válido.",
+      "genericError": "No se ha podido enviar. Inténtalo de nuevo.",
+      "privacyNote": "Solo usaremos tu correo para avisarte de nuevas aplicaciones. Consulta nuestra",
+      "privacyLink": "Política de privacidad"
+    },
     "contact": {
       "successMessage": "Gracias: tu mensaje ha llegado. Te responderemos en un día laborable.",
       "submitLabel": "Enviar mensaje",

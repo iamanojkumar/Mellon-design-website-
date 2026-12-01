@@ -4,7 +4,7 @@ Status: en-US build scaffolded (Home, Services x13, Industries x16, About, Conta
 
 ## 1. What this is
 
-A static, SEO-optimized, high-performance marketing website for Mellon. No product/app, no user accounts, no e-commerce — purely informational/brand pages.
+A static, SEO-optimized, high-performance marketing website for Mellon. No product/app (beyond the small browser tools at /apps, §13), no user accounts, no e-commerce — purely informational/brand pages.
 
 **Pages (initial set):**
 - Home
@@ -242,3 +242,24 @@ Goal order: **traffic → engagement → conversion.** Detail and keyword data l
 - Rollout is phased: core pages first, then a five-spoke pilot under UI/UX Design, then Search Console data (8–12 weeks) decides whether to scale.
 - Add **Web Design** as a core service; reclassify End-to-End Design as an engagement model; group services into four categories.
 - Pricing is internal and never advertised. The pricing analysis lives outside version control (this repo is public).
+
+## 13. Mellon Apps: /apps (added 2026-12-01)
+
+Small, single-purpose browser apps Mellon designs ("lightweight apps for simple use cases"), on the
+main domain. A subdomain (apps.mellon.design) was considered and dropped the same day. What's decided:
+
+- **Three routes:**
+  - `/{locale}/apps` is the card index.
+  - `/{locale}/apps/{slug}` is the SEO details page.
+  - `/{locale}/apps/{slug}/editor` runs the app full screen.
+
+  The index and details pages use the normal site header and footer. The app page has neither. The footer links to the index.
+- **Shared English copy, one indexed URL.** The pages are served in every locale but not translated
+  (`content/apps.json`). Every locale's version declares the `en-US` URL canonical, and only those
+  URLs are in the sitemap. The full-screen app page is `noindex`. Translating them later is a new
+  decision, and would need the demand rule.
+- **An app is static files plus copy.** The editor goes in `public/apps/{slug}/`, framed. Sample loops go
+  in `public/media/apps/{slug}/`. Apps run entirely in the visitor's browser: no backend, no accounts,
+  nothing uploaded.
+- **First app:** Dot Matrix Logo Animator (`/apps/dot-matrix-logo-animator`, renamed from "Logo Wave" before launch for search), a dot matrix logo animation maker with MP4 export. Target phrase: "logo
+  animation maker" / "dot matrix logo animation". Search volume is not checked.

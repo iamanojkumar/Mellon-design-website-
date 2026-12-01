@@ -7,6 +7,7 @@ import { getPublishedPosts } from "@/lib/posts";
 import { getPublishedLandingPages } from "@/lib/landing-db";
 import { defaultLocale, enabledLocales } from "@/lib/locale";
 import { getSiteUrl } from "@/lib/env";
+import { APPS_CANONICAL_LOCALE, apps } from "@/lib/apps";
 
 /**
  * Project URLs come from Supabase, so this file is no longer purely a function
@@ -160,6 +161,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(post.updatedAt),
       });
     }
+  }
+
+  // Apps: shared English copy served in every locale, but only the canonical
+  // locale's URLs are listed (the others declare it canonical). The full-screen
+  // editors (/editor) are noindex and left out. See lib/apps.ts.
+  entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps`, lastModified: new Date() });
+  for (const app of apps) {
+    entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps/${app.slug}`, lastModified: new Date() });
   }
 
   return entries;

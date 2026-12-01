@@ -1,0 +1,344 @@
+/* Mellon Apps: the /apps index, an app's details page, and the full-screen app. */
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+/* Same tint as the site's grey bands (HomeBlocks .greyBand). */
+.tinted {
+  background: var(--color-paper-tint);
+}
+
+.sectionHeading {
+  font-size: clamp(var(--fs-600), 3.4vw, var(--fs-700));
+  margin-bottom: var(--space-sm);
+  max-width: 24ch;
+}
+
+.sectionBody {
+  font-size: var(--fs-300);
+  color: var(--color-fg-muted);
+  max-width: 60ch;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  color: var(--color-teal);
+  margin-bottom: var(--space-sm);
+}
+
+/* ---- Index cards ------------------------------------------------------- */
+
+.grid {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+}
+
+.cardMedia {
+  border-radius: var(--radius-md);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+}
+
+.cardTitle {
+  font-size: var(--fs-500);
+}
+
+/* The title link covers the whole card; the video's pause button stacks above it. */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.cardSummary {
+  color: var(--color-fg-muted);
+}
+
+.cardAction {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  color: var(--color-teal);
+}
+
+.card:hover .cardAction {
+  text-decoration: underline;
+}
+
+/* ---- Loop videos ------------------------------------------------------- */
+
+.loop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #12331d;
+}
+
+.loop video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loopToggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---- Details page ------------------------------------------------------ */
+
+.hero {
+  padding-block: var(--space-2xl) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  background: #f9fdee;
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.heroMarquee {
+  margin-top: var(--space-xl);
+}
+
+.hero .note {
+  margin-top: var(--space-sm);
+}
+
+.headline {
+  font-size: clamp(var(--fs-700), 4.4vw, var(--fs-800));
+  width: 100%;
+  max-width: 18ch;
+}
+
+.intro {
+  font-size: var(--fs-400);
+  font-weight: 300;
+  color: var(--color-fg-muted);
+  max-width: 56ch;
+}
+
+.heroCta {
+  display: inline-block;
+  margin-top: var(--space-lg);
+}
+
+.features {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Dividers drawn on the items themselves (see CLAUDE.md, RevealGroup). */
+.feature {
+  padding: var(--space-md) var(--space-md) var(--space-lg) 0;
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+.featureTitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  font-weight: 600;
+  margin-bottom: var(--space-2xs);
+}
+
+.featureBody {
+  color: var(--color-fg-muted);
+  max-width: 44ch;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+}
+
+.editorImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.gallery {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+/* Each item grows by its aspect ratio (inline style), so the row shares one height. */
+.gallery > li {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+/* Phones: the landscape loop full width on top, square and portrait below. */
+@media (max-width: 699px) {
+  .gallery {
+    flex-wrap: wrap;
+  }
+
+  .gallery > li {
+    flex-basis: calc(50% - var(--space-md) / 2);
+  }
+
+  .gallery > li:nth-child(2) {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+.galleryItem {
+  margin: 0;
+}
+
+.caption {
+  margin-top: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-100);
+  color: var(--color-fg-muted);
+}
+
+.note {
+  margin-top: var(--space-md);
+  font-size: var(--fs-100);
+  color: var(--color-fg-muted);
+}
+
+.twoCol {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 900px) {
+  .twoCol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.faq {
+  margin-top: var(--space-lg);
+  max-width: 52rem;
+}
+
+.faqItem {
+  box-shadow: inset 0 -1px 0 var(--color-border);
+}
+
+.faqItem summary {
+  cursor: pointer;
+  padding-block: var(--space-md);
+  font-size: var(--fs-300);
+  font-weight: 500;
+}
+
+.faqItem p {
+  padding-bottom: var(--space-md);
+  color: var(--color-fg-muted);
+  max-width: 60ch;
+}
+
+/* ---- Full-screen app --------------------------------------------------- */
+
+.fullscreen {
+  background: #0e0e0e;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
+  background: #0e0e0e;
+}

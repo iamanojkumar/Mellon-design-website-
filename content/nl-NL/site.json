@@ -47,16 +47,29 @@
             "href": "/industries"
           },
           {
-            "label": "Blog",
-            "href": "/blog"
-          },
-          {
-            "label": "Shop",
-            "href": "https://shop.mellon.design/"
+            "label": "Projecten",
+            "href": "/projects"
           },
           {
             "label": "Contact",
             "href": "/contact"
+          }
+        ]
+      },
+      {
+        "heading": "Bronnen",
+        "links": [
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Apps",
+            "href": "/apps"
+          },
+          {
+            "label": "Shop",
+            "href": "https://shop.mellon.design/"
           }
         ]
       }
@@ -167,6 +180,19 @@
     "home": "Terug naar home"
   },
   "forms": {
+    "subscribe": {
+      "heading": "Abonneren",
+      "subtext": "Probeer onze nieuwe apps als eerste. Er is voor ieder wat wils.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "jij@bedrijf.nl",
+      "submitLabel": "Abonneren",
+      "sending": "Bezig met abonneren…",
+      "successMessage": "Je staat op de lijst. We mailen je zodra er een nieuwe app klaar is.",
+      "invalidEmail": "Vul een geldig e-mailadres in.",
+      "genericError": "Dat is niet gelukt. Probeer het opnieuw.",
+      "privacyNote": "We gebruiken je e-mailadres alleen om je over nieuwe apps te vertellen. Zie ons",
+      "privacyLink": "Privacybeleid"
+    },
     "contact": {
       "successMessage": "Bedankt, je bericht is binnen. We reageren binnen één werkdag.",
       "submitLabel": "Bericht versturen",

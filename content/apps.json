@@ -1,0 +1,216 @@
+{
+  "hub": {
+    "metaTitle": "Lightweight web apps for simple jobs — Mellon",
+    "metaDescription": "Small browser apps designed by Mellon. Each one does a single job and runs in your browser, with nothing to install and no account to create.",
+    "breadcrumb": "Apps",
+    "eyebrow": "Apps",
+    "headline": "Lightweight apps for simple jobs.",
+    "subhead": "We design lightweight web apps for simple use cases. Each one does a single job and runs in your browser — nothing to install, no account to create.",
+    "listHeading": "Available now.",
+    "viewLabel": "View app"
+  },
+  "apps": [
+    {
+      "slug": "dot-matrix-logo-animator",
+      "name": "Dot Matrix Logo Animator",
+      "applicationCategory": "DesignApplication",
+      "editorSrc": "/apps/dot-matrix-logo-animator/index.html",
+      "appMetaTitle": "Dot Matrix Logo Animator editor — Mellon",
+      "frameTitle": "Dot Matrix Logo Animator editor",
+      "meta": {
+        "title": "Dot Matrix Logo Animator: animated logo maker — Mellon",
+        "description": "Turn your logo into an animated dot matrix in your browser. Choose dots, letters or numbers, set the colors and sweep, and export a five-second MP4 loop.",
+        "ogImage": "/images/apps/dot-matrix-logo-animator-og.jpg",
+        "ogImageWidth": 1200,
+        "ogImageHeight": 630,
+        "ogImageAlt": "The Mellon logo drawn in green dots with a bright wave of light crossing it."
+      },
+      "card": {
+        "summary": "Turn a logo into an animated dot matrix and export it as an MP4 loop.",
+        "video": {
+          "src": "/media/apps/dot-matrix-logo-animator/mellon-square-720.mp4",
+          "poster": "/media/apps/dot-matrix-logo-animator/mellon-square-720.webp",
+          "width": 720,
+          "height": 720,
+          "alt": "The Mellon logo drawn in green dots on a dark green background, with a bright green wave of light passing across it."
+        }
+      },
+      "hero": {
+        "eyebrow": "Animated logo maker",
+        "headline": "A dot matrix logo animator for your browser.",
+        "intro": "Dot Matrix Logo Animator is an animated logo maker that redraws your logo as a grid of dots, letters or numbers and sends a band of light across it. Set the colors and the sweep, then export a five-second MP4 that loops cleanly — for a website header, a slide or a social post. It runs in your browser, with nothing to install.",
+        "tryLabel": "Animate your logo",
+        "marquee": {
+          "label": "Dot matrix logo animation samples",
+          "note": "Third-party logos are shown only as examples of the effect and belong to their owners.",
+          "items": [
+            {
+              "src": "/media/apps/dot-matrix-logo-animator/mellon-square-720.mp4",
+              "poster": "/media/apps/dot-matrix-logo-animator/mellon-square-720.webp",
+              "width": 720,
+              "height": 720,
+              "alt": "The Mellon logo drawn in green dots on a dark green background, with a bright green wave of light passing across it."
+            },
+            {
+              "src": "/media/apps/dot-matrix-logo-animator/chatgpt-square-720.mp4",
+              "poster": "/media/apps/dot-matrix-logo-animator/chatgpt-square-720.webp",
+              "width": 720,
+              "height": 720,
+              "alt": "The ChatGPT logo drawn in pale violet dots on a light pink background as a wave of light crosses it."
+            },
+            {
+              "src": "/media/apps/dot-matrix-logo-animator/github-square-720.mp4",
+              "poster": "/media/apps/dot-matrix-logo-animator/github-square-720.webp",
+              "width": 720,
+              "height": 720,
+              "alt": "The GitHub logo drawn in purple dots on a dark indigo background, with a band of light sweeping across it."
+            },
+            {
+              "src": "/media/apps/dot-matrix-logo-animator/meta-square-720.mp4",
+              "poster": "/media/apps/dot-matrix-logo-animator/meta-square-720.webp",
+              "width": 720,
+              "height": 720,
+              "alt": "The Meta logo drawn in teal dots on a dark blue-green background, with a wave of light crossing it."
+            },
+            {
+              "src": "/media/apps/dot-matrix-logo-animator/microsoft-square-720.mp4",
+              "poster": "/media/apps/dot-matrix-logo-animator/microsoft-square-720.webp",
+              "width": 720,
+              "height": 720,
+              "alt": "The four squares of the Microsoft logo drawn in warm orange dots on a near-black background, with a band of light sweeping across them."
+            }
+          ]
+        }
+      },
+      "steps": {
+        "eyebrow": "How it works",
+        "headline": "Animate your logo in four steps.",
+        "body": "No timeline and no keyframes. Every setting is a slider, a menu or a color picker, and you see the result in the preview.",
+        "steps": [
+          {
+            "title": "Add your logo",
+            "body": "Start from a built-in logo or upload your own image, up to 3 MB. The animator turns it into a silhouette for you."
+          },
+          {
+            "title": "Choose the marks",
+            "body": "Draw the logo in dots, letters, numbers, or a short line of your own text repeated across the shape."
+          },
+          {
+            "title": "Set the colors and the sweep",
+            "body": "Shuffle preset palettes, use your logo's own colors, or pick each color by hand. Then choose a wave, ripple, arc or S-curve for the light."
+          },
+          {
+            "title": "Export the MP4",
+            "body": "Save one full loop, five seconds long, as a square, landscape or portrait video."
+          }
+        ]
+      },
+      "features": {
+        "heading": "What you can change.",
+        "items": [
+          {
+            "title": "Marks",
+            "body": "Dots, letters, numbers or your own text, with an optical weight slider to make the grid lighter or heavier."
+          },
+          {
+            "title": "Color",
+            "body": "Preset palettes in one click, your logo's own colors, or custom background, mark and wave colors."
+          },
+          {
+            "title": "Glow",
+            "body": "An optional glow around the lit marks, with its own amount and radius."
+          },
+          {
+            "title": "Sweep",
+            "body": "Four shapes — wave, ripple, arc and S-curve — with band width, curvature and highlight strength."
+          },
+          {
+            "title": "Motion",
+            "body": "Mark drift and mark swell add movement inside the grid itself. Playback speed and a scrubber let you check any moment of the loop."
+          },
+          {
+            "title": "Export",
+            "body": "MP4 at 1080 × 1080 for feeds, 1920 × 1080 for sites and slides, or 1080 × 1920 for stories and reels."
+          }
+        ]
+      },
+      "editor": {
+        "heading": "One screen, one panel.",
+        "body": "The preview fills the screen and every control sits in one panel: Logo, Appearance, Sweep, Playback and Video export. Open a section, change a setting, and watch the animation change with it.",
+        "image": "/images/apps/dot-matrix-logo-animator-editor.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": "The Dot Matrix Logo Animator editor: the Mellon logo in grey dots with a white wave of light on the left, and the control panel with Logo, Appearance, Sweep, Playback and Video export sections on the right."
+      },
+      "gallery": {
+        "heading": "One logo animation, three formats.",
+        "intro": "The same Mellon loop exported square for feeds, landscape for sites and slides, and portrait for stories and reels.",
+        "items": [
+          {
+            "src": "/media/apps/dot-matrix-logo-animator/mellon-square-720.mp4",
+            "poster": "/media/apps/dot-matrix-logo-animator/mellon-square-720.webp",
+            "width": 720,
+            "height": 720,
+            "caption": "1:1 square · 1080 × 1080",
+            "alt": "The Mellon logo drawn in green dots on a dark green background, with a bright green wave of light passing across it."
+          },
+          {
+            "src": "/media/apps/dot-matrix-logo-animator/hero-1280x720.mp4",
+            "poster": "/media/apps/dot-matrix-logo-animator/hero-1280x720.webp",
+            "width": 1280,
+            "height": 720,
+            "caption": "16:9 landscape · 1920 × 1080",
+            "alt": "The Mellon logo in green dots in a wide 16:9 frame, with a bright green wave of light passing across it."
+          },
+          {
+            "src": "/media/apps/dot-matrix-logo-animator/mellon-portrait-540x960.mp4",
+            "poster": "/media/apps/dot-matrix-logo-animator/mellon-portrait-540x960.webp",
+            "width": 540,
+            "height": 960,
+            "caption": "9:16 portrait · 1080 × 1920",
+            "alt": "The Mellon logo in green dots in a tall 9:16 frame, with a wave of light crossing it."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Getting a clean result from your own logo.",
+          "body": "Upload any image your browser can open, up to 3 MB, at any pixel size. A transparent PNG, or a logo on a plain, contrasting background, gives the cleanest silhouette. Keep the whole logo in frame, and prefer thick strokes: fine detail gets lost in the dot grid."
+        },
+        {
+          "heading": "Your logo stays on your device.",
+          "body": "The image you upload is processed in your browser. It isn't sent to Mellon or stored anywhere, and there's nothing to install."
+        }
+      ],
+      "faq": {
+        "heading": "Dot matrix logo animation questions.",
+        "items": [
+          {
+            "q": "Do I need to install anything or sign up?",
+            "a": "No. The animator runs in your web browser. Open it and start — there's no account."
+          },
+          {
+            "q": "Is my logo uploaded to Mellon?",
+            "a": "No. The image is processed in your browser and isn't sent to us or stored anywhere."
+          },
+          {
+            "q": "What kind of image works best?",
+            "a": "Any image your browser can open, up to 3 MB. A transparent PNG, or a logo on a plain, contrasting background, converts most cleanly. Keep the whole logo in frame and use thick strokes."
+          },
+          {
+            "q": "What does the export include?",
+            "a": "One full loop as an MP4 with no sound: five seconds at normal speed, at 1080 × 1080, 1920 × 1080 or 1080 × 1920."
+          },
+          {
+            "q": "Why didn't my MP4 save?",
+            "a": "Recording uses your browser's own video encoder, and not every browser can record MP4. If the export doesn't start, try another up-to-date browser."
+          }
+        ]
+      },
+      "closing": {
+        "headline": "Animate your own logo.",
+        "body": "Upload your logo, pick the marks and colors, and export a five-second loop. Nothing to install."
+      }
+    }
+  ]
+}

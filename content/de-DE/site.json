@@ -47,16 +47,29 @@
             "href": "/industries"
           },
           {
-            "label": "Blog",
-            "href": "/blog"
-          },
-          {
-            "label": "Shop",
-            "href": "https://shop.mellon.design/"
+            "label": "Projekte",
+            "href": "/projects"
           },
           {
             "label": "Kontakt",
             "href": "/contact"
+          }
+        ]
+      },
+      {
+        "heading": "Ressourcen",
+        "links": [
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Apps",
+            "href": "/apps"
+          },
+          {
+            "label": "Shop",
+            "href": "https://shop.mellon.design/"
           }
         ]
       }
@@ -167,6 +180,19 @@
     "home": "Zurück zur Startseite"
   },
   "forms": {
+    "subscribe": {
+      "heading": "Abonnieren",
+      "subtext": "Probieren Sie unsere kommenden Apps als Erste aus. Für jeden ist etwas dabei.",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "sie@firma.de",
+      "submitLabel": "Abonnieren",
+      "sending": "Wird abonniert…",
+      "successMessage": "Sie stehen auf der Liste. Wir schreiben Ihnen, sobald eine neue App fertig ist.",
+      "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+      "privacyNote": "Wir nutzen Ihre E-Mail-Adresse nur, um Sie über neue Apps zu informieren. Siehe unsere",
+      "privacyLink": "Datenschutzerklärung"
+    },
     "contact": {
       "successMessage": "Danke – Ihre Nachricht ist bei uns angekommen. Wir antworten innerhalb eines Werktags.",
       "submitLabel": "Nachricht senden",

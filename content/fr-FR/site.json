@@ -47,16 +47,29 @@
             "href": "/industries"
           },
           {
-            "label": "Blog",
-            "href": "/blog"
-          },
-          {
-            "label": "Boutique",
-            "href": "https://shop.mellon.design/"
+            "label": "Projets",
+            "href": "/projects"
           },
           {
             "label": "Contact",
             "href": "/contact"
+          }
+        ]
+      },
+      {
+        "heading": "Ressources",
+        "links": [
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Applications",
+            "href": "/apps"
+          },
+          {
+            "label": "Boutique",
+            "href": "https://shop.mellon.design/"
           }
         ]
       }
@@ -167,6 +180,19 @@
     "home": "Retour à l'accueil"
   },
   "forms": {
+    "subscribe": {
+      "heading": "S’abonner",
+      "subtext": "Soyez parmi les premiers à essayer nos prochaines applications. Il y en a pour tous.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "vous@entreprise.fr",
+      "submitLabel": "S’abonner",
+      "sending": "Abonnement…",
+      "successMessage": "Vous êtes inscrit. Nous vous écrirons dès qu’une nouvelle application sera prête.",
+      "invalidEmail": "Saisissez une adresse e-mail valide.",
+      "genericError": "L’envoi n’a pas abouti. Veuillez réessayer.",
+      "privacyNote": "Nous utiliserons votre e-mail uniquement pour vous informer des nouvelles applications. Voir notre",
+      "privacyLink": "Politique de confidentialité"
+    },
     "contact": {
       "successMessage": "Merci, votre message nous est bien parvenu. Nous vous répondrons sous un jour ouvré.",
       "submitLabel": "Envoyer le message",

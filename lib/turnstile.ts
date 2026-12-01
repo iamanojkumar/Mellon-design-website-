@@ -17,7 +17,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-export type TurnstileAction = "contact" | "assistant";
+export type TurnstileAction = "contact" | "assistant" | "subscribe";
 
 export function clientIp(headers: Headers): string | undefined {
   return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined;
