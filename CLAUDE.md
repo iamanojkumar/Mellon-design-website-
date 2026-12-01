@@ -43,6 +43,8 @@ One base token file defines the full palette/type/spacing scale. Per-market file
 
 ### SEO (`lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`)
 
+**Sitemap `lastmod` (`content/lastmod.json`, `scripts/content-dates.mjs`).** Every sitemap date is the page's real last change, never `new Date()` (an always-"now" lastmod teaches Google to ignore it). Supabase pages (projects, posts, admin landing pages) use their `updated_at`; the projects index also follows its newest project. Repo pages (core pages, services, industries, about pages, code landing pages, apps) use `content/lastmod.json`: a content hash and date per page, kept by `scripts/content-dates.mjs`, which runs before `dev` and `build` (`npm run content-dates` by hand). An unchanged hash keeps its date; a changed one gets the current time. **Commit `content/lastmod.json` together with any content change**, or each Vercel build re-dates the page to that deploy (the build log warns). `--seed` rebuilds every date from git history (needs a full clone). A new kind of repo page needs an entry in the script and a `lastmod(...)` key in `app/sitemap.ts`; a page with no known date gets no `<lastmod>`.
+
 `buildMetadata()` is the shared helper every page's `generateMetadata` calls: canonical URL, per-locale `hreflang` alternates (plus `x-default`), OpenGraph/Twitter defaults. OG image falls back per-locale (`LocaleConfig.ogImage`) then to `DEFAULT_OG_IMAGE`. JSON-LD builders (`organizationJsonLd`, `breadcrumbJsonLd`, `serviceJsonLd`) pull facts from `content/organization.json` (shared, non-localized) merged with the localized `org` block of `site.json`. `app/robots.ts` disallows all on preview deployments (gated by `VERCEL_ENV`) and allows all in production.
 
 ### Contact form (`components/contact-form/`)

@@ -1,0 +1,2062 @@
+{
+  "app:dot-matrix-logo-animator": {
+    "hash": "5ec8a25077e578e0",
+    "modified": "2026-12-01T09:22:06.000Z"
+  },
+  "apps": {
+    "hash": "c125cf25f2bbcea7",
+    "modified": "2026-12-01T09:22:06.000Z"
+  },
+  "index:de-DE:industries": {
+    "hash": "b05d048e871f2014",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:de-DE:services": {
+    "hash": "574e1a5ee5062c32",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:en-AE:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-AE:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-AU:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-AU:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-CA:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-CA:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-GB:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-GB:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-IE:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-IE:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-IN:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-IN:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-SG:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-SG:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-US:industries": {
+    "hash": "b2bad6d1ffb9c088",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:en-US:services": {
+    "hash": "96e7199af711b1aa",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "index:es-ES:industries": {
+    "hash": "0d0f8ac4f9e0e350",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:es-ES:services": {
+    "hash": "bf53386c12671e5a",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:fr-FR:industries": {
+    "hash": "979a5f09022d00ca",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:fr-FR:services": {
+    "hash": "9383cf5ee4ce1f70",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:nl-NL:industries": {
+    "hash": "f12957da0297dae3",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "index:nl-NL:services": {
+    "hash": "34d67f8955b87a96",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:architecture-interior-design": {
+    "hash": "2196782a30b84056",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:automotive": {
+    "hash": "0b36cf0c3eafbf1d",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:civic-tech-design": {
+    "hash": "1a8cc0f9851b05e0",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:consumer-electronics": {
+    "hash": "f5d9afe43e048b36",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:ecommerce": {
+    "hash": "0c97b8de08d1217c",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:education-edtech": {
+    "hash": "dcf80444f37ebb48",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:fashion-brand-design": {
+    "hash": "a3133e789faf7c92",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:finance-fintech": {
+    "hash": "addd7f4b33f4b9e0",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:health-wellness-tech": {
+    "hash": "cb55f69e08b54008",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:hospitality-design": {
+    "hash": "de1eca652f17b9cb",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:legal-branding": {
+    "hash": "e8d5ec023016048d",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:media-entertainment-gaming": {
+    "hash": "6804398a4ea98185",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:nonprofit-branding": {
+    "hash": "6d2082d1e02cc811",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:real-estate-design": {
+    "hash": "2c79a4f6723e1b8a",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:restaurant-branding": {
+    "hash": "87a696123b544779",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:de-DE:technology-saas": {
+    "hash": "5255b0833ad07344",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AE:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AE:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-AU:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-AU:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-CA:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-CA:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-GB:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-GB:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IE:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IE:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-IN:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-IN:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-SG:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-SG:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:architecture-interior-design": {
+    "hash": "2357bf5a05f6b1d4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:automotive": {
+    "hash": "db333c35adffaa64",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:civic-tech-design": {
+    "hash": "7a52fd9712d11ad8",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:consumer-electronics": {
+    "hash": "eac3e2b8d8337f99",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:ecommerce": {
+    "hash": "ec99db248c29616c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:education-edtech": {
+    "hash": "6b40f3f01855de44",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:fashion-brand-design": {
+    "hash": "a9b349461c53b412",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:finance-fintech": {
+    "hash": "afa387d995e0dd75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:health-wellness-tech": {
+    "hash": "170f75ec4997c000",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:hospitality-design": {
+    "hash": "2e1eb4556861d545",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:legal-branding": {
+    "hash": "3b0dfdb26d053064",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:en-US:media-entertainment-gaming": {
+    "hash": "8c70c3a45874643f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:nonprofit-branding": {
+    "hash": "11ae8fa12751bb9f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:real-estate-design": {
+    "hash": "98350ad2040f8cb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:restaurant-branding": {
+    "hash": "df7172f7c7864814",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "industry:en-US:technology-saas": {
+    "hash": "48e56eee6b2d1966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:architecture-interior-design": {
+    "hash": "ada0832de97490c5",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:automotive": {
+    "hash": "c77f138584b71fea",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:civic-tech-design": {
+    "hash": "b3acafd995b9829d",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:consumer-electronics": {
+    "hash": "e0751c71b12b6f45",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:ecommerce": {
+    "hash": "0b670af53d92ea79",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:education-edtech": {
+    "hash": "09ae1424e104b436",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:fashion-brand-design": {
+    "hash": "d4942af1dc897500",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:finance-fintech": {
+    "hash": "459d8563ab324510",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:health-wellness-tech": {
+    "hash": "43ee32e1a49dbbe7",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:hospitality-design": {
+    "hash": "bd348a21796a19bb",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:legal-branding": {
+    "hash": "6b7308f50277a9cd",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:media-entertainment-gaming": {
+    "hash": "7a2b7c929436cb9b",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:nonprofit-branding": {
+    "hash": "c564a6aa82999413",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:real-estate-design": {
+    "hash": "31e62b8838e346b4",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:restaurant-branding": {
+    "hash": "377e6acae01d1719",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:es-ES:technology-saas": {
+    "hash": "b13accfdc1f4cf73",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:architecture-interior-design": {
+    "hash": "4e85b263e2bbb0e0",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:automotive": {
+    "hash": "4d815087d14715cb",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:civic-tech-design": {
+    "hash": "d3a37ffc78735d75",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:consumer-electronics": {
+    "hash": "106229a471bea271",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:ecommerce": {
+    "hash": "cf656a762d7261e0",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:education-edtech": {
+    "hash": "f87ba7b4d45a1525",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:fashion-brand-design": {
+    "hash": "c954e20abc65279b",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:finance-fintech": {
+    "hash": "457d118a3ba29a0e",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:health-wellness-tech": {
+    "hash": "3de6e1bb452686bc",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:hospitality-design": {
+    "hash": "90dbc3b609028d24",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:legal-branding": {
+    "hash": "86c09b1cc765d8ce",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:media-entertainment-gaming": {
+    "hash": "40c287daca27d6ef",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:nonprofit-branding": {
+    "hash": "e31694b8c48cb966",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:real-estate-design": {
+    "hash": "5def76e5adc95036",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:restaurant-branding": {
+    "hash": "7f1e67363dfb20e1",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:fr-FR:technology-saas": {
+    "hash": "b74073cf79c98983",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:architecture-interior-design": {
+    "hash": "436f486d996743a6",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:automotive": {
+    "hash": "b6bd9c7ac0969965",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:civic-tech-design": {
+    "hash": "f9402aff8b0aa072",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:consumer-electronics": {
+    "hash": "7aace80cf4217549",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:ecommerce": {
+    "hash": "daa5e3ce84b87b16",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:education-edtech": {
+    "hash": "240c47d1e3650730",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:fashion-brand-design": {
+    "hash": "1c5583bd77825687",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:finance-fintech": {
+    "hash": "a28ce84612856539",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:health-wellness-tech": {
+    "hash": "4dbf64abc9e92b3a",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:hospitality-design": {
+    "hash": "b63238fe33c9305c",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:legal-branding": {
+    "hash": "5cbf9e22d83ca47b",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:media-entertainment-gaming": {
+    "hash": "1485f3d9a6987e79",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:nonprofit-branding": {
+    "hash": "61da857f20cc4386",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:real-estate-design": {
+    "hash": "bd14b60783605bfe",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:restaurant-branding": {
+    "hash": "2eb5fbf64c70fbc1",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "industry:nl-NL:technology-saas": {
+    "hash": "44949ebcde450f8b",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "landing:agence-design-system-figma-inde": {
+    "hash": "f4fbaebde0391a95",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:branding-agency-australia": {
+    "hash": "4e1f3a456450bb94",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:branding-agency-bangalore": {
+    "hash": "2f8f7366c4c32c65",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:branding-agency-dubai": {
+    "hash": "3a368e426a77313f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:branding-agency-singapore": {
+    "hash": "a5079731fe1d7c83",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:figma-design-system-agency-india": {
+    "hash": "b7c54a35d13a035c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:lp-smoke": {
+    "hash": "c866091f37c296d7",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:saas-dashboard-design-agency-india": {
+    "hash": "a62b2e0ba678b87a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:saas-explainer-video": {
+    "hash": "67247f3e4f2454d9",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "landing:saas-ui-design-agency-india": {
+    "hash": "cadba4e8e4b9ebb9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:ui-ux-design-company-bangalore": {
+    "hash": "380d4109dd3e624f",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:web-design-company-bangalore": {
+    "hash": "b086107ab6fe9cb7",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "landing:web-design-company-toronto": {
+    "hash": "ea595dbc5d9c7a59",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:de-DE:about": {
+    "hash": "65d4bcb5256c82c2",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:de-DE:about-ai": {
+    "hash": "d4037f24a8aa5b4c",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:de-DE:about-process": {
+    "hash": "6430aae7130301f7",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:de-DE:about-security": {
+    "hash": "8b0a8b6edf3a0d07",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:de-DE:about-sustainability": {
+    "hash": "8adb5ae850d04c8a",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:de-DE:contact": {
+    "hash": "6eab69721a5521a6",
+    "modified": "2026-10-17T10:36:37.000Z"
+  },
+  "page:de-DE:home": {
+    "hash": "25e2e9601e6f1a40",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:de-DE:privacy": {
+    "hash": "1bdce5648a7b86d5",
+    "modified": "2026-10-11T18:56:46.000Z"
+  },
+  "page:de-DE:projects": {
+    "hash": "04f271242e02225a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-AE:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AE:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-AU:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-AU:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-CA:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-CA:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-GB:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-GB:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-IE:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IE:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-IN:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-IN:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-SG:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-SG:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:about": {
+    "hash": "6ae832ffe0361384",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:about-ai": {
+    "hash": "6d54042b71d06ef1",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:about-process": {
+    "hash": "2d0543e1b2b0eec3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:about-security": {
+    "hash": "3a095bc6d2bd273d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:about-sustainability": {
+    "hash": "329caccaaceaa496",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:contact": {
+    "hash": "e257e52b557b14bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:home": {
+    "hash": "eb2f01a54e6486b5",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:en-US:privacy": {
+    "hash": "b5e77081d681d3a5",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:en-US:projects": {
+    "hash": "157b45262f121027",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:es-ES:about": {
+    "hash": "4f5b589add583e56",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:es-ES:about-ai": {
+    "hash": "b2bacd2c91945279",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:es-ES:about-process": {
+    "hash": "3133fef32550452e",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:es-ES:about-security": {
+    "hash": "70c4ff40f9bcbdca",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:es-ES:about-sustainability": {
+    "hash": "d04d3387a07337b1",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:es-ES:contact": {
+    "hash": "5be7b4d58c31e75b",
+    "modified": "2026-10-17T10:36:37.000Z"
+  },
+  "page:es-ES:home": {
+    "hash": "76aa19719948ce7a",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:es-ES:privacy": {
+    "hash": "60824506066811df",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:es-ES:projects": {
+    "hash": "4e25334277b3396c",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:fr-FR:about": {
+    "hash": "f1e9c8e2c4fe223e",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:fr-FR:about-ai": {
+    "hash": "73d8ce7a35be6482",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:fr-FR:about-process": {
+    "hash": "ebdd694ee681a25a",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:fr-FR:about-security": {
+    "hash": "b4e9f39c639fffee",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:fr-FR:about-sustainability": {
+    "hash": "d69910b73418d611",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:fr-FR:contact": {
+    "hash": "461159027173e9f8",
+    "modified": "2026-10-17T10:36:37.000Z"
+  },
+  "page:fr-FR:home": {
+    "hash": "a25137fe6bfedb54",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:fr-FR:privacy": {
+    "hash": "839b321a7e5f1044",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:fr-FR:projects": {
+    "hash": "75c3786fd7629e39",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:nl-NL:about": {
+    "hash": "7e481289921a3d01",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:nl-NL:about-ai": {
+    "hash": "f5c9969a8e577b1e",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:nl-NL:about-process": {
+    "hash": "c6d17f8e6c955190",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:nl-NL:about-security": {
+    "hash": "6c9cf7d364508493",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:nl-NL:about-sustainability": {
+    "hash": "4397dee0c271d74b",
+    "modified": "2026-10-15T11:15:26.000Z"
+  },
+  "page:nl-NL:contact": {
+    "hash": "4c6550d2ccc6dc12",
+    "modified": "2026-10-17T10:36:37.000Z"
+  },
+  "page:nl-NL:home": {
+    "hash": "105ec9e06f029f24",
+    "modified": "2026-10-23T18:28:52.000Z"
+  },
+  "page:nl-NL:privacy": {
+    "hash": "94ae5ab24e61ac4e",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "page:nl-NL:projects": {
+    "hash": "ab13ee3a7d0757e4",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:de-DE:branding": {
+    "hash": "ad178f3a9bc3ec87",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:de-DE:design-systems": {
+    "hash": "6a8e937ca24191d7",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:ecommerce-design": {
+    "hash": "2c46b28456f66b3b",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:de-DE:end-to-end-design": {
+    "hash": "956e1dee4ea4cd93",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:mobile-app-design": {
+    "hash": "72ab2775175a9e03",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:motion-interaction-design": {
+    "hash": "cefc51e3857c13e6",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:paid-advertising": {
+    "hash": "df055b2dbccbacb0",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:de-DE:product-design": {
+    "hash": "73dd018e140e0598",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:saas-design": {
+    "hash": "e9c1e572e22a122e",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:seo-content-strategy": {
+    "hash": "3afb70b966c60e22",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:de-DE:social-media-content-marketing": {
+    "hash": "8c7afa62a59e397a",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:de-DE:ui-ux-design": {
+    "hash": "f0f9e538660f4784",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:ux-audit": {
+    "hash": "c3e8d7a7e81736e0",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:de-DE:web-design": {
+    "hash": "da51f978a46eddec",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:en-AE:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AE:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-AU:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-CA:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-GB:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IE:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-IN:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-SG:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:branding": {
+    "hash": "8118beb1a17ae0bb",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:design-systems": {
+    "hash": "01a5260045a41b31",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:ecommerce-design": {
+    "hash": "bf153203ff16a0c0",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:end-to-end-design": {
+    "hash": "fc4cded3ee0217b9",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:graphic-design": {
+    "hash": "8e5333f03bb01d9b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:mobile-app-design": {
+    "hash": "d3b01039cc94643a",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:motion-interaction-design": {
+    "hash": "d4461930ccaf2a58",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:paid-advertising": {
+    "hash": "2484e0a571ad12a3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:product-design": {
+    "hash": "7e371d3a90239c14",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:saas-design": {
+    "hash": "4155ae2621e0ea93",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:seo-content-strategy": {
+    "hash": "93023dccf71be2b3",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:social-media-content-marketing": {
+    "hash": "d98051031af8c451",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:ui-ux-design": {
+    "hash": "6ff9ae5dccff282d",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:ux-audit": {
+    "hash": "7a679a0d010ac39b",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:en-US:web-design": {
+    "hash": "5b64b1ffa4eb8995",
+    "modified": "2026-10-21T09:36:52.000Z"
+  },
+  "service:es-ES:branding": {
+    "hash": "e69a81a210d4ecbf",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:es-ES:design-systems": {
+    "hash": "809151aee0da700e",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:ecommerce-design": {
+    "hash": "2a6ccaa1cdc75ea0",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:es-ES:end-to-end-design": {
+    "hash": "e59fb44aa8e77567",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:mobile-app-design": {
+    "hash": "7e2d25099c3d5885",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:motion-interaction-design": {
+    "hash": "13fd6ff311608dc8",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:paid-advertising": {
+    "hash": "a619204085594a2e",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:es-ES:product-design": {
+    "hash": "b6f829ba6ce337b8",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:saas-design": {
+    "hash": "07989d96e10b16a3",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:seo-content-strategy": {
+    "hash": "44440904328a7e2c",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:es-ES:social-media-content-marketing": {
+    "hash": "90f7f6a8bf4bc0b7",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:es-ES:ui-ux-design": {
+    "hash": "cd57f3eeba17ffb4",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:ux-audit": {
+    "hash": "164ce09a0910f43e",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:es-ES:web-design": {
+    "hash": "fdb35cc66449a0eb",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:fr-FR:branding": {
+    "hash": "c99436dbb7082d29",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:fr-FR:design-systems": {
+    "hash": "e924b71f1f5d745e",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:ecommerce-design": {
+    "hash": "4e39d6fbfead0ce2",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:fr-FR:end-to-end-design": {
+    "hash": "ead10bafbd6116e1",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:mobile-app-design": {
+    "hash": "a081fbef781ca291",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:motion-interaction-design": {
+    "hash": "ed24c3601e0e0e6f",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:paid-advertising": {
+    "hash": "cc49d321344bef5b",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:fr-FR:product-design": {
+    "hash": "98bfeeab6a3b3617",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:saas-design": {
+    "hash": "3abeb8ceb1218f99",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:seo-content-strategy": {
+    "hash": "e330d4fd1d9dd5f2",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:fr-FR:social-media-content-marketing": {
+    "hash": "adea9e38b1b7a125",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:fr-FR:ui-ux-design": {
+    "hash": "d69b5bf6757b5479",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:ux-audit": {
+    "hash": "0182fc46d222483e",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:fr-FR:web-design": {
+    "hash": "c4879fa7e6377bb1",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:nl-NL:branding": {
+    "hash": "d3b1b3ac0491dc14",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:nl-NL:design-systems": {
+    "hash": "ddcbd18af7573cc2",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:ecommerce-design": {
+    "hash": "7f1ff1f26b9f0f66",
+    "modified": "2026-10-04T17:39:41.000Z"
+  },
+  "service:nl-NL:end-to-end-design": {
+    "hash": "4c1273b0f1888b93",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:mobile-app-design": {
+    "hash": "9e155b6eec0ef561",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:motion-interaction-design": {
+    "hash": "5d5e9ccecf02acd2",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:paid-advertising": {
+    "hash": "4dc0bc0ecd1addf4",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:nl-NL:product-design": {
+    "hash": "18d22fb669833986",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:saas-design": {
+    "hash": "6e6fc44ca7efdf24",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:seo-content-strategy": {
+    "hash": "3fe98ab095bfb9a3",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:nl-NL:social-media-content-marketing": {
+    "hash": "0d88ddb440df6aa3",
+    "modified": "2026-10-02T17:58:29.000Z"
+  },
+  "service:nl-NL:ui-ux-design": {
+    "hash": "be68b2c5c87cefe3",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:ux-audit": {
+    "hash": "b7066c7cc6a1d10f",
+    "modified": "2026-10-01T17:28:19.000Z"
+  },
+  "service:nl-NL:web-design": {
+    "hash": "c7b81fd43b7b353e",
+    "modified": "2026-10-04T17:39:41.000Z"
+  }
+}

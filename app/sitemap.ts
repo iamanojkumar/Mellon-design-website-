@@ -8,6 +8,25 @@ import { getPublishedLandingPages } from "@/lib/landing-db";
 import { defaultLocale, enabledLocales } from "@/lib/locale";
 import { getSiteUrl } from "@/lib/env";
 import { APPS_CANONICAL_LOCALE, apps } from "@/lib/apps";
+import contentDates from "@/content/lastmod.json";
+
+/**
+ * When each repo-content page last changed, kept by scripts/content-dates.mjs
+ * (runs before dev and build). Never `new Date()`: a lastmod that is always
+ * "now" teaches Google to ignore it. A page with no known date gets no lastmod.
+ */
+const dates: Record<string, { modified: string } | undefined> = contentDates;
+
+/** `lastModified` for the latest of these content keys and dates, or nothing. */
+function lastmod(...sources: (string | Date | undefined)[]): { lastModified?: Date } {
+  let latest: Date | undefined;
+  for (const source of sources) {
+    const iso = typeof source === "string" ? dates[source]?.modified : source;
+    const date = iso ? new Date(iso) : undefined;
+    if (date && !Number.isNaN(date.getTime()) && (!latest || date > latest)) latest = date;
+  }
+  return latest ? { lastModified: latest } : {};
+}
 
 /**
  * Project URLs come from Supabase, so this file is no longer purely a function
@@ -33,7 +52,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const locale of enabledLocales) {
     const localePrefix = `/${locale.code}`;
-    const staticPaths = ["", "/services", "/industries", "/projects", "/about", "/contact", "/privacy"];
+    const projects = await getPublishedProjects(locale.code);
+    const newestProject = projects.reduce<Date | undefined>((newest, project) => {
+      const date = new Date(project.updatedAt);
+      return !newest || date > newest ? date : newest;
+    }, undefined);
+    // Each core page with the content its date follows. The projects index
+    // also moves when a case study is published or edited.
+    const staticPaths: [string, ...(string | Date | undefined)[]][] = [
+      ["", `page:${locale.code}:home`],
+      ["/services", `index:${locale.code}:services`],
+      ["/industries", `index:${locale.code}:industries`],
+      ["/projects", `page:${locale.code}:projects`, newestProject],
+      ["/about", `page:${locale.code}:about`],
+      ["/contact", `page:${locale.code}:contact`],
+      ["/privacy", `page:${locale.code}:privacy`],
+    ];
     // `codes` limits the alternates to locales that actually have the page: services
     // and industries are separate lists in de/es/fr/nl, so a service added to the
     // English list must not advertise a URL that 404s there.
@@ -48,10 +82,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       };
     };
-    for (const path of staticPaths) {
+    for (const [path, ...sources] of staticPaths) {
       entries.push({
         url: `${siteUrl}${localePrefix}${path}`,
-        lastModified: new Date(),
+        ...lastmod(...sources),
         alternates: alternatesFor(path),
       });
     }
@@ -59,7 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const service of getServices(locale.code)) {
       entries.push({
         url: `${siteUrl}${localePrefix}/services/${service.slug}`,
-        lastModified: new Date(),
+        ...lastmod(`service:${locale.code}:${service.slug}`),
         alternates: alternatesFor(
           `/services/${service.slug}`,
           localesWith(getServices, service.slug),
@@ -70,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const industry of getIndustries(locale.code)) {
       entries.push({
         url: `${siteUrl}${localePrefix}/industries/${industry.slug}`,
-        lastModified: new Date(),
+        ...lastmod(`industry:${locale.code}:${industry.slug}`),
         alternates: alternatesFor(
           `/industries/${industry.slug}`,
           localesWith(getIndustries, industry.slug),
@@ -83,7 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const path = `/about/${page.slug}`;
       entries.push({
         url: `${siteUrl}${localePrefix}${path}`,
-        lastModified: new Date(),
+        ...lastmod(`page:${locale.code}:about-${page.slug}`),
         alternates: {
           languages: {
             ...Object.fromEntries(page.locales.map((code) => [code, `${siteUrl}/${code}${path}`])),
@@ -103,7 +137,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const path = `/${page.slug}`;
       entries.push({
         url: `${siteUrl}${localePrefix}${path}`,
-        lastModified: new Date(),
+        ...lastmod(`landing:${page.slug}`),
         alternates: {
           languages: {
             ...Object.fromEntries(
@@ -140,7 +174,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // unlike the pages above they carry no hreflang alternates: the same slug
     // in another locale is usually different work, or nothing at all.
     // A noindex project is live but deliberately kept out of search.
-    for (const project of await getPublishedProjects(locale.code)) {
+    for (const project of projects) {
       if (project.noindex) continue;
       entries.push({
         url: `${siteUrl}${localePrefix}/projects/${project.slug}`,
@@ -166,9 +200,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Apps: shared English copy served in every locale, but only the canonical
   // locale's URLs are listed (the others declare it canonical). The full-screen
   // editors (/editor) are noindex and left out. See lib/apps.ts.
-  entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps`, lastModified: new Date() });
+  entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps`, ...lastmod("apps") });
   for (const app of apps) {
-    entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps/${app.slug}`, lastModified: new Date() });
+    entries.push({ url: `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps/${app.slug}`, ...lastmod(`app:${app.slug}`) });
   }
 
   return entries;
