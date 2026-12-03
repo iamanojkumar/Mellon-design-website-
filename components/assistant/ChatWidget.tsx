@@ -11,6 +11,10 @@ import { Turnstile } from "@/components/turnstile/Turnstile";
 import { useAssistantChat } from "./useAssistantChat";
 import styles from "./ChatWidget.module.css";
 
+/** The <mellon-mascot> package, hosted on Cloudflare Pages (the branding project's
+ *  Mascot/export/dist); its emoji images load from the same host. */
+const MASCOT_SRC = "https://mellon-mascot.pages.dev/mellon-mascot.js";
+
 export type ChatCopy = {
   open: string;
   close: string;
@@ -290,7 +294,7 @@ export function ChatWidget({
           parent would be positioned against the parent instead of the viewport. */}
       {webgl && (
         <Script
-          src="/brand/mascot/mellon-mascot.js"
+          src={MASCOT_SRC}
           strategy="lazyOnload"
           onError={() => setMascot("off")}
         />

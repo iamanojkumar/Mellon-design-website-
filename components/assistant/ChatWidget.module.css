@@ -38,8 +38,8 @@
   box-shadow: 0 12px 28px rgba(122, 90, 248, 0.48);
 }
 
-/* The mascot (ChatWidget loads /brand/mascot/mellon-mascot.js). Its canvas
-   draws a little past the element's box, so nothing here clips. */
+/* The mascot (ChatWidget loads it from mellon-mascot.pages.dev). Its canvas
+   draws a little past the element's box (jumps, emoji), so nothing here clips. */
 .mascot {
   position: absolute;
   inset: 0;
