@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { ContactForm, type ContactFormLabels } from "@/components/contact-form/ContactForm";
 import { FadeIn } from "@/components/motion/HeroSequence";
@@ -96,6 +97,13 @@ export function ChatWidget({
   const pageReady = usePageReady();
   const [armed, setArmed] = useState(false);
   const [hint, setHint] = useState(true);
+  // The launcher is the Mellon mascot (a WebGL web component, loaded after the
+  // page so it never competes with it). "pending" keeps the launcher hidden for
+  // a moment so it doesn't swap bubble -> mascot in front of the visitor; "off"
+  // (no WebGL2, the script failed, or it's slow) shows the original bubble.
+  const [mascot, setMascot] = useState<"pending" | "ready" | "off">("pending");
+  const [webgl, setWebgl] = useState(true);
+  const mascotRef = useRef<HTMLElementTagNameMap["mellon-mascot"]>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -120,6 +128,28 @@ export function ChatWidget({
     const timer = window.setTimeout(() => setHint(false), 7600);
     return () => window.clearTimeout(timer);
   }, [armed]);
+
+  useEffect(() => {
+    let supported = false;
+    try {
+      supported = !!document.createElement("canvas").getContext("webgl2");
+    } catch {}
+    if (!supported) {
+      setWebgl(false);
+      setMascot("off");
+      return;
+    }
+    let cancelled = false;
+    customElements.whenDefined("mellon-mascot").then(() => {
+      if (!cancelled) setMascot("ready");
+    });
+    // Still loading after a while: show the bubble; the mascot takes over if it arrives.
+    const timer = window.setTimeout(() => setMascot((m) => (m === "pending" ? "off" : m)), 8000);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (open && !loading && !formVisible) inputRef.current?.focus();
@@ -157,6 +187,7 @@ export function ChatWidget({
         role="dialog"
         aria-label={copy.title}
         data-open={open}
+        data-mascot={mascot}
         data-lenis-prevent
       >
         <header className={styles.head}>
@@ -257,6 +288,13 @@ export function ChatWidget({
 
       {/* The fixed wrapper carries the fade; a fixed child inside a transformed
           parent would be positioned against the parent instead of the viewport. */}
+      {webgl && (
+        <Script
+          src="/brand/mascot/mellon-mascot.js"
+          strategy="lazyOnload"
+          onError={() => setMascot("off")}
+        />
+      )}
       <FadeIn as="span" delay={0.6} className={styles.dock}>
         <button
           ref={buttonRef}
@@ -265,10 +303,22 @@ export function ChatWidget({
           data-open={open}
           data-armed={armed}
           data-hint={hint}
+          data-mascot={mascot}
           aria-expanded={open}
           aria-label={open ? copy.close : copy.open}
-          onClick={() => setOpen((v) => !v)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse" && !open) mascotRef.current?.play?.("giggle");
+          }}
+          onClick={() => {
+            if (!open) mascotRef.current?.play?.("bounce");
+            setOpen((v) => !v);
+          }}
         >
+          {webgl && (
+            <span className={styles.mascot} aria-hidden="true">
+              <mellon-mascot ref={mascotRef} position="inline" />
+            </span>
+          )}
           <span className={`${styles.glyph} ${styles.spark}`}>
             <svg width="36" height="36" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path

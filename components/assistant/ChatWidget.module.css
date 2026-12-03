@@ -1,3 +1,14 @@
+/* Launcher size: the bubble is 56px; the mascot needs more room to read. */
+.dock,
+.panel {
+  --launcher-size: 56px;
+}
+
+.dock:has([data-mascot="ready"]),
+.panel[data-mascot="ready"] {
+  --launcher-size: 84px;
+}
+
 .dock {
   position: fixed;
   right: var(--space-md);
@@ -25,6 +36,64 @@
 .launcher:hover {
   transform: translateY(-2px) rotate(-4deg);
   box-shadow: 0 12px 28px rgba(122, 90, 248, 0.48);
+}
+
+/* The mascot (ChatWidget loads /brand/mascot/mellon-mascot.js). Its canvas
+   draws a little past the element's box, so nothing here clips. */
+.mascot {
+  position: absolute;
+  inset: 0;
+  --mellon-size: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mascot mellon-mascot {
+  pointer-events: auto;
+}
+
+.launcher[data-mascot="ready"] .mascot {
+  visibility: visible;
+}
+
+/* Still loading: keep the launcher out of sight rather than flash the bubble. */
+.launcher[data-mascot="pending"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.launcher[data-mascot="ready"] {
+  width: var(--launcher-size);
+  height: var(--launcher-size);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+
+.launcher[data-mascot="ready"]:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.launcher[data-mascot="ready"] .spark,
+.launcher[data-mascot="ready"] .chat {
+  display: none;
+}
+
+/* Open: a small close badge on the mascot's shoulder. */
+.launcher[data-mascot="ready"] .cross {
+  inset: auto -2px auto auto;
+  top: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-ink, #1a2b3c);
+  box-shadow: 0 4px 12px rgba(26, 43, 60, 0.25);
+}
+
+.launcher[data-mascot="ready"] .cross svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* The three glyphs are stacked; only one shows. Switching scales and turns them,
@@ -139,7 +208,7 @@
 .panel {
   position: fixed;
   right: var(--space-md);
-  bottom: calc(var(--space-md) + 56px + var(--space-xs));
+  bottom: calc(var(--space-md) + var(--launcher-size) + var(--space-xs));
   z-index: 60;
   display: flex;
   flex-direction: column;
@@ -153,7 +222,8 @@
   overflow: hidden;
   /* Closed: shrunk into the button (its centre is 28px in from the right edge
      and 38px below the panel), invisible and out of the tab order. */
-  transform-origin: calc(100% - 28px) calc(100% + 38px);
+  transform-origin: calc(100% - var(--launcher-size) / 2)
+    calc(100% + var(--space-xs) + var(--launcher-size) / 2);
   transform: scale(0.15);
   opacity: 0;
   visibility: hidden;
@@ -387,7 +457,7 @@
 
   .panel {
     right: var(--space-sm);
-    bottom: calc(var(--space-sm) + 56px + var(--space-xs));
+    bottom: calc(var(--space-sm) + var(--launcher-size) + var(--space-xs));
     width: calc(100vw - 2 * var(--space-sm));
   }
 }
