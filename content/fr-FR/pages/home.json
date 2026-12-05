@@ -20,15 +20,15 @@
     },
     {
       "type": "film",
-      "title": "Vidéo explicative produit par Mellon",
-      "poster": "/media/landing/saas-explainer-video/poster.jpg",
+      "title": "Film de marque Mellon : des personnages bulles qui tombent en pluie",
+      "poster": "/media/home/mellon-rain/poster.jpg",
       "sources": [
         {
-          "src": "/media/landing/saas-explainer-video/explainer-720.mp4",
+          "src": "/media/home/mellon-rain/rain-720.mp4",
           "media": "(max-width: 900px)"
         },
         {
-          "src": "/media/landing/saas-explainer-video/explainer-1080.mp4"
+          "src": "/media/home/mellon-rain/rain-1080.mp4"
         }
       ],
       "pause": "Mettre la vidéo en pause",

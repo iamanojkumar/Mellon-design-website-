@@ -20,15 +20,15 @@
     },
     {
       "type": "film",
-      "title": "Productexplainervideo van Mellon",
-      "poster": "/media/landing/saas-explainer-video/poster.jpg",
+      "title": "Merkfilm van Mellon: bellenfiguurtjes die naar beneden regenen",
+      "poster": "/media/home/mellon-rain/poster.jpg",
       "sources": [
         {
-          "src": "/media/landing/saas-explainer-video/explainer-720.mp4",
+          "src": "/media/home/mellon-rain/rain-720.mp4",
           "media": "(max-width: 900px)"
         },
         {
-          "src": "/media/landing/saas-explainer-video/explainer-1080.mp4"
+          "src": "/media/home/mellon-rain/rain-1080.mp4"
         }
       ],
       "pause": "Video pauzeren",

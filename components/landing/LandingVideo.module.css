@@ -2,19 +2,14 @@
   padding-top: var(--space-xl);
 }
 
-/* Home: the film rides up over the bottom of the hero. Inset from the page
-   edges on small screens so it reads as a card sitting on the hero. */
+/* Home: the film rides up over the bottom of the hero, full width (edge to
+   edge, square corners) at every screen size. */
 /* On phones the hero's content fills it, so overlap only part of its 4rem
    bottom padding and leave a gap under the buttons. */
 .overlap {
   position: relative;
   padding-top: 0;
   margin-top: calc(-1 * var(--space-md));
-}
-
-.overlap .frame {
-  margin-inline: var(--content-pad);
-  border-radius: var(--radius-lg);
 }
 
 .heading {
@@ -187,16 +182,10 @@
     height: 100%;
   }
 
-  /* The opening clip insets the frame by 7% of the screen, so pull further up
-     for the visible edge to land well inside the hero. */
+  /* The hero centers its content in a tall block, so the film can ride well
+     up into its empty lower part. */
   .overlap {
-    margin-top: calc(-1 * (var(--space-2xl) + 7svh));
-  }
-
-  /* Full-bleed once pinned; the scroll-driven clip supplies the inset and radius. */
-  .overlap .frame {
-    margin-inline: 0;
-    border-radius: 0;
+    margin-top: calc(-1 * var(--space-2xl));
   }
 
   .toggle {
@@ -229,10 +218,11 @@
   }
 }
 
-/* The frame opens from an inset card to the full screen as the stage scrolls in. */
+/* The frame opens from an inset card to the full screen as the stage scrolls in.
+   The home film (.overlap) skips this: it is full width from the start. */
 @supports (animation-timeline: view()) {
   @media (min-width: 900px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
-    .frame {
+    .section:not(.overlap) .frame {
       animation: open linear both;
       animation-timeline: --landing-video;
       animation-range: entry 30% contain 15%;
