@@ -44,8 +44,8 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "index:en-GB:services": {
-    "hash": "96e7199af711b1aa",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "62c116b430d60c9f",
+    "modified": "2026-12-07T09:18:07.752Z"
   },
   "index:en-IE:industries": {
     "hash": "b2bad6d1ffb9c088",
@@ -60,8 +60,8 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "index:en-IN:services": {
-    "hash": "96e7199af711b1aa",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "db6ef09a9d5dc0b0",
+    "modified": "2026-12-07T09:34:02.162Z"
   },
   "index:en-SG:industries": {
     "hash": "b2bad6d1ffb9c088",
@@ -1068,8 +1068,8 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "page:en-GB:about": {
-    "hash": "6ae832ffe0361384",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "3ea7aed21bbc9f17",
+    "modified": "2026-12-07T09:34:02.162Z"
   },
   "page:en-GB:about-ai": {
     "hash": "6d54042b71d06ef1",
@@ -1088,12 +1088,12 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "page:en-GB:contact": {
-    "hash": "e257e52b557b14bb",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "71ecaa56598f1db8",
+    "modified": "2026-12-07T09:18:07.752Z"
   },
   "page:en-GB:home": {
-    "hash": "fa120942f6bd4f36",
-    "modified": "2026-12-05T18:52:40.908Z"
+    "hash": "7e651cb4c20f42f8",
+    "modified": "2026-12-07T09:34:02.162Z"
   },
   "page:en-GB:privacy": {
     "hash": "b5e77081d681d3a5",
@@ -1140,8 +1140,8 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "page:en-IN:about": {
-    "hash": "6ae832ffe0361384",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "e81774a23817b30a",
+    "modified": "2026-12-07T09:34:02.162Z"
   },
   "page:en-IN:about-ai": {
     "hash": "6d54042b71d06ef1",
@@ -1160,12 +1160,12 @@
     "modified": "2026-10-21T09:36:52.000Z"
   },
   "page:en-IN:contact": {
-    "hash": "e257e52b557b14bb",
-    "modified": "2026-10-21T09:36:52.000Z"
+    "hash": "d4d796d97c889623",
+    "modified": "2026-12-07T09:18:07.752Z"
   },
   "page:en-IN:home": {
-    "hash": "fa120942f6bd4f36",
-    "modified": "2026-12-05T18:52:40.908Z"
+    "hash": "02b0199cb7abc334",
+    "modified": "2026-12-07T09:34:02.162Z"
   },
   "page:en-IN:privacy": {
     "hash": "b5e77081d681d3a5",

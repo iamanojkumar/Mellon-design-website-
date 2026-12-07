@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPage } from "@/lib/content";
+import { pageCanonical } from "@/lib/canonical";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { BlockRenderer } from "@/components/blocks/BlockRenderer";
 import { getSiteUrl } from "@/lib/env";
@@ -25,6 +26,7 @@ export async function generateMetadata({
     path: "",
     title: meta.title,
     description: meta.description,
+    canonicalLocale: pageCanonical("home"),
   });
 }
 

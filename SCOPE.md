@@ -42,7 +42,7 @@ yet (those are a later addition).
 ### Content model (built)
 
 - Pages are `{ meta, blocks[] }` (`lib/blocks.ts`, `content/<locale>/pages/*.json`), rendered by `components/blocks/BlockRenderer`. A locale controls layout by owning its own `blocks` list (order, which blocks appear, copy, images); otherwise it inherits the page whole from its fallback.
-- Global strings (`content/<locale>/site.json`) are deep-merged along the fallback chain, so a locale lists only what differs (e.g. `en-GB` overrides just the budget placeholder).
+- Global strings (`content/<locale>/site.json`) are deep-merged along the fallback chain, so a locale lists only what differs (e.g. `en-AU` overrides just the budget placeholder).
 - Fallback chain comes from `fallback` in `content/locales.json`, always ending at `en-US` (e.g. `de-CH` → `de-DE` → `en-US`).
 - **Add a locale:** create `content/<locale>/` files → import in `content/registry.ts` → set `"enabled": true`. Nothing else in code changes.
 - Copy stays in git-versioned JSON for now. A CMS can replace the source later behind `lib/content.ts` (single seam); Supabase is used for contact submissions and, as of §11, for Projects — never for `site.json`/pages/services/industries copy.
@@ -53,7 +53,7 @@ Ranked by where agencies get hired (cross-border buyers work in English; local-l
 
 | Tier | Locales | Notes |
 |---|---|---|
-| Live | `en-US`, `en-GB`, `en-IN`, `en-AU`, `en-CA`, `en-AE`, `en-SG`, `en-IE`, `de-DE`, `es-ES`, `fr-FR`, `nl-NL` | `en-GB` inherits from `en-US`, overrides currency; `en-IN` inherits through `en-GB` (British spelling) and overrides only the budget currency (₹); `en-AU`, `en-AE`, `en-SG` and `en-IE` do the same (enabled 2026-10-02), and `en-CA` inherits `en-US`; `de-DE` fully translated (formal "Sie"); `es-ES` fully translated (informal "tú"); `fr-FR` fully translated (formal "vous"); `nl-NL` fully translated (informal "je") |
+| Live | `en-US`, `en-GB`, `en-IN`, `en-AU`, `en-CA`, `en-AE`, `en-SG`, `en-IE`, `de-DE`, `es-ES`, `fr-FR`, `nl-NL` | `en-GB` and `en-IN` have their own home, about, services and contact pages (2026-12-07) and inherit the rest from `en-US`; `en-AU`, `en-CA`, `en-AE`, `en-SG` and `en-IE` inherit `en-US` and override only the budget currency, so their shared pages name the `en-US` URL as canonical (§7); `de-DE` fully translated (formal "Sie"); `es-ES` fully translated (informal "tú"); `fr-FR` fully translated (formal "vous"); `nl-NL` fully translated (informal "je") |
 | 2 — remaining variants (translations done) | `fr-CA` (inherits `fr-FR`), `de-AT` / `de-CH` (inherit `de-DE`) and `es-MX` (inherits `es-ES`) once enabled | Variants inherit their base language |
 | 3 — niche / high effort | `zh-CN` (Chinese companies going overseas; note GTM/Google services are blocked in mainland China and hosting speed needs review), `ja-JP` (domestic agencies dominate; needs a professional translation) | `zh-CN` stays a stated priority for the outbound-brands niche |
 | Later (not in `locales.json` yet) | `pt-BR`, `hi-IN`, `ar-AE` | Buyers mostly use English; `ar-AE` needs right-to-left layout site-wide. Add entries only when work starts |
@@ -84,7 +84,7 @@ The language switcher lists **enabled locales only** (no placeholders). Per loca
 
 ## 7. SEO defaults (built into repo from day one)
 
-- `app/sitemap.ts` — every page × every locale, with `hreflang` alternates generated from the same source as canonical/alternate metadata (no drift).
+- `app/sitemap.ts` — every canonical page × locale (pages that only repeat another locale's copy are left out, `lib/canonical.ts`), with `hreflang` alternates generated from the same source as canonical/alternate metadata (no drift).
 - `app/robots.ts` — allow-all in production, disallow-all on preview deployments (gated by `VERCEL_ENV`).
 - `lib/seo.ts` — shared `generateMetadata` helper: canonical URL, hreflang alternates, OpenGraph/Twitter defaults, JSON-LD builders (`Organization`, `BreadcrumbList`, `Service`).
 - `<html lang={locale}>` set dynamically per locale.

@@ -14,6 +14,7 @@ import "server-only";
  * nothing here needs to read a row back before writing it.
  */
 
+import { defaultLocale, getLocaleConfig, isEnabledLocale } from "@/lib/locale";
 import type { ProjectStatus, SchemaType } from "@/lib/project-fields";
 import { parseBlocks, type ProjectBlock } from "@/lib/project-blocks";
 import { parseGallery, type GalleryImage } from "@/lib/project-gallery";
@@ -355,6 +356,39 @@ export async function getProjectByPreviousSlug(
   }
   const rows = await response.json();
   return rows[0] ? fromRow(rows[0]) : undefined;
+}
+
+/**
+ * Where a project slug lives when the requested locale does not have it.
+ * Project pages once declared hreflang for every locale, so Google still holds
+ * hundreds of URLs like /de-DE/projects/<a Singapore project>; those go to the
+ * real page instead of a 404. Current slugs win over old ones, then a locale in
+ * the visitor's language, then the default locale.
+ */
+export async function findProjectElsewhere(
+  locale: string,
+  slug: string,
+): Promise<{ locale: string; slug: string } | undefined> {
+  const { url, key } = restConfig();
+  const encoded = encodeURIComponent(slug);
+  for (const filter of [`slug=eq.${encoded}`, `previous_slugs=cs.{"${encoded}"}`]) {
+    const response = await fetch(
+      `${url}/rest/v1/projects?select=locale,slug&status=eq.published&${filter}`,
+      { headers: restHeaders(key), next: { tags: ["projects"], revalidate: PUBLIC_CACHE_SECONDS } },
+    );
+    if (!response.ok) {
+      throw new Error(`Supabase slug lookup failed: ${response.status} ${await response.text()}`);
+    }
+    const rows = (await response.json()) as { locale: string; slug: string }[];
+    const language = getLocaleConfig(locale)?.language;
+    const rank = (code: string) =>
+      (getLocaleConfig(code)?.language === language ? 0 : 2) + (code === defaultLocale ? 0 : 1);
+    const [match] = rows
+      .filter((row) => row.locale !== locale && isEnabledLocale(row.locale))
+      .sort((a, b) => rank(a.locale) - rank(b.locale) || a.locale.localeCompare(b.locale));
+    if (match) return match;
+  }
+  return undefined;
 }
 
 export async function createProject(input: ProjectInput): Promise<Project> {

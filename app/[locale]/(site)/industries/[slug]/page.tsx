@@ -8,6 +8,7 @@ import {
   getSiteContent,
 } from "@/lib/content";
 import { enabledLocaleCodes } from "@/lib/locale";
+import { industryCanonical } from "@/lib/canonical";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/env";
 import { RelatedProjects } from "@/components/projects/RelatedProjects";
@@ -44,6 +45,7 @@ export async function generateMetadata({
     description: industry.summary,
     // Other languages keep their own industry lists, so only link the locales that have this one.
     locales: enabledLocaleCodes.filter((code) => getIndustries(code).some((item) => item.slug === slug)),
+    canonicalLocale: industryCanonical,
   });
 }
 

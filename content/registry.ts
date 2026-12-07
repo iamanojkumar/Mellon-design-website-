@@ -24,7 +24,15 @@ import aboutSecurityEnUS from "@/content/en-US/pages/about-security.json";
 import aboutSustainabilityEnUS from "@/content/en-US/pages/about-sustainability.json";
 
 import siteEnGB from "@/content/en-GB/site.json";
+import homeEnGB from "@/content/en-GB/pages/home.json";
+import aboutEnGB from "@/content/en-GB/pages/about.json";
+import servicesPageEnGB from "@/content/en-GB/pages/services.json";
+import contactEnGB from "@/content/en-GB/pages/contact.json";
 import siteEnIN from "@/content/en-IN/site.json";
+import homeEnIN from "@/content/en-IN/pages/home.json";
+import aboutEnIN from "@/content/en-IN/pages/about.json";
+import servicesPageEnIN from "@/content/en-IN/pages/services.json";
+import contactEnIN from "@/content/en-IN/pages/contact.json";
 import siteEnAU from "@/content/en-AU/site.json";
 import siteEnCA from "@/content/en-CA/site.json";
 import siteEnAE from "@/content/en-AE/site.json";
@@ -127,17 +135,28 @@ export const contentRegistry: Record<string, LocaleContent> = {
       "about-sustainability": aboutSustainabilityEnUS as unknown as PageDoc,
     },
   },
-  // en-GB inherits everything from en-US and overrides only what differs.
+  // The UK and India have their own main pages and inherit the rest from en-US.
+  // Inherited pages name the en-US URL as canonical (lib/canonical.ts).
   "en-GB": {
     site: siteEnGB,
+    pages: {
+      home: homeEnGB as unknown as PageDoc,
+      about: aboutEnGB as unknown as PageDoc,
+      services: servicesPageEnGB as unknown as PageDoc,
+      contact: contactEnGB as unknown as PageDoc,
+    },
   },
-  // en-IN falls back through en-GB, so it inherits British spelling for free
-  // and only states what is genuinely Indian — the budget field's currency.
   "en-IN": {
     site: siteEnIN,
+    pages: {
+      home: homeEnIN as unknown as PageDoc,
+      about: aboutEnIN as unknown as PageDoc,
+      services: servicesPageEnIN as unknown as PageDoc,
+      contact: contactEnIN as unknown as PageDoc,
+    },
   },
   // Other English markets: copy is inherited, only the budget currency is stated.
-  // en-CA inherits en-US; the rest go through en-GB (see content/locales.json).
+  // They inherit en-US directly, not en-GB, whose pages are written for the UK.
   "en-AU": {
     site: siteEnAU,
   },

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getIndustries, getServices, getSiteContent } from "@/lib/content";
-import { enabledLocaleCodes } from "@/lib/locale";
+import { defaultLocale, enabledLocaleCodes } from "@/lib/locale";
+import { projectCanonical } from "@/lib/canonical";
 import {
+  findProjectElsewhere,
   getProject,
   getProjectByPreviousSlug,
   getPublishedProjects,
@@ -107,6 +109,7 @@ export async function generateMetadata({
     ogImageHeight: ogIsHero ? (project.heroImageHeight ?? undefined) : undefined,
     ogImageAlt: ogIsHero ? (project.heroImageAlt ?? project.title) : project.title,
     locales: live.filter((code): code is string => code !== null),
+    canonicalLocale: projectCanonical(live.includes(defaultLocale)),
     ogType: ogTypeForSchema(project.schemaType),
     // A real hero earns the large card; without one the summary card is honest.
     twitterCard: project.heroImage ? "summary_large_image" : "summary",
@@ -130,6 +133,11 @@ export default async function ProjectDetailPage({
     if (renamed && renamed.status === "published") {
       permanentRedirect(`/${locale}/projects/${renamed.slug}`);
     }
+    // Another market's project under this market's prefix: send it home.
+    const elsewhere = await findProjectElsewhere(locale, slug);
+    if (elsewhere) {
+      permanentRedirect(`/${elsewhere.locale}/projects/${elsewhere.slug}`);
+    }
     notFound();
   }
 
@@ -137,7 +145,9 @@ export default async function ProjectDetailPage({
   const label = site.projectsPage.label;
   const siteUrl = getSiteUrl();
   const localePrefix = `/${locale}`;
-  const canonical = project.canonicalUrl || `${siteUrl}${localePrefix}/projects/${project.slug}`;
+  const inDefaultLocale = await findPublished(defaultLocale, project.slug).catch(() => undefined);
+  const canonicalCode = projectCanonical(!!inDefaultLocale && !inDefaultLocale.noindex)(locale);
+  const canonical = project.canonicalUrl || `${siteUrl}/${canonicalCode}/projects/${project.slug}`;
 
   const structuredData = (
     <>

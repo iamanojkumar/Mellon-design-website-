@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "About Mellon, a remote design agency from India",
+    "description": "Mellon Design Pvt Ltd is an Indian design agency that works remotely. What we design and build, how projects are priced in rupees and how we work with your team."
+  },
+  "blocks": [
+    {
+      "type": "pageHero",
+      "eyebrow": "About",
+      "headline": "We're a design studio that likes finishing things.",
+      "subhead": "Plenty of good design never makes it past the Figma file. We set Mellon up so that the same team designs the work and gets it live."
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "The company",
+          "body": "Mellon Design Pvt Ltd is a registered Indian company, started in 2023. We work remotely, with clients in India and every other country, so there's no office to visit. We're a small, senior team, and we keep it that way so that experienced people do the design instead of only presenting it."
+        },
+        {
+          "heading": "Who we design for",
+          "body": "Startups shaping a first product, established businesses replacing an old website, and product teams that need a design system before the next release. We cover sixteen industries, from fintech and SaaS to fashion, restaurants and real estate."
+        },
+        {
+          "heading": "What we make",
+          "body": "Brand identities, websites, mobile apps, dashboards, online stores and the design systems behind them. We also run UX audits, SEO and content, social media and paid advertising for teams that want design and growth work in one place."
+        },
+        {
+          "heading": "How we build",
+          "body": "Websites go live in Webflow, Framer, WordPress or custom code. We choose with you, based on who will update the site and how often, and hand over documentation at the end."
+        },
+        {
+          "heading": "What it costs",
+          "body": "Our service pages show typical ranges in rupees, before tax. For a defined project you get one fixed price before we begin. For continuing work, choose hourly billing or a monthly retainer."
+        },
+        {
+          "heading": "How to reach us",
+          "body": "Write to {email} or use the contact page. We're open Monday to Friday, 9 am to 6 pm IST, and usually reply within one business day."
+        }
+      ]
+    },
+    {
+      "type": "pageLinks",
+      "heading": "More about the studio.",
+      "links": [
+        {
+          "slug": "ai",
+          "title": "How we use AI",
+          "body": "Where AI tools help us, where we don't use them, and who takes responsibility."
+        },
+        {
+          "slug": "process",
+          "title": "How a project runs",
+          "body": "What happens from the first call to handover, step by step."
+        },
+        {
+          "slug": "security",
+          "title": "Security and confidentiality",
+          "body": "How your files, passwords and unreleased plans are handled."
+        },
+        {
+          "slug": "sustainability",
+          "title": "Sustainability and affordability",
+          "body": "How we keep design work useful for longer, and our affordability programme for local businesses with good intentions."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "headline": "Let's talk about your project.",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

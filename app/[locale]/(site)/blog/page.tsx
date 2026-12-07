@@ -27,11 +27,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const { blogPage } = getSiteContent(locale);
+  // A market with no posts yet has an empty page here: live, but kept out of
+  // search and out of the other blogs' hreflang until it has something to read.
+  const counts = await Promise.all(
+    enabledLocaleCodes.map(async (code) => {
+      const posts = await getPublishedPosts(code).catch(() => null);
+      return { code, posts };
+    }),
+  );
   return buildMetadata({
     locale,
     path: "/blog",
     title: blogPage.label,
     description: blogPage.intro,
+    noindex: counts.some(({ code, posts }) => code === locale && posts?.length === 0),
+    locales: counts
+      .filter(({ code, posts }) => code === locale || (posts?.length ?? 0) > 0)
+      .map(({ code }) => code),
   });
 }
 

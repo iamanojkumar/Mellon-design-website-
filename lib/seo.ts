@@ -3,6 +3,8 @@ import { defaultLocale, enabledLocales, getLocaleConfig } from "@/lib/locale";
 import { getSiteUrl } from "@/lib/env";
 import { getServices, getSiteContent } from "@/lib/content";
 import organization from "@/content/organization.json";
+import type { CanonicalLocale } from "@/lib/canonical";
+import { PAGE_LOCALES_META } from "@/lib/page-locales";
 
 type BuildMetadataArgs = {
   locale: string;
@@ -31,6 +33,12 @@ type BuildMetadataArgs = {
    * alternates to those; omit for pages that exist in every enabled locale.
    */
   locales?: string[];
+  /**
+   * Which locale's URL is canonical for this page (lib/canonical.ts). Locales
+   * that only repeat another's copy point there and drop out of hreflang.
+   * Omit when every locale's version is its own page.
+   */
+  canonicalLocale?: CanonicalLocale;
 };
 
 // Shown whenever a page (or its locale) has no image of its own.
@@ -50,15 +58,20 @@ export function buildMetadata({
   noindex = false,
   canonicalOverride,
   locales,
+  canonicalLocale = (code) => code,
 }: BuildMetadataArgs): Metadata {
   const siteUrl = getSiteUrl();
   const image = ogImage ?? getLocaleConfig(locale)?.ogImage ?? DEFAULT_OG_IMAGE;
-  const canonicalPath = `/${locale}${path}`;
+  const canonicalCode = canonicalLocale(locale);
+  const canonicalPath = `/${canonicalCode}${path}`;
   const canonical = canonicalOverride || `${siteUrl}${canonicalPath}`;
 
-  const alternates = locales
+  const existing = locales
     ? enabledLocales.filter((alt) => locales.includes(alt.code))
     : enabledLocales;
+  const alternates = existing.filter((alt) =>
+    canonicalCode === locale ? canonicalLocale(alt.code) === alt.code : alt.code === canonicalCode,
+  );
 
   const languages: Record<string, string> = {};
   for (const alt of alternates) {
@@ -75,6 +88,9 @@ export function buildMetadata({
     title,
     description,
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(existing.length < enabledLocales.length
+      ? { other: { [PAGE_LOCALES_META]: existing.map((alt) => alt.code).join(",") } }
+      : {}),
     alternates: {
       canonical,
       languages,

@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "title": "Design agency for UK brands and digital products - Mellon",
+    "description": "Mellon is a design agency working with UK teams on branding, websites, apps and design systems. Prices in pounds, a fixed quote before we start, one team throughout."
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Mellon Design",
+      "headline": "Brand, website and product, designed by one team.",
+      "subhead": "Mellon is a design agency for UK companies that would rather brief one studio than three. We design the identity, the site and the product, then build what we designed.",
+      "primaryCta": {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      "secondaryCta": {
+        "label": "See our services",
+        "href": "/services"
+      }
+    },
+    {
+      "type": "film",
+      "title": "Mellon brand film: bubble characters raining down",
+      "poster": "/media/home/mellon-rain/poster.jpg",
+      "sources": [
+        {
+          "src": "/media/home/mellon-rain/rain-720.mp4",
+          "media": "(max-width: 900px)"
+        },
+        {
+          "src": "/media/home/mellon-rain/rain-1080.mp4"
+        }
+      ],
+      "pause": "Pause video",
+      "overlap": true,
+      "play": "Play video"
+    },
+    {
+      "type": "projectsPreview",
+      "eyebrow": "Selected work",
+      "headline": "Latest case studies.",
+      "body": "Recent work from the studio. Where a project is our own concept rather than a client commission, its page says so.",
+      "viewLink": "View project →",
+      "viewAll": "View all projects →",
+      "empty": "No case studies published in this market yet.",
+      "limit": 3
+    },
+    {
+      "type": "servicesGrid",
+      "hideOnDesktop": [
+        "growth-content"
+      ],
+      "eyebrow": "What we do",
+      "headline": "Fifteen services, and no relay race between agencies.",
+      "body": "Take one service on its own, such as a UX audit or a logo and brand manual, or combine several. The people who made the design decisions stay on the project until it ships.",
+      "categories": [
+        {
+          "id": "brand",
+          "label": "Brand and end-to-end"
+        },
+        {
+          "id": "product-ux",
+          "label": "Product and UX"
+        },
+        {
+          "id": "growth-content",
+          "label": "Growth and content"
+        }
+      ]
+    },
+    {
+      "type": "industriesChips",
+      "eyebrow": "Who we work with",
+      "headline": "Sixteen industries, each with its own page.",
+      "body": "See what we design for your sector, which services it usually needs, and the case studies that relate to it."
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "Working with UK teams",
+          "body": "We work remotely with clients in every country. With UK teams that means video calls and shared files. Our working day overlaps with your morning, so reviews and questions happen live, and the afternoon is yours to gather feedback."
+        },
+        {
+          "heading": "Prices in pounds",
+          "body": "Most service pages show what the work usually costs in pounds, before tax, next to what agencies typically quote. You get a fixed price before anything starts."
+        },
+        {
+          "heading": "Case studies set in the UK",
+          "body": "Many of the projects on this site are concepts set in Britain, such as Pemberton Hale, a London-led law firm. They show how we handle UK conventions before you brief us on yours."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "withForm": true,
+      "headline": "What are you working on?",
+      "body": "Send us a few lines about the project and where it has got to. We'll say whether we're a good fit, and if we aren't, we'll say that too.",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

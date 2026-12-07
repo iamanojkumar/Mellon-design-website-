@@ -40,8 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     ogImageAlt: app.meta.ogImageAlt,
     twitterCard: "summary_large_image",
     // Shared English copy in every locale: one indexed URL (see lib/apps.ts).
-    canonicalOverride: `${getSiteUrl()}/${APPS_CANONICAL_LOCALE}/apps/${slug}`,
-    locales: [APPS_CANONICAL_LOCALE],
+    canonicalLocale: () => APPS_CANONICAL_LOCALE,
   });
 }
 

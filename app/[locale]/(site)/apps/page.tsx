@@ -24,8 +24,7 @@ export async function generateMetadata({
     title: appsHub.metaTitle,
     description: appsHub.metaDescription,
     // Shared English copy in every locale: one indexed URL (see lib/apps.ts).
-    canonicalOverride: `${getSiteUrl()}/${APPS_CANONICAL_LOCALE}/apps`,
-    locales: [APPS_CANONICAL_LOCALE],
+    canonicalLocale: () => APPS_CANONICAL_LOCALE,
   });
 }
 

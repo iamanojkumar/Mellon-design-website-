@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Contact Mellon: talk to our design team in India",
+    "description": "Planning a brand, website or app? Contact Mellon's design team in India by chat, form or email, Monday to Friday, 9 am to 6 pm IST. Replies usually take one business day."
+  },
+  "blocks": [
+    {
+      "type": "contact",
+      "eyebrow": "Contact",
+      "headline": "Let's discuss your project.",
+      "subhead": "Chat with our assistant or fill in the form: what you're making, your budget in rupees if you have one, and when you'd like to launch. We're open Monday to Friday, 9 am to 6 pm IST, and usually reply within one business day.",
+      "directEmailLabel": "You can also email us at"
+    }
+  ]
+}

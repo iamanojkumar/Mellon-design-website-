@@ -101,6 +101,20 @@ function firstInChain<T>(
   return undefined;
 }
 
+/** The locale in the chain whose own content is used, so the page's original. */
+function ownerInChain(locale: string, has: (code: string) => boolean): string {
+  return getLocaleChain(locale).find(has) ?? locale;
+}
+
+/** Which locale's file a page, or the services/industries list, comes from. */
+export function getPageOwner(locale: string, key: PageKey): string {
+  return ownerInChain(locale, (code) => contentRegistry[code]?.pages?.[key] !== undefined);
+}
+
+export function getListOwner(locale: string, list: "services" | "industries"): string {
+  return ownerInChain(locale, (code) => contentRegistry[code]?.[list] !== undefined);
+}
+
 /** A page doc: the locale's own if it has one, otherwise inherited whole. */
 export function getPage(locale: string, key: PageKey): PageDoc {
   const page = firstInChain(locale, (code) => contentRegistry[code]?.pages?.[key]);

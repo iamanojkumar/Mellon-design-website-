@@ -4,10 +4,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import "flag-icons/css/flag-icons.min.css";
 import { allLocales, enabledLocales } from "@/lib/locale";
+import { PAGE_LOCALES_META } from "@/lib/page-locales";
 import styles from "./LanguageSwitcher.module.css";
 
 // A search box only earns its space once the list gets long.
 const SEARCH_THRESHOLD = 6;
+
+/** The locales this page exists in, or null when it exists in all of them. */
+function readPageLocales(): string[] | null {
+  const content = document.querySelector<HTMLMetaElement>(`meta[name="${PAGE_LOCALES_META}"]`)?.content;
+  return content ? content.split(",") : null;
+}
 
 type LanguageSwitcherProps = {
   locale: string;
@@ -46,6 +53,13 @@ export function LanguageSwitcher({
   const suffix = pathname.startsWith(`/${locale}`)
     ? pathname.slice(`/${locale}`.length)
     : "";
+  // A project, article or service can be missing in another market: link to the
+  // page above it there (/projects/x becomes /projects) rather than to a 404.
+  // The menu only renders once opened, so the document is always available.
+  const pageLocales = open ? readPageLocales() : null;
+  const parent = suffix.replace(/\/[^/]*\/?$/, "");
+  const hrefFor = (code: string) =>
+    `/${code}${!pageLocales || pageLocales.includes(code) ? suffix : parent}`;
 
   const needle = query.trim().toLowerCase();
   const results = needle
@@ -146,7 +160,7 @@ export function LanguageSwitcher({
                     // locale as a fresh document (no curtain, no in-place remount of the whole tree).
                     // eslint-disable-next-line @next/next/no-html-link-for-pages
                     <a
-                      href={`/${item.code}${suffix}`}
+                      href={hrefFor(item.code)}
                       role="option"
                       aria-selected={isActive}
                       data-no-transition

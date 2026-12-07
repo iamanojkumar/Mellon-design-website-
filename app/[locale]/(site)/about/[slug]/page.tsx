@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage, getSiteContent } from "@/lib/content";
+import { pageCanonical } from "@/lib/canonical";
 import { companyPages, getCompanyPage, getCompanyPageLabel, isVisible } from "@/lib/company-pages";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/env";
@@ -32,6 +33,7 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     locales: company.locales,
+    canonicalLocale: pageCanonical(company.key),
     noindex: company.draft,
   });
 }

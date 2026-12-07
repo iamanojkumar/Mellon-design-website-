@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "title": "Design agency in India for brand, web and product - Mellon",
+    "description": "Mellon is a design agency in India for branding, websites, apps, SaaS products and design systems. Prices in rupees, a fixed quote up front, and the same team to launch."
+  },
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Mellon Design",
+      "headline": "A design agency in India that also builds what it designs.",
+      "subhead": "We work with founders, product teams and marketing heads on brand identity, websites, apps and design systems. The team that designs your screens is the team that ships them.",
+      "primaryCta": {
+        "label": "Start a project",
+        "href": "/contact"
+      },
+      "secondaryCta": {
+        "label": "See our services",
+        "href": "/services"
+      }
+    },
+    {
+      "type": "film",
+      "title": "Mellon brand film: bubble characters raining down",
+      "poster": "/media/home/mellon-rain/poster.jpg",
+      "sources": [
+        {
+          "src": "/media/home/mellon-rain/rain-720.mp4",
+          "media": "(max-width: 900px)"
+        },
+        {
+          "src": "/media/home/mellon-rain/rain-1080.mp4"
+        }
+      ],
+      "pause": "Pause video",
+      "overlap": true,
+      "play": "Play video"
+    },
+    {
+      "type": "projectsPreview",
+      "eyebrow": "Selected work",
+      "headline": "What we've made lately.",
+      "body": "New case studies from the studio. Self-initiated concepts are marked as concepts on their own pages.",
+      "viewLink": "View project →",
+      "viewAll": "View all projects →",
+      "empty": "No case studies published in this market yet.",
+      "limit": 3
+    },
+    {
+      "type": "servicesGrid",
+      "hideOnDesktop": [
+        "growth-content"
+      ],
+      "eyebrow": "What we do",
+      "headline": "Fifteen services under one roof.",
+      "body": "Early-stage teams often need a logo, a website and an app in the same year. You can brief all three here, in whatever order the business needs them.",
+      "categories": [
+        {
+          "id": "brand",
+          "label": "Brand and end-to-end"
+        },
+        {
+          "id": "product-ux",
+          "label": "Product and UX"
+        },
+        {
+          "id": "growth-content",
+          "label": "Growth and content"
+        }
+      ]
+    },
+    {
+      "type": "industriesChips",
+      "eyebrow": "Who we work with",
+      "headline": "Find your industry.",
+      "body": "From fintech and SaaS to restaurants, real estate and education: each page lists what we design for that sector and the related case studies."
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "Same country, same working day",
+          "body": "Mellon is an Indian company that works remotely, Monday to Friday, 9 am to 6 pm IST. We meet teams across India on video calls and share files online, with no time difference to plan around."
+        },
+        {
+          "heading": "Prices in rupees",
+          "body": "Most service pages list typical costs in rupees, before tax, for a small, medium and larger scope. We agree a fixed price with you before work begins."
+        },
+        {
+          "heading": "Start small if you want to",
+          "body": "A UX audit, one product flow or a landing page is a sensible first project. If it goes well, the next piece starts with people who already know your product."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "withForm": true,
+      "headline": "Tell us about your project.",
+      "body": "A short note is enough: what you're making, who it's for and when you need it. We'll reply with an honest view on whether we can help and what to do first.",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

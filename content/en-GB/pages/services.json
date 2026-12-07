@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Design services for UK companies, priced in pounds - Mellon",
+    "description": "Branding, web design, UI/UX, apps, design systems and more for UK companies. Fifteen services with typical prices in pounds and a fixed quote before work starts."
+  },
+  "blocks": [
+    {
+      "type": "pageHero",
+      "eyebrow": "Services",
+      "headline": "Design services for UK companies, with the prices shown.",
+      "subhead": "Pick a service to see what's included, what isn't, how the work runs and what it usually costs in pounds."
+    },
+    {
+      "type": "serviceCards",
+      "viewLink": "View service →",
+      "categories": [
+        {
+          "id": "brand",
+          "label": "Brand and end-to-end"
+        },
+        {
+          "id": "product-ux",
+          "label": "Product and UX"
+        },
+        {
+          "id": "growth-content",
+          "label": "Growth and content"
+        }
+      ]
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "Fixed price or retainer",
+          "body": "A defined piece of work gets a fixed price before we start. If you need design help month after month, a retainer or hourly billing usually makes more sense."
+        },
+        {
+          "heading": "One service or several",
+          "body": "A rebrand often turns into a new website. Because the same team does both, the second project doesn't begin with a fresh round of briefing."
+        },
+        {
+          "heading": "What we leave out",
+          "body": "Each service page lists what we don't do, so you can plan for it. For example, our branding work doesn't include trademark checks or print production."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "headline": "Can't tell which one you need?",
+      "body": "Describe the problem instead. We'll suggest the smallest piece of work that would solve it.",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

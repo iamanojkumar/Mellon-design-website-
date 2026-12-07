@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Contact Mellon: start a design project from the UK",
+    "description": "Brief Mellon on a branding, web or product design project in the UK. Chat with our assistant, send the form or email us. We usually reply within one business day."
+  },
+  "blocks": [
+    {
+      "type": "contact",
+      "eyebrow": "Contact",
+      "headline": "Brief us on your project.",
+      "subhead": "Use the assistant to talk it through, or go straight to the form. A rough budget in pounds and a target date help us give you a useful answer. A person replies to every enquiry, usually within one business day.",
+      "directEmailLabel": "Prefer email? Write to"
+    }
+  ]
+}

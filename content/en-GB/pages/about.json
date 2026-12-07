@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "About Mellon, a design agency working with UK teams",
+    "description": "Who Mellon is, how we work remotely with UK companies, and what you can expect on cost, contact and the people doing the work."
+  },
+  "blocks": [
+    {
+      "type": "pageHero",
+      "eyebrow": "About",
+      "headline": "A small senior studio, a few hours ahead of you.",
+      "subhead": "Mellon designs brands, websites and digital products for UK companies, and works remotely with clients in every country. Here's what that means in practice."
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "Who does the work",
+          "body": "A small team of senior designers and developers. The people you meet at the start are the people who do the work, and they stay on it until handover."
+        },
+        {
+          "heading": "What working remotely looks like",
+          "body": "There's no office to visit, in the UK or elsewhere. We meet on video calls during your morning and share designs in Figma, where you can comment at any time."
+        },
+        {
+          "heading": "What you can brief us on",
+          "body": "Branding, graphic design, web design, UI/UX, product and SaaS design, mobile apps, e-commerce, design systems, UX audits, motion, SEO and content, social media and paid advertising. Book one, or run several as a single end-to-end project."
+        },
+        {
+          "heading": "How design reaches the browser",
+          "body": "We build in Webflow, Framer, WordPress or custom code, depending on who will edit the site afterwards. Designers and developers sit on the same project, so details survive the build."
+        },
+        {
+          "heading": "How we charge",
+          "body": "Scoped projects have a fixed price in pounds, agreed before we start. Ongoing work can run by the hour or as a monthly retainer. The usual ranges are on our service pages, before tax."
+        },
+        {
+          "heading": "When we're not the right choice",
+          "body": "If you need a team in the room every week, a UK-based studio will suit you better. We'd rather tell you that on the first call than in the third month."
+        }
+      ]
+    },
+    {
+      "type": "pageLinks",
+      "heading": "Read the detail.",
+      "links": [
+        {
+          "slug": "ai",
+          "title": "How we use AI",
+          "body": "Which AI tools we use, which work we keep them away from, and who answers for the result."
+        },
+        {
+          "slug": "process",
+          "title": "How a project runs",
+          "body": "The stages of a project, what each one produces and what we need from you."
+        },
+        {
+          "slug": "security",
+          "title": "Security and confidentiality",
+          "body": "How we look after your files, logins and anything confidential."
+        },
+        {
+          "slug": "sustainability",
+          "title": "Sustainability and affordability",
+          "body": "Why we design things to last, and how our affordability programme helps local businesses with good intentions."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "headline": "Have a project in mind?",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

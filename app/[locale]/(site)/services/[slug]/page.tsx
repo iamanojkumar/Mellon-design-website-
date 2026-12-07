@@ -8,6 +8,7 @@ import {
   getSiteContent,
 } from "@/lib/content";
 import { enabledLocaleCodes } from "@/lib/locale";
+import { serviceCanonical } from "@/lib/canonical";
 import { isCompanyPagePublished } from "@/lib/company-pages";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/env";
@@ -49,6 +50,7 @@ export async function generateMetadata({
     description: service.metaDescription ?? service.summary,
     // Other languages keep their own service lists, so only link the locales that have this one.
     locales: enabledLocaleCodes.filter((code) => getServices(code).some((item) => item.slug === slug)),
+    canonicalLocale: serviceCanonical(slug),
   });
 }
 

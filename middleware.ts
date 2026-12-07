@@ -38,6 +38,10 @@ const LEGACY_SECTIONS = [
   "our-approach",
   "dma-intelligence",
   "getreplies",
+  "approach",
+  "clients",
+  "participant",
+  "runners-high",
   "projects/website",
   "projects/app",
 ];
@@ -58,6 +62,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   [encodeURI("/hi/संपर्क-करें")]: "/contact",
   "/sv/om-oss": "/about",
   "/about-mellon-design": "/about",
+  "/about-us": "/about",
   "/design-agency-contact": "/contact",
   "/industries/non-profit": "/industries/nonprofit-branding",
   "/industries/fashion": "/industries/fashion-brand-design",

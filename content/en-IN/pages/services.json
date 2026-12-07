@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Design services in India: brand, web, app and SaaS - Mellon",
+    "description": "Fifteen design services from an Indian agency that works remotely: branding, website design, UI/UX, mobile apps, SaaS, design systems and more, with typical prices in rupees."
+  },
+  "blocks": [
+    {
+      "type": "pageHero",
+      "eyebrow": "Services",
+      "headline": "Design services in India, from first logo to live product.",
+      "subhead": "Every page below explains the deliverables, the process and the typical cost in rupees, so you can compare before you call."
+    },
+    {
+      "type": "serviceCards",
+      "viewLink": "View service →",
+      "categories": [
+        {
+          "id": "brand",
+          "label": "Brand and end-to-end"
+        },
+        {
+          "id": "product-ux",
+          "label": "Product and UX"
+        },
+        {
+          "id": "growth-content",
+          "label": "Growth and content"
+        }
+      ]
+    },
+    {
+      "type": "textSections",
+      "sections": [
+        {
+          "heading": "If you're launching something new",
+          "body": "Start with branding and web design, or with UI/UX design if the product comes first. End-to-end design puts them under one plan and one fixed price."
+        },
+        {
+          "heading": "If you already have a product",
+          "body": "A UX audit shows what to fix first. From there, product design, SaaS design or a design system deals with the causes one by one."
+        },
+        {
+          "heading": "If you need more customers",
+          "body": "SEO and content, social media and paid advertising sit beside the design team, so ads, landing pages and the website all look like the same company."
+        }
+      ]
+    },
+    {
+      "type": "closingCta",
+      "headline": "Want a second opinion on scope?",
+      "body": "Share what you have, even if it's a rough note. We'll tell you which services you need now and which can wait.",
+      "cta": {
+        "label": "Start a project",
+        "href": "/contact"
+      }
+    }
+  ]
+}

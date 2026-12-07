@@ -28,8 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     ogImageAlt: app.meta.ogImageAlt,
     // The tool itself has almost no text; the details page is the one to rank.
     noindex: true,
-    canonicalOverride: `${getSiteUrl()}/${APPS_CANONICAL_LOCALE}${appEditorPath(slug)}`,
-    locales: [APPS_CANONICAL_LOCALE],
+    canonicalLocale: () => APPS_CANONICAL_LOCALE,
   });
 }
 
