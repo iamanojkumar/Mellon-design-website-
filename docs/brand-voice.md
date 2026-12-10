@@ -78,3 +78,12 @@ A small, senior studio talking plainly to a busy peer: confident, specific, a li
   - So the name and H1 carry the niche phrase, and the title tag adds "animated logo maker".
   - Volumes were not checked. Confirm with Search Console or a keyword tool before naming the next app the same way.
   - In body copy, after the first mention, it's "the animator".
+
+## Mellon Product Canvas (2026-12-10)
+
+- **Search phrase:** "product discovery canvas", in the title, the eyebrow, the H1, the first paragraph and two H2s. Volume was not checked. "Product canvas" alone belongs to Roman Pichler's framework, a Google Labs experiment and Miro templates; "product discovery canvas" results are mostly static templates. So the copy leads with what they lack: every card is a real document.
+- **Facts come from the app's own README** (`code/mellon-canvas`): cards that open files in a side panel, text files dropped onto the canvas, text cards, connections, groups that collapse, feasibility score badges (green 7+, orange 4–6, grey below), copying a card's trail for AI agents, a home page of canvases, a file manager, and a research chat on the visitor's own Anthropic key (kept in the browser, not stored, backups before writes, changes applied by the user). Guests get a blank canvas in that tab only; files and chat need a Mellon account.
+- **Left out on purpose:** the Jotform and Granola strips in the walkthrough are presentation mock-ups, and GitHub and Vercel are an idea, not a feature. Don't describe any of them as integrations until they exist.
+- **It is an early version,** and the FAQ says so. The CRM admin case in the walkthrough is the owner's own research; the copy names its one figure (36 online discussions) as the owner's video does.
+- **The hub no longer says "no account to create":** the canvas has accounts. The owner's line "We design lightweight web apps for simple use cases" is kept.
+

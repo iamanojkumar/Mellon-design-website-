@@ -18,11 +18,59 @@ import { defaultLocale, enabledLocaleCodes } from "@/lib/locale";
 
 export type AppVideo = { src: string; poster: string; width: number; height: number; alt?: string };
 export type AppGalleryItem = AppVideo & { caption: string; alt: string };
-export type AppEntry = (typeof data.apps)[number];
+export type AppImage = { src: string; width: number; height: number; alt: string };
+/** A walkthrough on YouTube, shown as a poster until the visitor presses play. */
+export type AppYouTube = {
+  id: string;
+  title: string;
+  description: string;
+  /** ISO date the video was published on YouTube (for VideoObject JSON-LD). */
+  uploadDate: string;
+  /** ISO 8601 duration, e.g. PT5M32S. */
+  duration: string;
+  poster: AppImage;
+};
+
+export type AppEntry = {
+  slug: string;
+  name: string;
+  applicationCategory: string;
+  /** Static editor in public/apps/{slug}/, framed at /{locale}/apps/{slug}/editor. */
+  editorSrc?: string;
+  appMetaTitle?: string;
+  frameTitle?: string;
+  /** The app runs on its own site: "Try" links here and there is no /editor page. */
+  externalUrl?: string;
+  meta: {
+    title: string;
+    description: string;
+    ogImage: string;
+    ogImageWidth: number;
+    ogImageHeight: number;
+    ogImageAlt: string;
+  };
+  /** A card shows a loop video, or a still image. */
+  card: { summary: string; video?: AppVideo & { alt: string }; image?: AppImage };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    tryLabel: string;
+    marquee?: { label: string; note: string; items: (AppVideo & { alt: string })[] };
+    youtube?: AppYouTube;
+  };
+  steps: { eyebrow: string; headline: string; body: string; steps: { title: string; body: string }[] };
+  features: { heading: string; items: { title: string; body: string }[] };
+  editor: { heading: string; body: string; image: string; width: number; height: number; alt: string };
+  gallery?: { heading: string; intro: string; items: AppGalleryItem[] };
+  sections: { heading: string; body: string }[];
+  faq: { heading: string; items: { q: string; a: string }[] };
+  closing: { headline: string; body: string };
+};
 export type AppsHubCopy = typeof data.hub;
 
 export const appsHub: AppsHubCopy = data.hub;
-export const apps: AppEntry[] = data.apps;
+export const apps: AppEntry[] = data.apps as AppEntry[];
 
 export function getApp(slug: string): AppEntry | undefined {
   return apps.find((app) => app.slug === slug);
@@ -39,6 +87,16 @@ export function appEditorPath(slug: string): string {
 /** Every locale × app pair, for generateStaticParams. */
 export function appParams(): { locale: string; slug: string }[] {
   return enabledLocaleCodes.flatMap((locale) => apps.map((app) => ({ locale, slug: app.slug })));
+}
+
+/** Every locale × app that has its own editor page (apps on their own site have none). */
+export function editorAppParams(): { locale: string; slug: string }[] {
+  return appParams().filter(({ slug }) => Boolean(getApp(slug)?.editorSrc));
+}
+
+/** Where "Try" goes, within a locale: the app's own site, or its full-screen editor. */
+export function appTryHref(app: AppEntry, locale: string): string {
+  return app.externalUrl ?? `/${locale}${appEditorPath(app.slug)}`;
 }
 
 /** The canonical locale for every apps page (the copy is shared, so one URL is indexed). */

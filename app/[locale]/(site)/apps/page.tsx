@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/blocks/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -70,13 +71,24 @@ export default async function AppsIndexPage({ params }: { params: Promise<{ loca
           <RevealGroup as="ul" className={styles.grid}>
             {apps.map((app) => (
               <li key={app.slug} className={styles.card}>
-                <LoopVideo
-                  {...app.card.video}
-                  alt={app.card.video.alt}
-                  pauseLabel={site.blogPage.pauseAnimation}
-                  playLabel={site.blogPage.playAnimation}
-                  className={styles.cardMedia}
-                />
+                {app.card.video ? (
+                  <LoopVideo
+                    {...app.card.video}
+                    alt={app.card.video.alt}
+                    pauseLabel={site.blogPage.pauseAnimation}
+                    playLabel={site.blogPage.playAnimation}
+                    className={styles.cardMedia}
+                  />
+                ) : app.card.image ? (
+                  <Image
+                    src={app.card.image.src}
+                    alt={app.card.image.alt}
+                    width={app.card.image.width}
+                    height={app.card.image.height}
+                    sizes="(min-width: 900px) 33vw, 100vw"
+                    className={`${styles.cardMedia} ${styles.cardImage}`}
+                  />
+                ) : null}
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>
                     {/* Stretched over the whole card (::after); the pause button sits above it. */}

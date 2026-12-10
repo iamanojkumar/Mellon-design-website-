@@ -29,7 +29,12 @@ export function ClosingCta({
           )}
           {!form && (
             <FadeIn as="span" whenVisible delay={0.5} className={styles.closingCtaWrap}>
-              <Cta label={block.cta.label} href={`/${locale}${block.cta.href}`} variant="primary" context="home" />
+              <Cta
+                label={block.cta.label}
+                href={/^https?:\/\//.test(block.cta.href) ? block.cta.href : `/${locale}${block.cta.href}`}
+                variant="primary"
+                context="home"
+              />
             </FadeIn>
           )}
         </div>

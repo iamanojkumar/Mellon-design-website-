@@ -63,6 +63,16 @@
   border-radius: var(--radius-md);
 }
 
+/* A still image in place of a loop video: same square as the video cards. */
+.cardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--color-paper-tint);
+}
+
 .cardBody {
   display: flex;
   flex-direction: column;

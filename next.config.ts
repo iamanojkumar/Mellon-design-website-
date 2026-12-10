@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Media already published on the owner's portfolio (Supabase Storage, public bucket "Media").
+    remotePatterns: [
+      { protocol: "https", hostname: "obnmzsdhleaspbylrxrg.supabase.co", pathname: "/storage/v1/object/public/Media/**" },
+    ],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",

@@ -10,8 +10,9 @@ import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import { LoopVideo } from "@/components/apps/LoopVideo";
 import { VideoMarquee } from "@/components/apps/VideoMarquee";
+import { YouTubeFacade } from "@/components/apps/YouTubeFacade";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { APPS_CANONICAL_LOCALE, appEditorPath, appParams, appsHub, getApp } from "@/lib/apps";
+import { APPS_CANONICAL_LOCALE, appEditorPath, appParams, appTryHref, appsHub, getApp } from "@/lib/apps";
 import { getSiteContent } from "@/lib/content";
 import { getSiteUrl } from "@/lib/env";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -53,7 +54,8 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
   const siteUrl = getSiteUrl();
   const localePrefix = `/${locale}`;
   const canonical = `${siteUrl}/${APPS_CANONICAL_LOCALE}/apps/${slug}`;
-  const appHref = `${localePrefix}${appEditorPath(slug)}`;
+  const appHref = appTryHref(app, locale);
+  const video = app.hero.youtube;
   const loopLabels = { pauseLabel: site.blogPage.pauseAnimation, playLabel: site.blogPage.playAnimation };
 
   return (
@@ -77,8 +79,24 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
           operatingSystem: "Any (runs in a web browser)",
           browserRequirements: "Requires JavaScript and a recent web browser.",
           creator: { "@type": "Organization", name: site.org.legalName, url: siteUrl },
+          ...(app.externalUrl ? { installUrl: app.externalUrl } : {}),
         }}
       />
+      {video && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: video.title,
+            description: video.description,
+            thumbnailUrl: video.poster.src,
+            uploadDate: video.uploadDate,
+            duration: video.duration,
+            embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+            contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -110,20 +128,31 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
             </FadeIn>
           </div>
         </Container>
-        {/* Full-bleed marquee of sample loops; only the tile at the middle of the screen plays. */}
-        <FadeIn whenVisible delay={0.3} className={styles.heroMarquee}>
-          <VideoMarquee
-            videos={app.hero.marquee.items}
-            labels={{
-              region: app.hero.marquee.label,
-              pause: site.projectsPage.gallery.pause,
-              play: site.projectsPage.gallery.play,
-            }}
-          />
-        </FadeIn>
-        <Container>
-          <p className={styles.note}>{app.hero.marquee.note}</p>
-        </Container>
+        {video && (
+          <Container>
+            <FadeIn whenVisible delay={0.3} className={styles.heroMarquee}>
+              <YouTubeFacade video={video} playLabel={site.projectsPage.gallery.play} />
+            </FadeIn>
+          </Container>
+        )}
+        {app.hero.marquee && (
+          <>
+            {/* Full-bleed marquee of sample loops; only the tile at the middle of the screen plays. */}
+            <FadeIn whenVisible delay={0.3} className={styles.heroMarquee}>
+              <VideoMarquee
+                videos={app.hero.marquee.items}
+                labels={{
+                  region: app.hero.marquee.label,
+                  pause: site.projectsPage.gallery.pause,
+                  play: site.projectsPage.gallery.play,
+                }}
+              />
+            </FadeIn>
+            <Container>
+              <p className={styles.note}>{app.hero.marquee.note}</p>
+            </Container>
+          </>
+        )}
       </section>
 
       <Process block={{ type: "process", ...app.steps }} />
@@ -167,6 +196,7 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
         </Container>
       </section>
 
+      {app.gallery && (
       <section className={styles.section} aria-labelledby="gallery">
         <Container>
           <h2 id="gallery" className={styles.sectionHeading}>
@@ -188,6 +218,7 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
           </RevealGroup>
         </Container>
       </section>
+      )}
 
       <section className={`${styles.section} ${styles.tinted}`}>
         <Container className={styles.twoCol}>
@@ -225,8 +256,8 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
           type: "closingCta",
           headline: app.closing.headline,
           body: app.closing.body,
-          // ClosingCta adds the locale prefix.
-          cta: { label: app.hero.tryLabel, href: appEditorPath(slug) },
+          // ClosingCta adds the locale prefix to a path; an app's own site is a full URL.
+          cta: { label: app.hero.tryLabel, href: app.externalUrl ?? appEditorPath(slug) },
         }}
         locale={locale}
       />

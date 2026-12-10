@@ -1,15 +1,156 @@
 {
   "hub": {
     "metaTitle": "Lightweight web apps for simple jobs — Mellon",
-    "metaDescription": "Small browser apps designed by Mellon. Each one does a single job and runs in your browser, with nothing to install and no account to create.",
+    "metaDescription": "Small browser apps designed by Mellon. Each one runs in your browser, with nothing to install.",
     "breadcrumb": "Apps",
     "eyebrow": "Apps",
     "headline": "Lightweight apps for simple jobs.",
-    "subhead": "We design lightweight web apps for simple use cases. Each one does a single job and runs in your browser — nothing to install, no account to create.",
+    "subhead": "We design lightweight web apps for simple use cases. Each one runs in your browser, with nothing to install.",
     "listHeading": "Available now.",
     "viewLabel": "View app"
   },
   "apps": [
+    {
+      "slug": "mellon-product-canvas",
+      "name": "Mellon Product Canvas",
+      "applicationCategory": "DesignApplication",
+      "externalUrl": "https://canvas.mellon.design/",
+      "meta": {
+        "title": "Mellon Product Canvas: a product discovery canvas — Mellon",
+        "description": "A product discovery canvas where every card is a real document. Link personas, stories and ideas to feature documents and prototypes, with the evidence one click away.",
+        "ogImage": "/images/apps/mellon-product-canvas-og.jpg",
+        "ogImageWidth": 1200,
+        "ogImageHeight": 630,
+        "ogImageAlt": "Research cards on a dotted canvas linked by colored lines to a web app wireframe, with the words Persona to Prototype, on one board."
+      },
+      "card": {
+        "summary": "A product discovery canvas where every card opens a real document, from persona to prototype.",
+        "image": {
+          "src": "https://obnmzsdhleaspbylrxrg.supabase.co/storage/v1/object/public/Media/7bb0058b-430b-4d85-9d00-ae6d99d0115f.webp",
+          "width": 1920,
+          "height": 872,
+          "alt": "Mellon Product Canvas: a CRM admin persona card on the left, linked to two story cards, a group of seven scored ideas, two feature documents, an interview guide, a survey, design approaches and two prototype cards."
+        }
+      },
+      "hero": {
+        "eyebrow": "Product discovery canvas",
+        "headline": "A product discovery canvas where every card is a real document.",
+        "intro": "Mellon Product Canvas is a product discovery canvas for designers, product managers and researchers. Each card opens its own file — a persona, a story, a hypothesis, a feature document or a prototype — and the lines between cards show how one idea led to the next. The evidence behind every decision stays one click away.",
+        "tryLabel": "Open the canvas",
+        "youtube": {
+          "id": "ETqF_vAXLos",
+          "title": "This AI Canvas Turns Real User Research Into Prototypes (Built with Claude Code)",
+          "description": "A walkthrough of Mellon Product Canvas: one case, CRM admins, from a research-backed persona to stories, scored ideas, feature documents, user flows and animated prototypes, on one board.",
+          "uploadDate": "2026-12-10T02:06:22-08:00",
+          "duration": "PT5M33S",
+          "poster": {
+            "src": "https://obnmzsdhleaspbylrxrg.supabase.co/storage/v1/object/public/Media/7bb0058b-430b-4d85-9d00-ae6d99d0115f.webp",
+            "width": 1920,
+            "height": 872,
+            "alt": "Mellon Product Canvas walkthrough: a persona card linked through stories and scored ideas to feature documents and prototype cards."
+          }
+        }
+      },
+      "steps": {
+        "eyebrow": "How it works",
+        "headline": "From persona to prototype on one board.",
+        "body": "The walkthrough follows one case from start to finish: CRM admins, from a persona built on 36 online discussions to two feature ideas with user flows and animated prototypes.",
+        "steps": [
+          {
+            "title": "Start with the people",
+            "body": "Add a persona or any research note as a card. Drop a text file from your computer onto the canvas and it becomes a card that opens in the side panel."
+          },
+          {
+            "title": "Link the reasoning",
+            "body": "Write an incident up as a story, then the problem statement and your ideas. Draw a line from each card to the one it came from."
+          },
+          {
+            "title": "Score and choose",
+            "body": "Add a feasibility score to an idea's file and its card shows a colored badge: green for 7 or more, orange for 4 to 6, grey below that. You decide what moves forward."
+          },
+          {
+            "title": "Carry it to a prototype",
+            "body": "Feature documents, user flows and prototypes join the same trail, so anyone can follow a design back to the evidence behind it."
+          }
+        ]
+      },
+      "features": {
+        "heading": "What's on the canvas.",
+        "items": [
+          {
+            "title": "Cards that open files",
+            "body": "Click a card and its document opens in a panel beside the board, without leaving the canvas."
+          },
+          {
+            "title": "Your own notes",
+            "body": "Add text cards with a heading and a body for open questions, decisions and anything you don't want to lose."
+          },
+          {
+            "title": "Connections and groups",
+            "body": "Connect cards with lines, frame related cards in a group, and collapse a group into one card that lists what's inside."
+          },
+          {
+            "title": "Scores on the cards",
+            "body": "A feasibility score in a file shows as a badge on its card, so the strongest ideas stand out at a glance."
+          },
+          {
+            "title": "Context for AI agents",
+            "body": "One click copies where a card's file lives and its whole trail back to the persona, so an AI agent can open the same documents you did."
+          },
+          {
+            "title": "Research chat",
+            "body": "Ask about your files in a chat that can list, read, search and write them, using your own Anthropic API key."
+          }
+        ]
+      },
+      "editor": {
+        "heading": "One board, one side panel.",
+        "body": "The board holds the whole trail and the side panel shows the document behind the card you click. A home page keeps each project on its own canvas, and a file manager holds the documents your cards open.",
+        "image": "https://obnmzsdhleaspbylrxrg.supabase.co/storage/v1/object/public/Media/7bb0058b-430b-4d85-9d00-ae6d99d0115f.webp",
+        "width": 1920,
+        "height": 872,
+        "alt": "Mellon Product Canvas: a CRM admin persona card on the left, linked to two story cards, a group of seven scored ideas, two feature documents, an interview guide, a survey, design approaches and two prototype cards."
+      },
+      "sections": [
+        {
+          "heading": "Built for people who think on a canvas.",
+          "body": "If you already plan on a whiteboard, this gives you more room to think, iterate and prototype — with the research behind each card one click away instead of in another tab. Designers, product managers and researchers can follow any decision back to where it started."
+        },
+        {
+          "heading": "Your key, your files.",
+          "body": "The research chat uses your own Anthropic API key. It stays in your browser and is sent with each message, and we don't store it. Before the chat writes to a file it keeps a backup copy, and by default you apply each change yourself."
+        }
+      ],
+      "faq": {
+        "heading": "Product discovery canvas questions.",
+        "items": [
+          {
+            "q": "Do I need an account to try it?",
+            "a": "No. Without signing in you get a blank canvas that stays in that browser tab only. Sign in with a Mellon account to keep your canvases and use the file manager and the research chat; the canvases from your tab move to your account."
+          },
+          {
+            "q": "Does the canvas use AI?",
+            "a": "The research chat does, with your own Anthropic API key. The canvas itself works without AI: the cards, files, connections, groups and scores are yours to arrange."
+          },
+          {
+            "q": "Can the chat change my files?",
+            "a": "It can write files, but it keeps a backup copy first, and by default you apply each change."
+          },
+          {
+            "q": "What can I put on the canvas?",
+            "a": "Text cards of your own, and text files dropped from your computer, such as Markdown notes. Each one becomes a card that opens in the side panel."
+          },
+          {
+            "q": "Is it finished?",
+            "a": "No. It's an early version we're still testing. The documents in the walkthrough were written with Claude Code in the terminal and arranged on the canvas."
+          }
+        ]
+      },
+      "closing": {
+        "headline": "Start your own product discovery canvas.",
+        "body": "Open a blank canvas in your browser, and sign in when you want to keep it."
+      }
+    },
     {
       "slug": "dot-matrix-logo-animator",
       "name": "Dot Matrix Logo Animator",
