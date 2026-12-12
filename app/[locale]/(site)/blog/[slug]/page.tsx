@@ -111,9 +111,9 @@ export default async function BlogPostPage({ params }: { params: Promise<PagePar
 
       <HeroTint color={post.heroBg} />
       <article className={styles.article} aria-labelledby="article-title">
-        {/* The tinted band: overline, heading, subtext and image. The header
-            reads the same --page-tint, so the colour is continuous. */}
-        <div className={styles.heroBand} data-hero-band="" data-tinted={normalizeHeroBg(post.heroBg) ? "" : undefined}>
+        {/* The tinted band: overline, heading, subtext and image. It runs
+            behind the translucent header, so the colour is continuous. */}
+        <div className={styles.heroBand} data-tinted={normalizeHeroBg(post.heroBg) ? "" : undefined}>
         <Container>
           <p className={styles.meta}>
             <FadeIn as="span" whenVisible>

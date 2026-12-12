@@ -1,0 +1,8 @@
+/* The header floats over the page (components/layout/Header), so a page's first section
+   adds --header-space to its top padding: its background runs behind the header while its
+   content starts below it. Every new page must do this too. Elsewhere (landing and legal
+   pages, whose header is in the flow) the variable is unset and shared sections fall back
+   to 0px. */
+.main {
+  --header-space: calc(var(--header-h) + 2 * var(--header-gap));
+}

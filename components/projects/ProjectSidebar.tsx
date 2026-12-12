@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getIndustries, getServices, getSiteContent } from "@/lib/content";
 import { getPublishedProjects, type Project } from "@/lib/projects";
 import { FadeIn } from "@/components/motion/HeroSequence";
+import { PhotoFrame } from "@/components/motion/PhotoFrame";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import styles from "./ProjectSidebar.module.css";
 
@@ -95,16 +96,18 @@ export function ProjectSidebar({ locale, data }: { locale: string; data: Project
               <li key={project.id}>
                 <Link href={`/${locale}/projects/${project.slug}`} className={styles.projectRow}>
                   {project.heroImage && (
-                    // Already AVIF from the admin pipeline, so a plain <img> (see ProjectCards).
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={project.heroImage}
-                      alt=""
-                      className={styles.thumb}
-                      loading="lazy"
-                      // Decorative: the title next to it names the link.
-                      decoding="async"
-                    />
+                    <PhotoFrame className={styles.thumbFrame}>
+                      {/* Already AVIF from the admin pipeline, so a plain <img> (see ProjectCards).
+                          Decorative: the title next to it names the link. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.heroImage}
+                        alt=""
+                        className={styles.thumb}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </PhotoFrame>
                   )}
                   <span className={styles.rowTitle}>{project.title}</span>
                 </Link>

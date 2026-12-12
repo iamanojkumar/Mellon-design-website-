@@ -6,6 +6,7 @@ import { ClosingCta } from "@/components/blocks/ClosingCta";
 import { Cta } from "@/components/cta/Cta";
 import { Container } from "@/components/ui/Container";
 import { FadeIn } from "@/components/motion/HeroSequence";
+import { PhotoFrame } from "@/components/motion/PhotoFrame";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import { LoopVideo } from "@/components/apps/LoopVideo";
@@ -184,14 +185,16 @@ export default async function AppDetailsPage({ params }: { params: Promise<PageP
             </p>
           </div>
           <FadeIn whenVisible delay={0.2}>
-            <Image
-              src={app.editor.image}
-              alt={app.editor.alt}
-              width={app.editor.width}
-              height={app.editor.height}
-              sizes="(min-width: 900px) 55vw, 100vw"
-              className={styles.editorImage}
-            />
+            <PhotoFrame as="div">
+              <Image
+                src={app.editor.image}
+                alt={app.editor.alt}
+                width={app.editor.width}
+                height={app.editor.height}
+                sizes="(min-width: 900px) 55vw, 100vw"
+                className={styles.editorImage}
+              />
+            </PhotoFrame>
           </FadeIn>
         </Container>
       </section>

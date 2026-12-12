@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { getSiteContent } from "@/lib/content";
 import { Header } from "@/components/layout/Header";
-import { getMegaMenus } from "@/lib/mega-menu";
+import { getLanguageMenu, getMegaMenus } from "@/lib/mega-menu";
 import { Footer } from "@/components/layout/Footer";
 import { ChatWidget } from "@/components/assistant/ChatWidget";
 import { isCompanyPagePublished } from "@/lib/company-pages";
+import styles from "./layout.module.css";
 
 /**
  * Chrome for the marketing site. The route group adds nothing to the URL; it
@@ -26,8 +27,8 @@ export default async function SiteLayout({
       <a href="#main" className="visually-hidden">
         {site.common.skipToContent}
       </a>
-      <Header locale={locale} nav={site.nav.primary} cta={site.nav.cta} common={site.common} mega={getMegaMenus(locale)} />
-      <main id="main">{children}</main>
+      <Header locale={locale} nav={site.nav.primary} cta={site.nav.cta} common={site.common} mega={getMegaMenus(locale)} languages={getLanguageMenu(locale)} />
+      <main id="main" className={styles.main}>{children}</main>
       <ChatWidget
         locale={locale}
         copy={site.assistant}

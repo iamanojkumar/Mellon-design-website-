@@ -84,6 +84,9 @@ export function SwiftUpText({
   // Measure: group the plain words by the line they landed on.
   useIsoLayoutEffect(() => {
     if (state.lines !== null || !readyRef.current || !rootRef.current) return;
+    // Not displayed at this width (e.g. the hero's phone copy on desktop): nothing to
+    // measure yet. The resize observer below starts it if it is shown later.
+    if (!rootRef.current.getClientRects().length) return;
     const words = Array.from(rootRef.current.querySelectorAll<HTMLElement>("[data-w]"));
     const lines: string[][] = [];
     let lastTop: number | null = null;
@@ -116,7 +119,10 @@ export function SwiftUpText({
       root && typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(([entry]) => {
             const width = Math.round(entry.contentRect.width);
-            if (lastWidth !== null && width !== lastWidth) {
+            if (lastWidth === null) {
+              // First seen at a width other than 0: measure, if that has not happened yet.
+              setState((s) => (s.lines ? s : { ...s }));
+            } else if (width !== lastWidth) {
               // Re-wrap without replaying, unless it has not been seen yet.
               setState((s) => ({ lines: null, animate: visibleRef.current ? false : s.animate }));
             }

@@ -8,7 +8,9 @@
       "type": "hero",
       "eyebrow": "Mellon Design",
       "headline": "A design agency in India that also builds what it designs.",
+      "headlineShort": "A design agency in India that also builds.",
       "subhead": "We work with founders, product teams and marketing heads on brand identity, websites, apps and design systems. The team that designs your screens is the team that ships them.",
+      "subheadShort": "Brand identity, websites, apps and design systems. The team that designs your screens is the team that ships them.",
       "primaryCta": {
         "label": "Start a project",
         "href": "/contact"
@@ -47,24 +49,33 @@
     },
     {
       "type": "servicesGrid",
-      "hideOnDesktop": [
-        "growth-content"
-      ],
       "eyebrow": "What we do",
       "headline": "Fifteen services under one roof.",
       "body": "Early-stage teams often need a logo, a website and an app in the same year. You can brief all three here, in whatever order the business needs them.",
       "categories": [
         {
           "id": "brand",
-          "label": "Brand and end-to-end"
+          "label": "Brand and end-to-end",
+          "intro": {
+            "title": "Start with the logo, and keep the rest in step.",
+            "text": "We settle your logo, colours, type and voice in one brand manual. The website, store and marketing graphics are designed from it, in whichever order you need them."
+          }
         },
         {
           "id": "product-ux",
-          "label": "Product and UX"
+          "label": "Product and UX",
+          "intro": {
+            "title": "Apps and dashboards people can find their way around.",
+            "text": "We map the user flows, design the screens on top of them, and hand your developers a component library to keep building with."
+          }
         },
         {
           "id": "growth-content",
-          "label": "Growth and content"
+          "label": "Growth and content",
+          "intro": {
+            "title": "Once it is live, help people find it.",
+            "text": "We structure the site for search and plan the content. We design social templates with a posting schedule your team can follow, and run your Google and Meta ads with our own creative and copy."
+          }
         }
       ]
     },

@@ -8,7 +8,9 @@
       "type": "hero",
       "eyebrow": "Mellon Design",
       "headline": "Diseño que acompaña a una marca desde la primera impresión hasta el uso diario.",
+      "headlineShort": "Diseño que acompaña a tu marca cada día.",
       "subhead": "Creamos sistemas de identidad, productos digitales y sistemas de diseño para equipos que necesitan que marca y producto avancen juntos: en arquitectura, automoción, tecnología, finanzas y una docena de sectores más.",
+      "subheadShort": "Identidad, productos digitales y sistemas de diseño para equipos que necesitan que marca y producto avancen juntos.",
       "primaryCta": {
         "label": "Empezar un proyecto",
         "href": "/contact"
@@ -47,9 +49,6 @@
     },
     {
       "type": "servicesGrid",
-      "hideOnDesktop": [
-        "growth-content"
-      ],
       "eyebrow": "Qué hacemos",
       "headline": "Catorce disciplinas. Un solo estudio.",
       "body": "Desde el primer logotipo hasta un sistema de diseño completamente gobernado, Mellon cubre todo el diseño que necesita una empresa en crecimiento, sin traspasos entre agencias."

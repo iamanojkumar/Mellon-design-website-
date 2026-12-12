@@ -16,7 +16,7 @@ export function ClosingCta({
 }) {
   const form = block.withForm ? getSiteContent(locale).forms.contact : null;
   return (
-    <section className={styles.closing}>
+    <section className={styles.closing} data-closing="">
       <Container className={form ? `${styles.closingInner} ${styles.closingSplit}` : styles.closingInner}>
         <div>
           <h2 className={styles.closingHeadline}>

@@ -77,10 +77,6 @@ export function ContactAssistant({
   // over the wheel (data-lenis-prevent); until then the page must keep scrolling
   // normally over it, or a short chat would trap the pointer with nothing to scroll.
   const [scrollable, setScrollable] = useState(false);
-  // The sticky header's real height, so the card can be exactly the screen
-  // below it whatever the header measures at this width. null until measured
-  // (the CSS falls back to a close default for the first paint).
-  const [headerHeight, setHeaderHeight] = useState<number | null>(null);
 
   // No assistant to talk to: open on the form.
   useEffect(() => {
@@ -91,16 +87,6 @@ export function ContactAssistant({
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [messages, loading, suggestions, failed, welcome]);
-
-  useEffect(() => {
-    const header = document.querySelector("header");
-    if (!header) return;
-    const measure = () => setHeaderHeight(Math.round(header.getBoundingClientRect().height));
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const log = logRef.current;
@@ -127,7 +113,6 @@ export function ContactAssistant({
         className={styles.card}
         data-view={formVisible ? "form" : "chat"}
         aria-labelledby="contact-heading"
-        style={headerHeight ? ({ "--header-h": `${headerHeight}px` } as React.CSSProperties) : undefined}
       >
         <header className={styles.head}>
           <div>

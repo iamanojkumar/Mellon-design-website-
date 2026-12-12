@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CardVideo, GalleryImage } from "@/lib/project-gallery";
+import { attachPhoneReveal } from "@/components/motion/attachReveal";
 import { registerSlideshow } from "./slideshow";
 import { registerVideoTile } from "./videoQueue";
 import styles from "./Masonry.module.css";
@@ -60,6 +61,7 @@ export function MasonryCard({
   labels: MasonryLabels;
 }) {
   const cardRef = useRef<HTMLElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLAnchorElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const animating = useRef(false);
@@ -130,6 +132,13 @@ export function MasonryCard({
     }
     void slideTo(index);
   }
+
+  // Phones: the tile is revealed as it scrolls into view, like every image there.
+  useEffect(() => {
+    const media = mediaRef.current;
+    if (!media) return;
+    return attachPhoneReveal(media, media.querySelector("img") ?? undefined);
+  }, []);
 
   // Join the page-wide auto-slide queue.
   const advanceRef = useRef<() => Promise<void>>(() => Promise.resolve());
@@ -248,7 +257,7 @@ export function MasonryCard({
   return (
     <article ref={cardRef} className={styles.card}>
       {first && (
-        <div className={styles.media} style={{ aspectRatio: ratio }}>
+        <div ref={mediaRef} className={styles.media} style={{ aspectRatio: ratio }}>
           <Link
             ref={trackRef}
             href={href}

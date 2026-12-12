@@ -100,6 +100,7 @@
     "about": "Nosotros",
     "learnMore": "Saber más →",
     "languageSwitcher": {
+      "title": "Idioma",
       "searchPlaceholder": "Buscar idioma",
       "noResults": "No se encontraron idiomas",
       "soon": "Próximamente"

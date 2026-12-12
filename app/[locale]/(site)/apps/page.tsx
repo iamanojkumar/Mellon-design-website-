@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/blocks/PageHero";
 import { Container } from "@/components/ui/Container";
+import { PhotoFrame } from "@/components/motion/PhotoFrame";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import { LoopVideo } from "@/components/apps/LoopVideo";
@@ -80,14 +81,16 @@ export default async function AppsIndexPage({ params }: { params: Promise<{ loca
                     className={styles.cardMedia}
                   />
                 ) : app.card.image ? (
-                  <Image
-                    src={app.card.image.src}
-                    alt={app.card.image.alt}
-                    width={app.card.image.width}
-                    height={app.card.image.height}
-                    sizes="(min-width: 900px) 33vw, 100vw"
-                    className={`${styles.cardMedia} ${styles.cardImage}`}
-                  />
+                  <PhotoFrame as="div">
+                    <Image
+                      src={app.card.image.src}
+                      alt={app.card.image.alt}
+                      width={app.card.image.width}
+                      height={app.card.image.height}
+                      sizes="(min-width: 900px) 33vw, 100vw"
+                      className={`${styles.cardMedia} ${styles.cardImage}`}
+                    />
+                  </PhotoFrame>
                 ) : null}
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>

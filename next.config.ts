@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // 75 is the default; 85 is for photos where softness shows (the service cards).
+    qualities: [75, 85],
     // Media already published on the owner's portfolio (Supabase Storage, public bucket "Media").
     remotePatterns: [
       { protocol: "https", hostname: "obnmzsdhleaspbylrxrg.supabase.co", pathname: "/storage/v1/object/public/Media/**" },

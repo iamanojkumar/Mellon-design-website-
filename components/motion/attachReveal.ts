@@ -17,9 +17,11 @@ function pickEffect(): string {
 const PRELOAD_MARGIN = 800;
 /** The reveal plays once the frame's top is this far up the viewport (fraction). */
 const REVEAL_LINE = 0.9;
+/** Where attachPhoneReveal applies: the widths that get the phone header and layout. */
+const PHONE_MEDIA = "(max-width: 899.98px)";
 
 /**
- * Bottom-to-top image reveal when `frame` scrolls into view. Client-only: call it
+ * Image reveal (a random one of EFFECTS) when `frame` scrolls into view. Client-only: call it
  * from an effect. The frame is left fully visible until this runs (and for
  * reduced motion / no scripting), so nothing is ever stuck hidden.
  *
@@ -42,6 +44,8 @@ export function attachReveal(frame: HTMLElement, img?: HTMLImageElement): () => 
 
   let loaded = !img || (img.complete && img.naturalWidth > 0);
   let revealed = false;
+  // Settles for a broken image too, even one that failed before this ran.
+  const settle = () => void img?.decode().then(onLoaded, onLoaded);
 
   const check = () => {
     if (revealed) return;
@@ -49,15 +53,21 @@ export function attachReveal(frame: HTMLElement, img?: HTMLImageElement): () => 
     if (isPageHeld()) return;
     const rect = frame.getBoundingClientRect();
     const vh = window.innerHeight;
+    const vw = window.innerWidth;
 
     if (!loaded) {
-      if (img && rect.top < vh + PRELOAD_MARGIN && img.loading !== "eager") {
+      const near = rect.top < vh + PRELOAD_MARGIN && rect.left < vw + PRELOAD_MARGIN;
+      if (img && near && img.loading !== "eager") {
         img.loading = "eager";
+        settle();
       }
       return;
     }
 
-    if (rect.height > 0 && rect.bottom > 0 && rect.top < vh * REVEAL_LINE) {
+    // Sideways too: a tile in a horizontal row waits until the row brings it in.
+    const inView =
+      rect.bottom > 0 && rect.top < vh * REVEAL_LINE && rect.right > 0 && rect.left < vw * REVEAL_LINE;
+    if (rect.height > 0 && inView) {
       revealed = true;
       frame.dataset.reveal = "in";
       stop();
@@ -68,26 +78,35 @@ export function attachReveal(frame: HTMLElement, img?: HTMLImageElement): () => 
   // this still runs when the tab isn't being rendered.
   const schedule = check;
 
+  // The page getting taller or shorter (a filter, "Show more") can bring a frame into
+  // view without any scrolling.
+  const layoutWatch = new ResizeObserver(() => schedule());
+
   const unsubscribeHold = subscribePageHold(() => schedule());
 
-  const onLoaded = () => {
+  function onLoaded() {
+    if (loaded) return;
     loaded = true;
     schedule();
-  };
+  }
 
   const stop = () => {
-    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("scroll", schedule, { capture: true });
     window.removeEventListener("resize", schedule);
+    layoutWatch.disconnect();
     unsubscribeHold();
     img?.removeEventListener("load", onLoaded);
     img?.removeEventListener("error", onLoaded);
   };
 
-  window.addEventListener("scroll", schedule, { passive: true });
+  // Capture: scrolling inside a horizontal row does not bubble.
+  window.addEventListener("scroll", schedule, { passive: true, capture: true });
   window.addEventListener("resize", schedule);
+  layoutWatch.observe(document.body);
   if (img && !loaded) {
     img.addEventListener("load", onLoaded, { once: true });
     img.addEventListener("error", onLoaded, { once: true });
+    if (img.loading === "eager") settle();
   }
   check();
 
@@ -97,6 +116,34 @@ export function attachReveal(frame: HTMLElement, img?: HTMLImageElement): () => 
     delete frame.dataset.reveal;
     delete frame.dataset.effect;
     frame.classList.remove(styles.inView);
+  };
+}
+
+/**
+ * The same reveal on phones and tablets only. Every content image on the site gets it
+ * there; wider screens keep it to the images inside project and blog text. Follows the
+ * screen width live, and an image that has been revealed is never hidden again.
+ */
+export function attachPhoneReveal(frame: HTMLElement, img?: HTMLImageElement): () => void {
+  const query = window.matchMedia(PHONE_MEDIA);
+  let detach: (() => void) | null = null;
+  let done = false;
+
+  const stop = () => {
+    done ||= frame.dataset.reveal === "in";
+    detach?.();
+    detach = null;
+  };
+  const sync = () => {
+    if (!query.matches) stop();
+    else if (!detach && !done) detach = attachReveal(frame, img);
+  };
+
+  sync();
+  query.addEventListener("change", sync);
+  return () => {
+    query.removeEventListener("change", sync);
+    stop();
   };
 }
 

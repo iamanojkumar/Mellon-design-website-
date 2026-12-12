@@ -16,6 +16,9 @@ import styles from "./ImageLiquify.module.css";
  * Skipped for reduced-motion / touch / no WebGL2 float render targets.
  *
  * Opt out: put `data-no-fx` on an <img> (or any ancestor) and it is never touched. Used for logos.
+ * `data-no-image-fx` turns off only the effects that redraw images (this one and CursorFx's image
+ * layer). Use it where an image is tilted or can be covered by something: the redrawn copy is
+ * always flat and on top of the page, so it would tear against the real one.
  */
 
 // ---- field pass: fullscreen, y-up field coordinates ----
@@ -369,7 +372,7 @@ export function ImageLiquify() {
         // Photos/artwork only: icons and logos under ~40px are left alone.
         if (r.width < 40 || r.height < 40) continue;
         if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
-        if (img.closest("[data-no-fx]")) continue; // opted out (logos)
+        if (img.closest("[data-no-fx], [data-no-image-fx]")) continue; // opted out
         const cs = getComputedStyle(img);
         if (cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.05) continue;
         const fit = fitFor(img, r.width, r.height);

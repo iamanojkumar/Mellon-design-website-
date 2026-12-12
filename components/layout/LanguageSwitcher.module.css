@@ -20,18 +20,6 @@
   border-color: var(--color-ink);
 }
 
-/* Just the language code: no outline, flag or chevron. */
-.triggerCompact {
-  padding: 0.5rem 0.25rem;
-  border: 0;
-  border-radius: 0;
-  min-height: 2.75rem;
-}
-
-.triggerCompact:hover {
-  color: var(--color-accent);
-}
-
 .chevron {
   transition: transform var(--duration-fast) var(--ease-out);
 }

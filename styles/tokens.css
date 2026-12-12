@@ -16,6 +16,8 @@
   /* Cyan-green action color (landing-page CTAs); white text on it is ~7.8:1. */
   --color-teal: #0b645c;
   --color-teal-strong: #084f49;
+  /* Green band of the closing CTA that ends a page; the footer's margin continues it. */
+  --color-cta-band: #dff3e6;
   --gradient-brand: linear-gradient(
     135deg,
     var(--color-brand-red) 0%,
@@ -79,6 +81,11 @@
   /* Layout */
   --content-max: 1240px;
   --content-pad: clamp(1.25rem, 4vw, 3rem);
+  /* Floating site header (components/layout/Header): bar height and the margin around it.
+     The site layout derives --header-space from these, the room a page's first section
+     keeps clear at its top. */
+  --header-h: 4rem;
+  --header-gap: 8px;
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 28px;
@@ -89,4 +96,14 @@
   --duration-fast: 160ms;
   --duration-base: 320ms;
   --duration-slow: 640ms;
+}
+
+/* Phones: the two large heading steps (page titles and section headings) follow the screen
+   width, so a title takes three or four lines instead of five to seven. About 31px and
+   28px on a 390px screen; back to the sizes above by 550px. */
+@media (max-width: 639.98px) {
+  :root {
+    --fs-600: clamp(1.625rem, 7.2vw, 2.125rem);
+    --fs-700: clamp(1.75rem, 8vw, 2.75rem);
+  }
 }

@@ -8,7 +8,9 @@
       "type": "hero",
       "eyebrow": "Mellon Design",
       "headline": "Brand, website and product, designed by one team.",
+      "headlineShort": "Brand, site and product by one team.",
       "subhead": "Mellon is a design agency for UK companies that would rather brief one studio than three. We design the identity, the site and the product, then build what we designed.",
+      "subheadShort": "A design agency for UK companies. We design the identity, the site and the product, then build what we designed.",
       "primaryCta": {
         "label": "Start a project",
         "href": "/contact"
@@ -47,24 +49,33 @@
     },
     {
       "type": "servicesGrid",
-      "hideOnDesktop": [
-        "growth-content"
-      ],
       "eyebrow": "What we do",
       "headline": "Fifteen services, and no relay race between agencies.",
       "body": "Take one service on its own, such as a UX audit or a logo and brand manual, or combine several. The people who made the design decisions stay on the project until it ships.",
       "categories": [
         {
           "id": "brand",
-          "label": "Brand and end-to-end"
+          "label": "Brand and end-to-end",
+          "intro": {
+            "title": "A brand people recognise wherever they meet it.",
+            "text": "Logo, colour, type and tone of voice come first, in a brand manual your teams and suppliers can work from. The graphics, website and store are designed to it."
+          }
         },
         {
           "id": "product-ux",
-          "label": "Product and UX"
+          "label": "Product and UX",
+          "intro": {
+            "title": "Easier to use, and easier to add to.",
+            "text": "Research and user flows shape the screens. A shared component library then lets your developers add features without starting each one from scratch."
+          }
         },
         {
           "id": "growth-content",
-          "label": "Growth and content"
+          "label": "Growth and content",
+          "intro": {
+            "title": "Bring people in, and show them the same brand when they arrive.",
+            "text": "SEO starts with how the site is organised. Social comes as templates and a content calendar your team can run. We plan and manage your Google and Meta ads, and make the creative to match."
+          }
         }
       ]
     },

@@ -45,6 +45,7 @@ export function AnimatedLogo({
   wordSize,
   playOnView = false,
   vertical = false,
+  iconOnly = false,
 }: {
   className?: string;
   /** Icon frame size in px (the drawn icon fills about 60% of its height). */
@@ -55,6 +56,8 @@ export function AnimatedLogo({
   playOnView?: boolean;
   /** Stack the wordmark under the icon instead of beside it. */
   vertical?: boolean;
+  /** Leave the wordmark out (the header's compact side). */
+  iconOnly?: boolean;
 }) {
   const [mode, setMode] = useState<Mode>("pending");
   // Counts plays: 0 = waiting for the first entry into view. Each increment restarts the animation.
@@ -152,18 +155,20 @@ export function AnimatedLogo({
         </noscript>
         {/* eslint-enable @next/next/no-img-element */}
       </span>
-      <FadeIn as="span" whenVisible delay={0.4}>
-        <Image
-          src="/brand/mellon-wordmark.svg"
-          alt="Mellon"
-          width={673}
-          height={161}
-          className={styles.wordmark}
-          unoptimized
-          data-no-fx
-          priority
-        />
-      </FadeIn>
+      {!iconOnly && (
+        <FadeIn as="span" whenVisible delay={0.4}>
+          <Image
+            src="/brand/mellon-wordmark.svg"
+            alt="Mellon"
+            width={673}
+            height={161}
+            className={styles.wordmark}
+            unoptimized
+            data-no-fx
+            priority
+          />
+        </FadeIn>
+      )}
     </span>
   );
 }

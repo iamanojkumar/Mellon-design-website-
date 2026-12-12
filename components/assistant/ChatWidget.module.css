@@ -16,6 +16,24 @@
   z-index: 60;
 }
 
+/* Phones: the open site menu fills the screen, so step aside for the CTA at its foot. */
+@media (max-width: 899.98px) {
+  .dock {
+    transition: opacity 0.25s var(--ease-out), visibility 0s;
+  }
+
+  :global(body:has(#site-menu[data-open="true"])) .dock {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0.25s;
+  }
+
+  :global(body:has(#site-menu[data-open="true"])) .dock * {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 /* The button is the Figma chat bubble: round, with a squared bottom-right
    corner (Assets/vectors/fab-chat-icon.svg), filled with a gradient sampled from Assets/vectors/fab icon reference.png (magenta top, violet bottom). */
 .launcher {

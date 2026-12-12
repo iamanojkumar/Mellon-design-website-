@@ -8,7 +8,9 @@
       "type": "hero",
       "eyebrow": "Mellon Design",
       "headline": "Design, das eine Marke vom ersten Eindruck bis in den Alltag trägt.",
+      "headlineShort": "Design, das Ihre Marke im Alltag trägt.",
       "subhead": "Wir entwickeln Identitätssysteme, digitale Produkte und Designsysteme für Teams, bei denen Marke und Produkt als Einheit funktionieren müssen – von Architektur über Automobil und Technologie bis zum Finanzwesen und einem Dutzend weiterer Branchen.",
+      "subheadShort": "Identitätssysteme, digitale Produkte und Designsysteme für Teams, bei denen Marke und Produkt als Einheit funktionieren müssen.",
       "primaryCta": {
         "label": "Projekt starten",
         "href": "/contact"
@@ -47,9 +49,6 @@
     },
     {
       "type": "servicesGrid",
-      "hideOnDesktop": [
-        "growth-content"
-      ],
       "eyebrow": "Was wir tun",
       "headline": "Vierzehn Disziplinen. Ein Studio.",
       "body": "Vom ersten Markenzeichen bis zum vollständig gepflegten Designsystem deckt Mellon das gesamte Spektrum an Designarbeit ab, das ein wachsendes Unternehmen braucht – ohne Übergaben zwischen Agenturen."

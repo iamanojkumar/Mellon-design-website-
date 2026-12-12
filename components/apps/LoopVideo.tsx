@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { attachPhoneReveal } from "@/components/motion/attachReveal";
 import styles from "./Apps.module.css";
 
 /**
@@ -28,9 +29,13 @@ export function LoopVideo({
   playLabel: string;
   className?: string;
 }) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
+
+  // Phones: its poster is revealed as it scrolls into view, like every image there.
+  useEffect(() => (frameRef.current ? attachPhoneReveal(frameRef.current) : undefined), []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
@@ -58,7 +63,7 @@ export function LoopVideo({
   }, [inView, paused]);
 
   return (
-    <div className={[styles.loop, className].filter(Boolean).join(" ")} style={{ aspectRatio: `${width} / ${height}` }}>
+    <div ref={frameRef} className={[styles.loop, className].filter(Boolean).join(" ")} style={{ aspectRatio: `${width} / ${height}` }}>
       <video
         ref={videoRef}
         src={src}

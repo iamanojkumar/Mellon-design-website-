@@ -327,7 +327,7 @@ export function CursorFx() {
           for (const el of document.querySelectorAll("img")) {
             const r = el.getBoundingClientRect();
             if (r.width < 40 || r.height < 40) continue;
-            if (el.closest("[data-no-fx]")) continue; // opted out (logos)
+            if (el.closest("[data-no-fx], [data-no-image-fx]")) continue; // opted out
             if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
             ictx.fillRect(r.left * rx, r.top * ry, r.width * rx, r.height * ry);
           }

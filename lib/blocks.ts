@@ -37,7 +37,11 @@ export type Block =
       type: "hero";
       eyebrow: string;
       headline: string;
+      /** Phones (below 640px) show this instead; keep it near 40 characters, for three lines. */
+      headlineShort?: string;
       subhead: string;
+      /** Phones (below 640px) show this instead; keep it near 120 characters. */
+      subheadShort?: string;
       primaryCta: BlockCta;
       secondaryCta: BlockCta;
     }
@@ -47,7 +51,12 @@ export type Block =
       headline: string;
       body: string;
       /** Same ids and labels as the services page; groups the cards under headings when present. */
-      categories?: { id: string; label: string }[];
+      categories?: {
+        id: string;
+        label: string;
+        /** Supporting text that fills the cells the group's cards leave free. */
+        intro?: { title: string; text: string };
+      }[];
       /** Category ids whose services show on phones and tablets only (hidden from 900px up). */
       hideOnDesktop?: string[];
     }

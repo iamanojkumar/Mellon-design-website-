@@ -33,87 +33,89 @@ export function Footer({ locale, footer, org, languageSwitcher }: FooterProps) {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.top}>
-        <div className={styles.brandCol}>
-          <Link href={localePrefix} aria-label={footer.homeAria}>
-            <AnimatedLogo iconSize={60} wordSize={16} playOnView vertical />
-          </Link>
-          <p className={styles.tagline}>
-            <SwiftUpText text={footer.tagline} whenVisible delay={0.2} />
-          </p>
-          <FadeIn whenVisible delay={0.3}>
-            <a href={`mailto:${org.email}`} className={styles.emailLink}>
-              {org.email}
-            </a>
-          </FadeIn>
-          <RevealGroup className={styles.social}>
-            {SOCIAL_LINKS.map((item) => (
-              <a
-                key={item.key}
-                href={org.social[item.key]}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={item.label}
-                className={styles.socialLink}
-              >
-                <Image src={item.icon} alt="" width={20} height={20} aria-hidden="true" />
+      <div className={styles.card}>
+        <div className={styles.top}>
+          <div className={styles.brandCol}>
+            <Link href={localePrefix} aria-label={footer.homeAria}>
+              <AnimatedLogo iconSize={60} wordSize={16} playOnView vertical />
+            </Link>
+            <p className={styles.tagline}>
+              <SwiftUpText text={footer.tagline} whenVisible delay={0.2} />
+            </p>
+            <FadeIn whenVisible delay={0.3}>
+              <a href={`mailto:${org.email}`} className={styles.emailLink}>
+                {org.email}
               </a>
-            ))}
-          </RevealGroup>
-        </div>
-
-        {footer.columns.map((column) => (
-          <div key={column.heading} className={styles.col}>
-            <h3 className={styles.colHeading}>
-              <SwiftUpText text={column.heading} whenVisible />
-            </h3>
-            <RevealGroup as="ul">
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  {/^https?:\/\//.test(link.href) ? (
-                    <a href={link.href} target="_blank" rel="noreferrer">
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link href={`${localePrefix}${link.href}`}>{link.label}</Link>
-                  )}
-                </li>
+            </FadeIn>
+            <RevealGroup className={styles.social}>
+              {SOCIAL_LINKS.map((item) => (
+                <a
+                  key={item.key}
+                  href={org.social[item.key]}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.label}
+                  className={styles.socialLink}
+                >
+                  <Image src={item.icon} alt="" width={20} height={20} aria-hidden="true" />
+                </a>
               ))}
             </RevealGroup>
           </div>
-        ))}
 
-        <div className={styles.col}>
-          <h3 className={styles.colHeading}>
-            <SwiftUpText text={footer.policiesHeading} whenVisible />
-          </h3>
-          <RevealGroup as="ul">
-            {footer.legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={`${localePrefix}${link.href}`}>{link.label}</Link>
+          {footer.columns.map((column) => (
+            <div key={column.heading} className={styles.col}>
+              <h3 className={styles.colHeading}>
+                <SwiftUpText text={column.heading} whenVisible />
+              </h3>
+              <RevealGroup as="ul">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    {/^https?:\/\//.test(link.href) ? (
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={`${localePrefix}${link.href}`}>{link.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </RevealGroup>
+            </div>
+          ))}
+
+          <div className={styles.col}>
+            <h3 className={styles.colHeading}>
+              <SwiftUpText text={footer.policiesHeading} whenVisible />
+            </h3>
+            <RevealGroup as="ul">
+              {footer.legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={`${localePrefix}${link.href}`}>{link.label}</Link>
+                </li>
+              ))}
+              {/* The consent banner (GTM tag, source in temp/consent-banner.html) binds
+                  any data-open-consent element to reopen its preferences panel. Without
+                  this, withdrawing consent would mean clearing site data by hand. */}
+              <li>
+                <button type="button" data-open-consent className={styles.consentButton}>
+                  {footer.cookiePreferences}
+                </button>
               </li>
-            ))}
-            {/* The consent banner (GTM tag, source in temp/consent-banner.html) binds
-                any data-open-consent element to reopen its preferences panel. Without
-                this, withdrawing consent would mean clearing site data by hand. */}
-            <li>
-              <button type="button" data-open-consent className={styles.consentButton}>
-                {footer.cookiePreferences}
-              </button>
-            </li>
-          </RevealGroup>
+            </RevealGroup>
+          </div>
         </div>
-      </div>
 
-      <div className={styles.bottom}>
-        <FadeIn as="span" whenVisible>
-          <span>
-            &copy; {year} {org.legalName}. {footer.legal}
-          </span>
-        </FadeIn>
-        <FadeIn as="span" whenVisible delay={0.1} className={styles.lang}>
-          <LanguageSwitcher locale={locale} placement="up" copy={languageSwitcher} />
-        </FadeIn>
+        <div className={styles.bottom}>
+          <FadeIn as="span" whenVisible>
+            <span>
+              &copy; {year} {org.legalName}. {footer.legal}
+            </span>
+          </FadeIn>
+          <FadeIn as="span" whenVisible delay={0.1} className={styles.lang}>
+            <LanguageSwitcher locale={locale} placement="up" copy={languageSwitcher} />
+          </FadeIn>
+        </div>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getSettings, subscribeSettings } from "@/lib/motion-settings";
-import { attachReveal } from "./attachReveal";
+import { attachPhoneReveal, attachReveal } from "./attachReveal";
 
 /**
  * Scroll parallax for project imagery: the picture drifts slowly against the
@@ -188,7 +188,10 @@ export function ParallaxImage({
   height?: number;
   /** True for an LCP hero: loads eagerly at high priority instead of lazily. */
   priority?: boolean;
-  /** Also reveal the frame bottom-to-top when it scrolls into view. */
+  /**
+   * Also reveal the frame when it scrolls into view, at every width. Without it that
+   * happens on phones and tablets only, and never for a `priority` image.
+   */
   revealOnView?: boolean;
   /** "contain" keeps the whole image visible; use it for screenshots. */
   fit?: ParallaxFit;
@@ -200,12 +203,16 @@ export function ParallaxImage({
     const frame = img?.parentElement;
     if (!img || !frame) return;
     const detachParallax = attachParallax(frame, img, fit);
-    const detachReveal = revealOnView ? attachReveal(frame, img) : undefined;
+    const detachReveal = revealOnView
+      ? attachReveal(frame, img)
+      : priority
+        ? undefined
+        : attachPhoneReveal(frame, img);
     return () => {
       detachParallax();
       detachReveal?.();
     };
-  }, [revealOnView, fit]);
+  }, [revealOnView, priority, fit]);
 
   return (
     // eslint-disable-next-line @next/next/no-img-element

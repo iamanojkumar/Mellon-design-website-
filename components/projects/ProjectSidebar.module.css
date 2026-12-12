@@ -91,6 +91,10 @@
   color: var(--color-fg-muted);
 }
 
+.thumbFrame {
+  display: block;
+}
+
 .thumb {
   width: 96px;
   aspect-ratio: 16 / 10;

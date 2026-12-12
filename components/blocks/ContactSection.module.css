@@ -1,5 +1,5 @@
 /* The contact page is the assistant card: full-bleed, on the plain page
-   background, with no padding of its own (the card fills the screen). */
+   background, padded only to clear the floating header (the card fills the rest of the screen). */
 .section {
-  padding: 0;
+  padding: var(--header-space, 0px) 0 0;
 }

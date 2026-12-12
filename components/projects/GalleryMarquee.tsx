@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/lib/project-gallery";
+import { PhotoFrame } from "@/components/motion/PhotoFrame";
 import styles from "./GalleryMarquee.module.css";
 
 export type GalleryMarqueeLabels = {
@@ -223,7 +224,8 @@ export function GalleryMarquee({
   }, [overflows]);
 
   const renderImage = (image: GalleryImage, index: number, copy: boolean) => (
-    <li
+    <PhotoFrame
+      as="li"
       key={`${copy ? "copy" : "main"}-${index}`}
       className={styles.item}
       aria-hidden={copy ? "true" : undefined}
@@ -243,7 +245,7 @@ export function GalleryMarquee({
         decoding="async"
         draggable={false}
       />
-    </li>
+    </PhotoFrame>
   );
 
   return (

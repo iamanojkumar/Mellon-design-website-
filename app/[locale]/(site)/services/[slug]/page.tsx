@@ -241,7 +241,7 @@ export default async function ServiceDetailPage({
         </section>
       )}
 
-      <section id="quote" className={styles.closing}>
+      <section id="quote" className={styles.closing} data-closing="">
         <Container className={styles.closingInner}>
           <h2 className={styles.closingHeadline}>
             <SwiftUpText text={closing} whenVisible />

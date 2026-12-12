@@ -2,29 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import "flag-icons/css/flag-icons.min.css";
 import type { SiteContent } from "@/lib/content";
 import { AnimatedLogo } from "@/components/brand/AnimatedLogo";
 import { Cta } from "@/components/cta/Cta";
 import { FadeIn } from "@/components/motion/HeroSequence";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { LanguageIcon } from "@/components/layout/LanguageIcon";
 import { NavSlideLink } from "@/components/layout/NavSlideLink";
-import type { MegaMenus } from "@/lib/mega-menu";
+import { getLocaleConfig } from "@/lib/locale";
+import { localeHref, readPageLocales } from "@/lib/locale-links";
+import type { LanguageGroup, MegaMenus } from "@/lib/mega-menu";
 import styles from "./Header.module.css";
 
 /** Seconds before the header fades in on page load; nav and buttons share it (the logo wordmark uses the same). */
 const LOAD_DELAY = 0.4;
 
-/** Scroll depth (px) before the header is allowed to hide. */
-const HIDE_AFTER = 80;
+/** Scroll depth (px) above which the header always shows in full. */
+const FULL_ABOVE = 80;
+
+/** Scrolling down this far (px) shortens the header to the icon and a menu button. */
+const CONDENSE_AFTER = 8;
+
+/** Scrolling back up this far (px) brings the full header back; more than
+    CONDENSE_AFTER so a small correction upwards doesn't replay the animation. */
+const EXPAND_AFTER = 40;
+
+/** The header shows its nav links from this width; below it they always live in the menu. */
+const DESKTOP = "(min-width: 900px)";
 
 /** Milliseconds the mega-menu stays open after the pointer leaves it. */
 const MEGA_CLOSE_DELAY = 150;
+const MENU_CLOSE_MS = 500; // .sheet's clip-path transition
 
 /** A mega-menu category with more entries than this spans two columns. */
 const WIDE_GROUP_MIN = 5;
 
-type NavItem ={ label: string; href: string };
+/** Key of the language panel, beside the nav hrefs that key the others. */
+const LANGUAGE = "language";
+
+type NavItem = { label: string; href: string };
 
 /** Right-pointing chevron; rotated in CSS where it points back. */
 function Chevron({ className }: { className?: string }) {
@@ -42,12 +59,20 @@ type HeaderProps = {
   common: SiteContent["common"];
   /** Mega-menu panels, keyed by nav href. Items without an entry stay plain links. */
   mega?: MegaMenus;
+  /** The language menu's columns; it opens in the same panels as the nav items. */
+  languages: LanguageGroup[];
 };
 
-export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
+export function Header({ locale, nav, cta, common, mega = {}, languages }: HeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState<string | null>(null);
+
+  // The language links depend on which locales this page exists in, which only the document
+  // says. They are rendered once the visitor reaches the header (undefined until then), so
+  // the served HTML never carries a link to a page another market doesn't have.
+  const [pageLocales, setPageLocales] = useState<string[] | null | undefined>(undefined);
+  const refreshLanguages = () => setPageLocales(readPageLocales());
 
   // Closing is delayed a beat so the pointer can cross the gap between a nav link and its
   // panel without the menu snapping shut; entering either one cancels the pending close.
@@ -58,6 +83,7 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
   };
   const openMega = (href: string) => {
     cancelClose();
+    if (href === LANGUAGE) refreshLanguages();
     setMegaOpen(href);
   };
   const closeMega = (delay = MEGA_CLOSE_DELAY) => {
@@ -72,48 +98,59 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
     setMegaOpen(null);
   }, [pathname]);
 
-  // Mobile menu: a full-screen sheet. `panel` is the nav href whose submenu is showing
+  // Menu: a dropdown card, under the whole bar on phones and under the shortened header on
+  // desktop. `panel` is the nav href whose submenu is showing
   // (null = the top level); a submenu slides in over the top level, Back slides it out.
+  // On phones the bar's language button opens the card straight on the language list.
   const [panel, setPanel] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  // One menu button on each side of the box; only the side facing out is usable.
+  const fullMenuButton = useRef<HTMLButtonElement>(null);
+  const compactMenuButton = useRef<HTMLButtonElement>(null);
+  const phoneLanguageButton = useRef<HTMLButtonElement>(null);
+
+  // Scrolling down turns the header, like a box, to its compact side: just the icon and a
+  // menu button. On phones it slides out of view instead. Scrolling up, or reaching the
+  // top, brings the full header back.
+  const [condensed, setCondensed] = useState(false);
 
   const closeMenu = (restoreFocus = false) => {
     setOpen(false);
-    if (restoreFocus) menuButtonRef.current?.focus();
+    if (!restoreFocus) return;
+    // The one on the side turned away is hidden, so focusing it does nothing.
+    fullMenuButton.current?.focus();
+    compactMenuButton.current?.focus();
   };
 
   useEffect(() => {
-    if (!open) setPanel(null);
     // React 18 has no `inert` prop; a closed sheet must be out of the tab order and the
     // accessibility tree even while its closing animation plays.
     sheetRef.current?.toggleAttribute("inert", !open);
-    if (!open) return;
+    if (!open) {
+      // Back to the top level, once the closing animation is over.
+      const reset = window.setTimeout(() => setPanel(null), MENU_CLOSE_MS);
+      return () => window.clearTimeout(reset);
+    }
 
-    // The sheet starts below the bar, whatever height the bar has.
-    const setBarHeight = () => {
-      if (barRef.current) {
-        headerRef.current?.style.setProperty("--bar-h", `${barRef.current.offsetHeight}px`);
-      }
-    };
-    setBarHeight();
-
+    // The phone card fills the screen, so it locks the page; the desktop one leaves it scrolling.
+    const desktop = window.matchMedia(DESKTOP);
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
-    html.style.overflow = "hidden";
+    if (!desktop.matches) html.style.overflow = "hidden";
 
-    const desktop = window.matchMedia("(min-width: 900px)");
-    const onDesktop = () => {
-      if (desktop.matches) setOpen(false);
+    // The two forms are laid out differently, so crossing the breakpoint closes the menu.
+    const close = () => setOpen(false);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) close();
     };
-    desktop.addEventListener("change", onDesktop);
-    window.addEventListener("resize", setBarHeight);
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       html.style.overflow = prevOverflow;
-      desktop.removeEventListener("change", onDesktop);
-      window.removeEventListener("resize", setBarHeight);
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
 
@@ -121,10 +158,13 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      // An open language list closes itself first.
-      if (sheetRef.current?.querySelector('[aria-haspopup][aria-expanded="true"]')) return;
-      // A submenu steps back first; the top level closes the menu.
-      if (panel) setPanel(null);
+      // A submenu steps back first; the top level closes the menu, and so does the
+      // language list on phones, which was opened on its own.
+      const onItsOwn = panel === LANGUAGE && !window.matchMedia(DESKTOP).matches;
+      if (onItsOwn) {
+        closeMenu();
+        phoneLanguageButton.current?.focus();
+      } else if (panel) setPanel(null);
       else closeMenu(true);
     };
     document.addEventListener("keydown", onKey);
@@ -136,7 +176,7 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
   const prevPanel = useRef<string | null>(null);
   useEffect(() => {
     const from = prevPanel.current;
-    prevPanel.current = panel;
+    prevPanel.current = open ? panel : null;
     const sheet = sheetRef.current;
     if (!open || !sheet || from === panel) return;
     const target = panel
@@ -154,22 +194,40 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
     return () => document.removeEventListener("keydown", onKey);
   }, [megaOpen]);
 
-  // Slide the header away while scrolling down, bring it back on any scroll up.
-  const [hidden, setHidden] = useState(false);
   const openRef = useRef(open);
   openRef.current = open;
 
   useEffect(() => {
-    let lastY = window.scrollY;
+    let isCondensed = false;
+    // Where the current run of scrolling turned around; distances are measured from here.
+    let anchor = window.scrollY;
     let ticking = false;
     const update = () => {
       ticking = false;
       const y = Math.max(window.scrollY, 0);
-      const delta = y - lastY;
-      if (Math.abs(delta) < 6) return; // ignore jitter
-      lastY = y;
-      if (y < HIDE_AFTER || openRef.current) setHidden(false);
-      else setHidden(delta > 0);
+      const set = (next: boolean) => {
+        isCondensed = next;
+        anchor = y;
+        setCondensed(next);
+        if (next) {
+          cancelClose();
+          setMegaOpen(null);
+        }
+      };
+      // An open menu hangs from the header as it is; leave it alone until it closes.
+      if (openRef.current) {
+        anchor = y;
+      } else if (y < FULL_ABOVE) {
+        if (isCondensed) set(false);
+        anchor = y;
+      } else if (isCondensed) {
+        anchor = Math.max(anchor, y);
+        if (anchor - y > EXPAND_AFTER) set(false);
+      } else {
+        anchor = Math.min(anchor, y);
+        // Never fold the bar away while someone is tabbing through it.
+        if (y - anchor > CONDENSE_AFTER && !barRef.current?.querySelector(":focus-visible")) set(true);
+      }
     };
     const onScroll = () => {
       if (!ticking) {
@@ -183,17 +241,71 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
 
   const localePrefix = `/${locale}`;
   const homeHref = localePrefix;
+  const language = getLocaleConfig(locale);
+
+  const menuButton = (ref: RefObject<HTMLButtonElement>) => (
+    <button
+      ref={ref}
+      type="button"
+      className={styles.menuButton}
+      aria-expanded={open}
+      aria-controls="site-menu"
+      onClick={() => {
+        if (!open) setPanel(null);
+        setOpen(!open);
+      }}
+    >
+      <span className={styles.menuIcon} data-open={open} />
+      <span className="visually-hidden">{open ? common.menuClose : common.menu}</span>
+    </button>
+  );
+
+  /** A trigger in the bar with its mega-menu panel, opened by hover or focus. */
+  const withMega = (key: string, trigger: ReactNode, columns: ReactNode) => (
+    <span
+      className={styles.megaItem}
+      onMouseEnter={() => openMega(key)}
+      onMouseLeave={() => closeMega()}
+      onFocus={() => openMega(key)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMega(0);
+      }}
+    >
+      {trigger}
+      <div className={styles.megaPanel} data-open={megaOpen === key} data-lenis-prevent>
+        <div className={styles.megaInner}>{columns}</div>
+      </div>
+    </span>
+  );
+
+  /** One locale's link, for the bar's panel and the menu's. */
+  const languageLink = (item: LanguageGroup["items"][number], className: string) => (
+    // A locale change swaps <html lang>, fonts and market theme, so load the new locale as a
+    // fresh document (no curtain, no in-place remount of the whole tree).
+    <a
+      href={localeHref(item.code, { locale, pathname, pageLocales: pageLocales ?? null })}
+      hrefLang={item.code}
+      lang={item.code}
+      className={className}
+      aria-current={item.code === locale ? "true" : undefined}
+      data-no-transition
+    >
+      <span className={styles.languageName}>
+        <span className={`fi fi-${item.market.toLowerCase()} ${styles.flag}`} aria-hidden="true" />
+        {item.country}
+      </span>
+    </a>
+  );
 
   return (
     <header
       ref={headerRef}
       className={styles.header}
-      data-hidden={hidden && !open}
-      data-mega={megaOpen ? "" : undefined}
-      data-menu-open={open || undefined}
-      onFocus={() => setHidden(false)}
+      data-condensed={condensed || undefined}
+      onPointerEnter={refreshLanguages}
     >
-      <div ref={barRef} className={styles.bar}>
+      <div ref={barRef} className={`${styles.face} ${styles.full}`} data-header-bar="">
+        <div className={styles.glass} aria-hidden="true" />
         <Link href={homeHref} className={styles.logo} aria-label={common.homeAria}>
           <AnimatedLogo />
         </Link>
@@ -212,43 +324,31 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
                 {item.label}
               </NavSlideLink>
             );
-            const isOpen = megaOpen === item.href;
             return (
               <FadeIn key={item.href} as="span" whenVisible delay={LOAD_DELAY + index * 0.08}>
                 {groups ? (
-                  <span
-                    className={styles.megaItem}
-                    onMouseEnter={() => openMega(item.href)}
-                    onMouseLeave={() => closeMega()}
-                    onFocus={() => openMega(item.href)}
-                    onBlur={(event) => {
-                      if (!event.currentTarget.contains(event.relatedTarget)) closeMega(0);
-                    }}
-                  >
-                    {link}
-                    <div className={styles.megaPanel} data-open={isOpen} data-lenis-prevent>
-                      <div className={styles.megaInner}>
-                        {groups.map((group) => (
-                          <div
-                            key={group.label}
-                            className={group.items.length > WIDE_GROUP_MIN ? styles.megaWide : undefined}
-                          >
-                            <p className={styles.megaLabel}>{group.label}</p>
-                            <ul className={styles.megaList}>
-                              {group.items.map((entry) => (
-                                <li key={entry.href}>
-                                  <Link href={entry.href} className={styles.megaLink}>
-                                    {entry.name}
-                                    {entry.tagline && <span className={styles.megaSub}>{entry.tagline}</span>}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
+                  withMega(
+                    item.href,
+                    link,
+                    groups.map((group) => (
+                      <div
+                        key={group.label}
+                        className={group.items.length > WIDE_GROUP_MIN ? styles.megaWide : undefined}
+                      >
+                        <p className={styles.megaLabel}>{group.label}</p>
+                        <ul className={styles.megaList}>
+                          {group.items.map((entry) => (
+                            <li key={entry.href}>
+                              <Link href={entry.href} className={styles.megaLink}>
+                                {entry.name}
+                                {entry.tagline && <span className={styles.megaSub}>{entry.tagline}</span>}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </div>
-                  </span>
+                    )),
+                  )
                 ) : (
                   link
                 )}
@@ -257,36 +357,81 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
           })}
         </nav>
 
-        <FadeIn whenVisible delay={LOAD_DELAY} className={styles.actions}>
-          <div className={styles.langSlot}>
-            <LanguageSwitcher locale={locale} variant="compact" copy={common.languageSwitcher} />
-          </div>
-          <div className={styles.ctaSlot}>
-            <Cta label={cta.label} href={`${localePrefix}${cta.href}`} variant="primary" context="home" compact />
-          </div>
-        </FadeIn>
+        <div className={styles.end}>
+          <FadeIn whenVisible delay={LOAD_DELAY} className={styles.actions}>
+            {withMega(
+              LANGUAGE,
+              // Opens on hover and focus like the nav links; the click is for touch screens.
+              <button
+                type="button"
+                className={styles.langTrigger}
+                aria-label={`${common.languageSwitcher.title}: ${language?.label ?? locale}`}
+                aria-expanded={megaOpen === LANGUAGE}
+                onClick={() => openMega(LANGUAGE)}
+              >
+                <LanguageIcon />
+              </button>,
+              pageLocales !== undefined &&
+                languages.map((group) => (
+                  <div
+                    key={group.label}
+                    className={group.items.length > WIDE_GROUP_MIN ? styles.megaWide : undefined}
+                  >
+                    <p className={styles.megaLabel}>{group.label}</p>
+                    <ul className={styles.megaList}>
+                      {group.items.map((item) => (
+                        <li key={item.code}>{languageLink(item, styles.megaLink)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )),
+            )}
+            <div className={styles.ctaSlot}>
+              <Cta label={cta.label} href={`${localePrefix}${cta.href}`} variant="primary" context="home" compact />
+            </div>
+          </FadeIn>
 
-        <FadeIn as="span" whenVisible delay={LOAD_DELAY} className={styles.menuWrap}>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={styles.menuButton}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className={styles.menuIcon} data-open={open} />
-            <span className="visually-hidden">{open ? common.menuClose : common.menu}</span>
-          </button>
-        </FadeIn>
+          <FadeIn as="span" whenVisible delay={LOAD_DELAY} className={styles.menuWrap}>
+            <button
+              ref={phoneLanguageButton}
+              type="button"
+              className={styles.langTrigger}
+              aria-label={`${common.languageSwitcher.title}: ${language?.label ?? locale}`}
+              aria-expanded={open && panel === LANGUAGE}
+              aria-controls="site-menu"
+              onClick={() => {
+                if (open && panel === LANGUAGE) {
+                  setOpen(false);
+                  return;
+                }
+                refreshLanguages();
+                setPanel(LANGUAGE);
+                setOpen(true);
+              }}
+            >
+              <LanguageIcon />
+            </button>
+            {menuButton(fullMenuButton)}
+          </FadeIn>
+        </div>
+      </div>
+
+      <div className={`${styles.face} ${styles.body}`} aria-hidden="true" />
+      <div className={`${styles.face} ${styles.compact}`}>
+        <div className={styles.glass} aria-hidden="true" />
+        <Link href={homeHref} className={styles.logo} aria-label={common.homeAria}>
+          <AnimatedLogo iconOnly />
+        </Link>
+        {menuButton(compactMenuButton)}
       </div>
 
       <div
         ref={sheetRef}
         className={styles.sheet}
-        id="mobile-nav"
+        id="site-menu"
+        style={{ "--rows": nav.length } as CSSProperties}
         data-open={open}
-        data-sub={panel ? "" : undefined}
+        data-sub={panel ? (panel === LANGUAGE ? "language" : "") : undefined}
         data-lenis-prevent
       >
         <div className={styles.sheetPanels}>
@@ -373,6 +518,31 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
               </div>
             );
           })}
+
+          <div
+            className={`${styles.sheetPanel} ${styles.sheetSub}`}
+            data-panel={LANGUAGE}
+            data-current={panel === LANGUAGE}
+          >
+            <button type="button" className={styles.sheetBack} data-back onClick={() => setPanel(null)}>
+              <Chevron className={styles.sheetBackIcon} />
+              {common.menuBack}
+            </button>
+            <div className={styles.sheetSubHead}>
+              <p className={styles.sheetSubTitle}>{common.languageSwitcher.title}</p>
+            </div>
+            {pageLocales !== undefined &&
+              languages.map((group) => (
+                <div key={group.label} className={styles.sheetGroup}>
+                  <p className={styles.sheetGroupLabel}>{group.label}</p>
+                  <ul className={styles.sheetSubList}>
+                    {group.items.map((item) => (
+                      <li key={item.code}>{languageLink(item, styles.sheetSubLink)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
         </div>
 
         {/* Close on the CTA too: on the contact page itself the route doesn't change. */}
@@ -383,6 +553,20 @@ export function Header({ locale, nav, cta, common, mega = {} }: HeaderProps) {
           }}
         >
           <Cta label={cta.label} href={`${localePrefix}${cta.href}`} variant="primary" context="home" className={styles.sheetCta} />
+          <button
+            type="button"
+            className={styles.sheetLang}
+            data-opens={LANGUAGE}
+            aria-label={`${common.languageSwitcher.title}: ${language?.label ?? locale}`}
+            aria-expanded={panel === LANGUAGE}
+            onClick={() => {
+              refreshLanguages();
+              setPanel((current) => (current === LANGUAGE ? null : LANGUAGE));
+            }}
+          >
+            {language?.label.split(" (")[0] ?? locale}
+            <Chevron />
+          </button>
         </div>
       </div>
     </header>

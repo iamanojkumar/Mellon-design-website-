@@ -27,7 +27,7 @@ export default function LocaleError({
   } as const;
 
   return (
-    <section style={{ padding: "6rem 0" }}>
+    <section style={{ padding: "calc(6rem + var(--header-space, 0px)) 0 6rem" }}>
       <Container>
         <span
           style={{

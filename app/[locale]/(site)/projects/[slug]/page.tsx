@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({
         <HeroTint color={project.heroBg} />
         <article className={styles.article} data-lightbox="">
           <MediaLightbox labels={site.projectsPage.lightbox} />
-          <div className={styles.heroBand} data-hero-band="" data-tinted={normalizeHeroBg(project.heroBg) ? "" : undefined}>
+          <div className={styles.heroBand} data-tinted={normalizeHeroBg(project.heroBg) ? "" : undefined}>
             {project.customHead && (
               <div hidden dangerouslySetInnerHTML={{ __html: project.customHead }} />
             )}
@@ -237,9 +237,9 @@ export default async function ProjectDetailPage({
       {/* data-lightbox: every image in the hero, body and gallery opens full screen. */}
       <article className={styles.article} data-lightbox="">
         <MediaLightbox labels={site.projectsPage.lightbox} />
-        {/* The tinted band: overline, heading, subtext and image. The header
-            above reads the same --page-tint, so the colour is continuous. */}
-        <div className={styles.heroBand} data-hero-band="" data-tinted={normalizeHeroBg(project.heroBg) ? "" : undefined}>
+        {/* The tinted band: overline, heading, subtext and image. It runs
+            behind the translucent header, so the colour is continuous. */}
+        <div className={styles.heroBand} data-tinted={normalizeHeroBg(project.heroBg) ? "" : undefined}>
         <Container>
           {/* customHead renders here rather than in <head>: App Router builds
               the head from generateMetadata, and arbitrary markup cannot be

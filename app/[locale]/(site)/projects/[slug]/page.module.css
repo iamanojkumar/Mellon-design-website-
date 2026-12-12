@@ -2,9 +2,9 @@
   padding-bottom: var(--space-2xl);
 }
 /* Hero band: holds the overline, heading, subtext and image. Transparent
-   unless the page sets --page-tint; the header shares the same variable. */
+   unless the page sets --page-tint; it runs behind the floating header. */
 .heroBand {
-  padding-top: var(--space-2xl);
+  padding-top: calc(var(--space-2xl) + var(--header-space, 0px));
   background: var(--page-tint, transparent);
 }
 

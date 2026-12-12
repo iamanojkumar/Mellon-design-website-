@@ -123,7 +123,7 @@ export default async function IndustryDetailPage({
 
       <RelatedProjects locale={locale} category={industry.slug} />
 
-      <section id="quote" className={styles.closing}>
+      <section id="quote" className={styles.closing} data-closing="">
         <Container className={styles.closingInner}>
           <h2 className={styles.closingHeadline}>
             <SwiftUpText

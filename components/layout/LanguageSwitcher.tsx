@@ -4,28 +4,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import "flag-icons/css/flag-icons.min.css";
 import { allLocales, enabledLocales } from "@/lib/locale";
-import { PAGE_LOCALES_META } from "@/lib/page-locales";
+import { localeHref, readPageLocales } from "@/lib/locale-links";
 import styles from "./LanguageSwitcher.module.css";
 
 // A search box only earns its space once the list gets long.
 const SEARCH_THRESHOLD = 6;
 
-/** The locales this page exists in, or null when it exists in all of them. */
-function readPageLocales(): string[] | null {
-  const content = document.querySelector<HTMLMetaElement>(`meta[name="${PAGE_LOCALES_META}"]`)?.content;
-  return content ? content.split(",") : null;
-}
-
 type LanguageSwitcherProps = {
   locale: string;
   className?: string;
-  /** "compact" is just the language code ("en"), no outline, flag or chevron. */
-  variant?: "full" | "compact";
   /**
-   * Where the menu opens. "down" hangs from the right edge (header), "up" opens
-   * above and from the left (footer, where there is no room below), "inline"
-   * flows in the page instead of floating (mobile menu, where a floating panel
-   * is clipped by the scrolling nav).
+   * Where the menu opens. "down" hangs from the right edge, "up" opens above
+   * (footer, where there is no room below), "inline" flows in the page instead
+   * of floating (where a floating panel would be clipped).
    */
   placement?: "down" | "up" | "inline";
   copy: {
@@ -35,10 +26,10 @@ type LanguageSwitcherProps = {
   };
 };
 
+/** The footer's language switcher. The header has its own, built as a mega-menu (Header.tsx). */
 export function LanguageSwitcher({
   locale,
   className,
-  variant = "full",
   placement = "down",
   copy,
 }: LanguageSwitcherProps) {
@@ -50,16 +41,9 @@ export function LanguageSwitcher({
   const menuRef = useRef<HTMLDivElement>(null);
 
   const current = allLocales.find((item) => item.code === locale) ?? enabledLocales[0];
-  const suffix = pathname.startsWith(`/${locale}`)
-    ? pathname.slice(`/${locale}`.length)
-    : "";
-  // A project, article or service can be missing in another market: link to the
-  // page above it there (/projects/x becomes /projects) rather than to a 404.
   // The menu only renders once opened, so the document is always available.
   const pageLocales = open ? readPageLocales() : null;
-  const parent = suffix.replace(/\/[^/]*\/?$/, "");
-  const hrefFor = (code: string) =>
-    `/${code}${!pageLocales || pageLocales.includes(code) ? suffix : parent}`;
+  const hrefFor = (code: string) => localeHref(code, { locale, pathname, pageLocales });
 
   const needle = query.trim().toLowerCase();
   const results = needle
@@ -103,29 +87,23 @@ export function LanguageSwitcher({
     <div ref={rootRef} className={className ? `${styles.root} ${className}` : styles.root}>
       <button
         type="button"
-        className={variant === "compact" ? `${styles.trigger} ${styles.triggerCompact}` : styles.trigger}
+        className={styles.trigger}
         aria-label={current.label}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {variant === "compact" ? (
-          <span className={styles.triggerLabel}>{current.language}</span>
-        ) : (
-          <>
-            <span className={`fi fi-${current.market.toLowerCase()} ${styles.flag}`} aria-hidden="true" />
-            <span className={styles.triggerLabel}>{current.label.split(" (")[0]}</span>
-            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={styles.chevron} data-open={open}>
-              <path
-                d="M4 6L8 10L12 6"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </>
-        )}
+        <span className={`fi fi-${current.market.toLowerCase()} ${styles.flag}`} aria-hidden="true" />
+        <span className={styles.triggerLabel}>{current.label.split(" (")[0]}</span>
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={styles.chevron} data-open={open}>
+          <path
+            d="M4 6L8 10L12 6"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
 
       {open && (

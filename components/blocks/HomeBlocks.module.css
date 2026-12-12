@@ -1,9 +1,9 @@
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 88vh;
-  min-height: 88svh;
-  padding-block: var(--space-xl);
+  min-height: calc(88vh + var(--header-space, 0px));
+  min-height: calc(88svh + var(--header-space, 0px));
+  padding-block: calc(var(--space-xl) + var(--header-space, 0px)) var(--space-xl);
   background: #f9fdee; /* lime tint, same as the landing pages' partner cards */
 }
 
@@ -45,6 +45,38 @@
   color: var(--color-fg-muted);
 }
 
+/* Phones get a shorter headline and subtext (headlineShort, subheadShort), so the
+   headline can be large and still take three lines: its width is set in em, which keeps
+   the same line breaks at every phone width. */
+.heroFull {
+  display: block;
+}
+
+.heroShort {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .heroShort {
+    display: block;
+  }
+
+  .heroShort + .heroFull {
+    display: none;
+  }
+
+  .heroHeadline[data-short] {
+    font-size: clamp(2rem, 11.2vw, 3.5rem);
+    max-width: 8.1em;
+    text-wrap: balance; /* no single word left on the last line */
+  }
+
+  .heroSubhead {
+    font-size: var(--fs-300);
+    text-wrap: balance;
+  }
+}
+
 .heroCtas {
   display: flex;
   flex-wrap: wrap;
@@ -73,6 +105,34 @@
   background: #dff3e6;
 }
 
+/* The services section. Wide screens: grey, with a tinted panel per group. Phones and
+   tablets: no panels, so the whole section takes the tint of the group being read
+   (data-tint, set by GroupTintSection) and fades from one to the next. */
+.tintedBand {
+  --tint-1: #f9fdee;
+  --tint-2: #efeefd;
+  --tint-3: #fdf3ee;
+  --band: var(--tint-1);
+  background: var(--color-paper-tint);
+}
+
+.tintedBand[data-tint="1"] {
+  --band: var(--tint-2);
+}
+
+.tintedBand[data-tint="2"] {
+  --band: var(--tint-3);
+}
+
+@media (max-width: 899px) {
+  /* The pinned group headings are opaque, so they fade in step with the section. */
+  .tintedBand,
+  .tintedBand .groupHeading {
+    background-color: var(--band);
+    transition: background-color 0.7s var(--ease-out);
+  }
+}
+
 .sectionHead {
   max-width: 680px;
   margin-bottom: var(--space-xl);
@@ -94,13 +154,13 @@
    cover this one) shrinks and tilts the panels behind, so the back panel
    is the narrowest and the front one the widest. */
 .stack {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-lg);
 }
 
 .stackCard {
   position: relative;
-  align-self: start;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
@@ -108,20 +168,19 @@
 }
 
 .stackCard:nth-child(3n + 1) {
-  background: #f9fdee;
+  background: var(--tint-1);
 }
 
 .stackCard:nth-child(3n + 2) {
-  background: #efeefd;
+  background: var(--tint-2);
 }
 
 .stackCard:nth-child(3n + 3) {
-  background: #fdf3ee;
+  background: var(--tint-3);
 }
 
 /* Phones and tablets: no panel padding, so the service cards use the full
-   content width, and no tint, or the cards would sit flush against a coloured
-   edge. Here the cards inside each group stack instead of the groups: each
+   content width, and no tint of their own: the whole section has it (.tintedBand). Here the cards inside each group stack instead of the groups: each
    card sticks a little below the last and the ones behind shrink and tilt
    (capped at three cards deep). A soft shadow above each card's top edge
    shows the overlap. */
@@ -138,19 +197,29 @@
   }
 
   /* The group heading stays pinned under the site header while its cards
-     stack (--sticky-top is the header's bottom edge, set by StackedPanels). */
+     stack (--sticky-top is the header's bottom edge, set by StackedPanels), then
+     leaves with them: its bottom margin is the room the stack needs below it, and
+     the stack takes that room back. */
   .stackCard .groupHeading {
     position: sticky;
     top: var(--sticky-top, 0);
     z-index: 4;
     margin-bottom: 0;
     padding-block: var(--space-md) var(--space-sm);
-    background: var(--color-paper-tint);
+  }
+
+  .stackCard:has(> .cardStack[data-stacked]) > .groupHeading {
+    margin-bottom: var(--heading-hold, 0);
+  }
+
+  .groupHeading + .cardStack[data-stacked] {
+    margin-top: calc(var(--heading-hold, 0px) * -1);
   }
 
   .cardStack[data-stacked] .card {
     position: sticky;
     top: var(--stick);
+    margin: var(--pull, 0) 0 var(--hold, 0);
     transform-origin: 50% var(--origin-y, 0);
     transform: perspective(1000px) scale(calc(1 - min(var(--depth, 0), 3) * 0.05))
       rotateX(calc(min(var(--depth, 0), 3) * -2deg));
@@ -175,6 +244,7 @@
 .stack[data-stacked] > .stackCard {
   position: sticky;
   top: var(--stick);
+  margin: var(--pull, 0) 0 var(--hold, 0);
   transform-origin: 50% var(--origin-y, 0);
   transform: perspective(1400px) scale(calc(1 - var(--depth, 0) * 0.06))
     rotateX(calc(var(--depth, 0) * -2.5deg));
@@ -191,6 +261,84 @@
   gap: 0;
   grid-template-columns: 1fr;
   position: relative;
+}
+
+/* A group's supporting text (ServicesGrid). Narrow screens: above the cards. */
+.groupIntro {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+}
+
+.groupIntroTitle {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-500);
+  line-height: var(--lh-snug);
+  text-wrap: balance;
+}
+
+.groupIntroText {
+  font-size: var(--fs-200);
+  color: var(--color-fg-muted);
+}
+
+/* Wide screens: every group is as tall as the screen has room for, below the header and the
+   names of the groups it covers (--strips), so a whole group is always in view. Its cards
+   and text share that height in one or two rows, set per group by ServicesGrid. */
+@media (min-width: 900px) {
+  .stackCard[data-fit] {
+    display: flex;
+    flex-direction: column;
+    min-height: min(
+      calc(100svh - var(--header-h) - var(--header-gap) - 2rem - var(--strips)),
+      50rem
+    );
+    padding: 1.125rem var(--space-md) var(--space-md);
+  }
+
+  .stackCard[data-fit] .groupHeading {
+    margin-bottom: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .stackCard[data-fit] > .cardStack {
+    flex: 1;
+    display: grid;
+  }
+
+  .stackCard[data-fit] .grid {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), minmax(min-content, 1fr));
+  }
+
+  .groupIntro {
+    grid-column: span var(--intro-cols);
+    align-content: space-between;
+    padding: 0 var(--space-md) var(--space-sm) 0;
+  }
+}
+
+/* Small laptops and landscape tablets: smaller text, so the groups still fit the screen. */
+@media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 760px) {
+  .groupIntro {
+    gap: var(--space-xs);
+    padding-bottom: var(--space-xs);
+  }
+
+  .groupIntroTitle {
+    font-size: var(--fs-400);
+  }
+
+  .groupIntroText {
+    font-size: var(--fs-100);
+    line-height: 1.45;
+  }
+
+  .stackCard[data-fit] .cardTitle {
+    font-size: var(--fs-200);
+  }
 }
 
 /* Soft coloured glow that spills from the hovered card onto its neighbours
@@ -307,6 +455,65 @@
   flex: 1;
 }
 
+/* Service cards: a photo in the room the text leaves. */
+.serviceCard {
+  gap: 0;
+  padding: 0.5rem;
+}
+
+.serviceMedia {
+  position: relative;
+  flex: 1 0 9rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: var(--color-paper-tint);
+}
+
+.serviceMedia img {
+  object-fit: cover;
+  will-change: transform; /* the parallax drift */
+}
+
+.serviceText {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: 0.875rem 0.75rem 0.75rem;
+}
+
+.serviceCard .cardLink {
+  padding: 0 0.75rem 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .stackCard[data-fit] .serviceMedia {
+    flex-basis: 3.5rem;
+  }
+
+  .stackCard[data-fit] .serviceText {
+    padding: 0.625rem 0.625rem 0.375rem;
+  }
+
+  .stackCard[data-fit] .cardTitle {
+    font-size: var(--fs-300);
+    line-height: var(--lh-snug);
+  }
+
+  .stackCard[data-fit] .serviceText .cardBody {
+    font-size: var(--fs-100);
+    line-height: 1.45;
+  }
+
+  /* "Learn more" sits on the photo, so it takes no room when it is hidden. */
+  .serviceCard .cardLink {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+  }
+}
+
 .cardLink {
   font-size: var(--fs-100);
   font-weight: 700;
@@ -386,7 +593,7 @@
 }
 
 .closing {
-  background: #dff3e6;
+  background: var(--color-cta-band);
 }
 
 .closingInner {

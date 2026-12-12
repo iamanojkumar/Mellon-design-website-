@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AppYouTube } from "@/lib/apps";
+import { attachPhoneReveal } from "@/components/motion/attachReveal";
 import styles from "./YouTubeFacade.module.css";
 
 /**
@@ -13,6 +14,12 @@ import styles from "./YouTubeFacade.module.css";
  */
 export function YouTubeFacade({ video, playLabel }: { video: AppYouTube; playLabel: string }) {
   const [playing, setPlaying] = useState(false);
+  const posterRef = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const frame = posterRef.current;
+    if (!frame) return;
+    return attachPhoneReveal(frame, frame.querySelector("img") ?? undefined);
+  }, []);
   const watchUrl = `https://www.youtube.com/watch?v=${video.id}`;
 
   if (playing) {
@@ -32,6 +39,7 @@ export function YouTubeFacade({ video, playLabel }: { video: AppYouTube; playLab
 
   return (
     <a
+      ref={posterRef}
       href={watchUrl}
       className={styles.frame}
       aria-label={`${playLabel}: ${video.title}`}

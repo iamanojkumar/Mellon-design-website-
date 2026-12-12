@@ -1,7 +1,7 @@
 /* Same band and two-column layout as the landing pages' quote section. */
 .section {
   padding-block: var(--space-2xl);
-  background: #dff3e6;
+  background: var(--color-cta-band);
 }
 
 .grid {

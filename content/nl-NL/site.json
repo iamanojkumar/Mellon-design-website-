@@ -100,6 +100,7 @@
     "about": "Over ons",
     "learnMore": "Meer weten →",
     "languageSwitcher": {
+      "title": "Taal",
       "searchPlaceholder": "Zoek een taal",
       "noResults": "Geen talen gevonden",
       "soon": "Binnenkort"

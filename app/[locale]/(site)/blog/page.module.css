@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-2xl);
+  padding-block: calc(var(--space-2xl) + var(--header-space, 0px)) var(--space-2xl);
 }
 
 .eyebrow {

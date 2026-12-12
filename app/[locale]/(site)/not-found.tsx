@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 export default function LocaleNotFound() {
   const { notFound } = getSiteContent(defaultLocale);
   return (
-    <section style={{ padding: "6rem 0" }}>
+    <section style={{ padding: "calc(6rem + var(--header-space, 0px)) 0 6rem" }}>
       <Container>
         <span
           style={{

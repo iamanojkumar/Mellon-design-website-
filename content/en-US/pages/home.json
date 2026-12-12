@@ -8,7 +8,9 @@
       "type": "hero",
       "eyebrow": "Mellon Design",
       "headline": "Design that carries a brand from first impression to daily use.",
+      "headlineShort": "Design that carries your brand every day.",
       "subhead": "We build identity systems, digital products, and design systems for teams who need brand and product to move as one - across architecture, automotive, technology, finance, and a dozen industries besides.",
+      "subheadShort": "We build identity systems, digital products, and design systems for teams who need brand and product to move as one.",
       "primaryCta": {
         "label": "Start a project",
         "href": "/contact"
@@ -47,24 +49,33 @@
     },
     {
       "type": "servicesGrid",
-      "hideOnDesktop": [
-        "growth-content"
-      ],
       "eyebrow": "What we do",
       "headline": "Fifteen disciplines. One studio.",
       "body": "From a first brand mark to a fully governed design system, Mellon covers the full range of design work a growing company needs - without the hand-offs between agencies.",
       "categories": [
         {
           "id": "brand",
-          "label": "Brand and end-to-end"
+          "label": "Brand and end-to-end",
+          "intro": {
+            "title": "One identity, carried through everything you publish.",
+            "text": "We settle the mark, the palette, the type, and the voice, write them down in a brand manual, then design everything else to it."
+          }
         },
         {
           "id": "product-ux",
-          "label": "Product and UX"
+          "label": "Product and UX",
+          "intro": {
+            "title": "Software that stays clear as it grows.",
+            "text": "We start with your users and their flows, design the screens, then build the component system that keeps new features consistent."
+          }
         },
         {
           "id": "growth-content",
-          "label": "Growth and content"
+          "label": "Growth and content",
+          "intro": {
+            "title": "Get found, get followed, and look like one brand doing it.",
+            "text": "Search starts with structure, so we build the content plan into the site. Social gets templates and a posting schedule your team can keep up. We plan and run your ads, and make the creative ourselves."
+          }
         }
       ]
     },

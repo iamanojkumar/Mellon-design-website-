@@ -1,5 +1,5 @@
 .hero {
-  padding-block: var(--space-xl) var(--space-2xl);
+  padding-block: calc(var(--space-xl) + var(--header-space, 0px)) var(--space-2xl);
   border-bottom: 1px solid var(--color-border);
   background: #f9fdee;
 }
@@ -140,8 +140,8 @@
 }
 
 .closing {
-  background: #dff3e6;
-  scroll-margin-top: var(--space-xl);
+  background: var(--color-cta-band);
+  scroll-margin-top: var(--header-space, 0px);
 }
 
 .closingInner {

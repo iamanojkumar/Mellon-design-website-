@@ -16,7 +16,7 @@ export function ProjectCta({ locale }: { locale: string }) {
   const form = site.forms.contact;
 
   return (
-    <section id="start-a-project" className={styles.section}>
+    <section id="start-a-project" className={styles.section} data-closing="">
       <Container className={styles.grid}>
         <div>
           <FadeIn as="span" whenVisible className={styles.eyebrow}>
