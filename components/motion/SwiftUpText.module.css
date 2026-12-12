@@ -17,6 +17,8 @@
 
 .measure {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Clip box: hides the line until it has slid up into place. The bottom padding
@@ -33,6 +35,14 @@
 .linePending {
   display: block;
   white-space: nowrap;
+}
+
+/* A line that is one word: the word may be wider than the column (long German compounds on a
+   phone), so it is allowed to break, at its hyphens or a syllable, instead of being cut off. */
+.single > * {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Waiting for an earlier step in the sequence: parked below the clip box. */

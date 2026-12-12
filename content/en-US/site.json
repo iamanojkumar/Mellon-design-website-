@@ -110,10 +110,7 @@
     "about": "About",
     "learnMore": "Learn more →",
     "languageSwitcher": {
-      "title": "Language",
-      "searchPlaceholder": "Search language",
-      "noResults": "No languages found",
-      "soon": "Soon"
+      "title": "Language"
     }
   },
   "servicesPage": {

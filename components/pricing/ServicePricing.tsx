@@ -4,11 +4,15 @@ import type {
   FeatureValue,
   ServicePricing as Pricing,
 } from "@/lib/pricing";
+import { StackedPanels } from "@/components/blocks/StackedPanels";
 import { Container } from "@/components/ui/Container";
 import { FadeIn } from "@/components/motion/HeroSequence";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import styles from "./ServicePricing.module.css";
+
+/** Height of the strip of a covered plan that stays in view: its name. */
+const NAME_STRIP = 60;
 
 type Labels = SiteContent["servicesPage"]["pricing"];
 
@@ -65,6 +69,13 @@ export function ServicePricing({
           />
         </p>
 
+        {/* Wide screens stack the plans on scroll, like the home page's service groups. */}
+        <StackedPanels
+          className={styles.planStack}
+          media="(min-width: 900px)"
+          selector=":scope > ul > li"
+          step={NAME_STRIP}
+        >
         <RevealGroup as="ul" className={styles.plans}>
           {pricing.plans.map((plan) => (
             <li
@@ -140,6 +151,7 @@ export function ServicePricing({
             </li>
           ))}
         </RevealGroup>
+        </StackedPanels>
 
         {engagements.length > 0 && (
           <div className={styles.engagements}>

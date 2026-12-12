@@ -143,7 +143,7 @@ export function SwiftUpText({
     <span ref={rootRef} className={lines ? styles.root : `${styles.root} ${styles.pending}`}>
       {lines
         ? lines.map((line, index) => (
-            <span key={index} className={styles.clip}>
+            <span key={index} className={line.includes(" ") ? styles.clip : `${styles.clip} ${styles.single}`}>
               <span
                 className={
                   !animate ? styles.lineStatic : stage >= step && visible && pageReady ? styles.line : styles.linePending

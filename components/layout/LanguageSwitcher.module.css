@@ -1,144 +1,112 @@
+/* The footer's language switcher wears the header's styles (icon button, mega-menu panel),
+   so the two can't drift apart. Only what differs is here: it opens upwards, its columns line
+   up with the footer's content, and phones get the header menu's larger list. */
 .root {
-  position: relative;
+  --glass-card: rgb(249 249 247 / 0.98);
+  margin-left: auto;
 }
 
 .trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-100);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--color-fg);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  composes: langTrigger from "./Header.module.css";
+  /* The icon, not its target, lines up with the content's edge. */
+  margin-right: -0.6875rem;
 }
 
-.trigger:hover {
-  border-color: var(--color-ink);
+/* As wide as the footer card (its nearest positioned ancestor), just above the button. */
+.panel {
+  composes: megaPanel from "./Header.module.css";
+  --above: calc(var(--space-md) + 2.75rem + var(--header-gap));
 }
 
-.chevron {
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.chevron[data-open="true"] {
-  transform: rotate(180deg);
-}
-
-.menu {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 260px;
-  background: var(--color-paper);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgba(26, 43, 60, 0.12);
-  padding: 0.375rem;
-  z-index: 60;
-}
-
-/* The footer sits at the bottom of the page, so its menu opens upward. The
-   button is at the right end of the legal row, so the menu aligns to that edge
-   (anchoring left would run off the screen on a phone). */
-.menu[data-placement="up"] {
+.root .panel {
   top: auto;
-  bottom: calc(100% + 0.5rem);
+  bottom: var(--above);
+  z-index: 2;
+  /* Cast upwards, over the footer it covers. */
+  box-shadow: 0 0 0 1px rgb(26 43 60 / 0.06), 0 -18px 40px rgb(0 0 0 / 0.08);
+  clip-path: inset(100% 0 0 0);
+  max-height: calc(100vh - var(--header-h) - 3 * var(--header-gap) - var(--above));
+  max-height: calc(100dvh - var(--header-h) - 3 * var(--header-gap) - var(--above));
 }
 
-/* In the mobile menu the panel flows in the page; a floating one would be
-   clipped by the scrolling nav and could run past the screen edge. */
-.menu[data-placement="inline"] {
-  position: static;
-  margin-top: 0.5rem;
-  min-width: 0;
-  width: min(100%, 22rem);
-  box-shadow: none;
+.root .panel[data-open="true"] {
+  clip-path: inset(-48px);
 }
 
-@media (max-width: 480px) {
-  .menu[data-placement="down"],
-  .menu[data-placement="up"] {
-    max-width: calc(100vw - 2 * var(--content-pad));
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .root {
+    --glass-card: rgb(249 249 247 / 0.82);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --glass-card: rgb(249 249 247 / 0.9);
+    }
   }
 }
 
-.triggerLabel {
-  white-space: nowrap;
+.columns {
+  composes: megaInner from "./Header.module.css";
 }
 
-.search {
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  margin-bottom: 0.375rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-paper-tint);
-  font: inherit;
-  font-size: var(--fs-200);
-  color: var(--color-fg);
+.root .columns {
+  padding-block: var(--space-xl);
+  padding-inline: max(var(--gutter), calc((100% - var(--width)) / 2 + var(--gutter)));
 }
 
-.search:focus {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -1px;
+.wide {
+  composes: megaWide from "./Header.module.css";
+}
+
+.label {
+  composes: megaLabel from "./Header.module.css";
 }
 
 .list {
-  max-height: 16rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  composes: megaList from "./Header.module.css";
 }
 
-.optionLabel {
-  flex: 1;
+.link {
+  composes: megaLink from "./Header.module.css";
 }
 
-.soon {
-  font-size: var(--fs-100);
-  color: var(--color-fg-muted);
+.title {
+  display: none;
 }
 
-.optionDisabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+/* Phones and tablets: the header menu's language list. */
+@media (max-width: 899.98px) {
+  .title {
+    display: block;
+    margin: var(--space-md) var(--gutter) 0;
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: var(--fs-500);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-tight);
+  }
 
-.optionDisabled:hover {
-  background: transparent;
-}
+  .root .columns {
+    gap: var(--space-lg);
+    padding-block: var(--space-md);
+  }
 
-.empty {
-  padding: 0.6rem 0.75rem;
-  font-size: var(--fs-200);
-  color: var(--color-fg-muted);
-}
+  .root .label {
+    margin-bottom: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
 
-.flag {
-  flex: none;
-  width: 1.25rem;
-  height: 0.9375rem;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(26, 43, 60, 0.12);
-}
+  .root .list {
+    gap: 0;
+  }
 
-.option {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: var(--fs-200);
-  color: var(--color-fg);
-}
-
-.option:hover {
-  background: var(--color-paper-tint);
-}
-
-.optionActive {
-  font-weight: 700;
+  .root .link {
+    padding-block: 0.65rem;
+    font-size: var(--fs-300);
+    font-weight: 400;
+    line-height: var(--lh-snug);
+  }
 }

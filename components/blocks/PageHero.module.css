@@ -1,6 +1,5 @@
 .hero {
   padding-block: calc(var(--space-2xl) + var(--header-space, 0px)) var(--space-xl);
-  border-bottom: 1px solid var(--color-border);
   background: #f9fdee;
 }
 

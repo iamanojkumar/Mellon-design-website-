@@ -1,7 +1,6 @@
 .section {
   padding-block: var(--space-2xl);
   background: var(--color-paper-tint);
-  border-block: 1px solid var(--color-border);
 }
 
 .heading {
@@ -57,6 +56,31 @@
   .planRequest {
     grid-column: 1;
     grid-row: 2;
+  }
+
+  /* Plans as panels, the same stack as the home page's service groups (HomeBlocks .stack):
+     StackedPanels sets data-stacked unless reduced motion is on. The smaller top padding puts
+     each plan's name inside the strip that stays in view once the next plan covers it. */
+  .planStack[data-stacked] .plans {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .planStack[data-stacked] .plan {
+    position: sticky;
+    top: var(--stick);
+    margin: var(--pull, 0) 0 var(--hold, 0);
+    padding-top: 1.125rem;
+    border-radius: var(--radius-lg);
+    transform-origin: 50% var(--origin-y, 0);
+    transform: perspective(1400px) scale(calc(1 - var(--depth, 0) * 0.06))
+      rotateX(calc(var(--depth, 0) * -2.5deg));
+    will-change: transform;
+  }
+
+  .planStack[data-stacked] .planName {
+    line-height: 1.2;
   }
 }
 

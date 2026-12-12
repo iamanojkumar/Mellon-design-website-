@@ -100,10 +100,7 @@
     "about": "À propos",
     "learnMore": "En savoir plus →",
     "languageSwitcher": {
-      "title": "Langue",
-      "searchPlaceholder": "Rechercher une langue",
-      "noResults": "Aucune langue trouvée",
-      "soon": "Bientôt"
+      "title": "Langue"
     }
   },
   "servicesPage": {

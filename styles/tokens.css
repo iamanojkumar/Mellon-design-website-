@@ -89,6 +89,7 @@
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 28px;
+  --sheet: var(--radius-lg); /* how far a section's rounded top overlaps the one above (globals.css) */
   --radius-pill: 999px;
 
   /* Motion */

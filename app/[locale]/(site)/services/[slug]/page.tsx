@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/lib/content";
 import { enabledLocaleCodes } from "@/lib/locale";
 import { serviceCanonical } from "@/lib/canonical";
+import { getServiceImage } from "@/lib/service-images";
 import { isCompanyPagePublished } from "@/lib/company-pages";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/env";
@@ -20,6 +22,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ServicePricing } from "@/components/pricing/ServicePricing";
 import { getEngagements, getServicePricing } from "@/lib/pricing";
 import { FadeIn } from "@/components/motion/HeroSequence";
+import { PhotoFrame } from "@/components/motion/PhotoFrame";
+import { revealOnLoadClass } from "@/components/motion/attachReveal";
 import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import styles from "./page.module.css";
@@ -54,6 +58,30 @@ export async function generateMetadata({
   });
 }
 
+/**
+ * The service's photo across the whole width, behind the hero's text. Decorative: the headline
+ * on it names the service. It is drawn larger than its frame (the crop, and the drift's 1.16),
+ * so `sizes` asks for more than the screen's width.
+ */
+function HeroPhoto({ src }: { src: string }) {
+  return (
+    <PhotoFrame
+      className={`${styles.heroPhoto} ${revealOnLoadClass}`}
+      parallax
+      reveal={false}
+      data-no-image-fx=""
+    >
+      <Image
+        src={src}
+        alt=""
+        fill
+        priority
+        sizes="(min-width: 1300px) 116vw, (min-width: 900px) 1520px, max(860px, 116vw)"
+      />
+    </PhotoFrame>
+  );
+}
+
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -77,6 +105,8 @@ export default async function ServiceDetailPage({
   const siteUrl = getSiteUrl();
   const path = `/services/${slug}`;
   const pricing = getServicePricing(locale, slug);
+  const photo = getServiceImage(slug);
+  const tone = photo?.tone ?? "light";
   // Hidden until there are projects to show; flip to bring the block back.
   const showUsedIn = false;
   const closing = page.detail.readyHeadline
@@ -107,26 +137,40 @@ export default async function ServiceDetailPage({
         />
       )}
 
-      <section className={styles.hero}>
-        <Container>
-          <nav className={styles.breadcrumb} aria-label={site.common.breadcrumbAria}>
-            <Link href={`${localePrefix}/services`}>{page.label}</Link>
-            <span aria-hidden="true">/</span>
-            <span>{service.name}</span>
-          </nav>
-          <FadeIn as="span" whenVisible className={styles.eyebrow}>
-            {service.tagline}
-          </FadeIn>
-          <h1 className={styles.headline}>
-            <SwiftUpText text={service.headline ?? service.name} whenVisible />
-          </h1>
-          <p className={styles.summary}>
-            <SwiftUpText text={service.summary} whenVisible lineDelay={0.12} delay={0.2} />
-          </p>
-          <FadeIn whenVisible delay={0.4}>
-            <Cta label={site.common.startProject} href="#quote" context="service" />
-          </FadeIn>
-        </Container>
+      <section className={styles.hero} data-tone={tone}>
+        {photo && <HeroPhoto src={photo.hero} />}
+        <div className={styles.heroPanel}>
+          <div className={styles.panelInner}>
+            <div>
+              <nav className={styles.breadcrumb} aria-label={site.common.breadcrumbAria}>
+                <Link href={`${localePrefix}/services`}>{page.label}</Link>
+                <span aria-hidden="true">/</span>
+                <span>{service.name}</span>
+              </nav>
+              <h1 className={styles.headline}>
+                <SwiftUpText text={service.headline ?? service.name} whenVisible />
+              </h1>
+              <p className={styles.tagline}>
+                <FadeIn as="span" whenVisible delay={0.2}>
+                  {service.tagline}
+                </FadeIn>
+              </p>
+            </div>
+            <div>
+              <p className={styles.summary}>
+                <SwiftUpText text={service.summary} whenVisible lineDelay={0.12} delay={0.2} />
+              </p>
+              <FadeIn whenVisible delay={0.4}>
+                <Cta
+                  label={site.common.startProject}
+                  href="#quote"
+                  context="service"
+                  variant={tone === "dark" ? "secondary" : "primary"}
+                />
+              </FadeIn>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className={styles.body}>

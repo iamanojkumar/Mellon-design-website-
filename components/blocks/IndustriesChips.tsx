@@ -1,9 +1,10 @@
-import Link from "next/link";
 import type { Block } from "@/lib/blocks";
 import { getIndustries } from "@/lib/content";
+import { DEFAULT_INDUSTRY, getIndustryArt } from "@/lib/industry-images";
 import { Container } from "@/components/ui/Container";
 import { FadeIn } from "@/components/motion/HeroSequence";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
+import { IndustryTags } from "./IndustryTags";
 import styles from "./HomeBlocks.module.css";
 
 export function IndustriesChips({
@@ -14,7 +15,7 @@ export function IndustriesChips({
   locale: string;
 }) {
   return (
-    <section className={`${styles.section} ${styles.lavenderBand}`}>
+    <section className={`${styles.section} ${styles.lavenderBand} ${styles.industries}`}>
       <Container>
         <div className={styles.sectionHead}>
           <FadeIn as="span" whenVisible className={styles.eyebrow}>
@@ -27,15 +28,15 @@ export function IndustriesChips({
             <SwiftUpText text={block.body} whenVisible lineDelay={0.12} delay={0.2} />
           </p>
         </div>
-        <div className={styles.industryList}>
-          {getIndustries(locale).map((industry, index) => (
-            <FadeIn key={industry.slug} as="span" whenVisible delay={0.3 + index * 0.04}>
-              <Link href={`/${locale}/industries/${industry.slug}`} className={styles.industryChip}>
-                {industry.name}
-              </Link>
-            </FadeIn>
-          ))}
-        </div>
+        <IndustryTags
+          defaultSlug={DEFAULT_INDUSTRY}
+          industries={getIndustries(locale).map(({ slug, name }) => ({
+            slug,
+            name,
+            href: `/${locale}/industries/${slug}`,
+            art: getIndustryArt(slug),
+          }))}
+        />
       </Container>
     </section>
   );

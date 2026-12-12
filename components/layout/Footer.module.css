@@ -14,6 +14,7 @@ main:has([data-closing]) ~ .footer {
 .card {
   --gutter: calc(var(--content-pad) - var(--header-gap));
   --width: calc(var(--content-max) - 2 * var(--header-gap));
+  position: relative; /* the language panel is as wide as the card */
   background: var(--color-paper);
   color: var(--color-fg);
   border-radius: var(--radius-md);
@@ -100,9 +101,19 @@ main:has([data-closing]) ~ .footer {
   font-size: var(--fs-100);
   color: var(--color-fg-muted);
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-md);
+}
+
+/* The chat button floats in the bottom right corner. Until the page's side margins are wide
+   enough to hold it, the row ends before it, or it would cover the language button. */
+@media (max-width: 1359.98px) {
+  .bottom::after {
+    content: "";
+    flex: none;
+    width: 4rem;
+  }
 }
 
 .bottom a:hover {
@@ -154,9 +165,4 @@ main:has([data-closing]) ~ .footer {
   .brandCol {
     grid-column: auto;
   }
-}
-
-/* Pushed to the end of the legal row. */
-.lang {
-  margin-left: auto;
 }

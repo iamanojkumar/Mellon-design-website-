@@ -537,13 +537,78 @@
   }
 }
 
+/* The artwork sits behind the text and tags: the section is its frame and stacking context. */
+.industries {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.industryArt,
+.industryTint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  /* A square about as tall as the section, running a little past the right edge of the screen. */
+  .industryArt {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: 0;
+    height: min(94%, 47rem, 40vw);
+    aspect-ratio: 1;
+    transform: translate(18%, -50%);
+    pointer-events: none;
+  }
+
+  /* The section's background in the shown image's colour; it fades from one to the next. */
+  .industryTint {
+    display: block;
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    transition: background-color 0.6s var(--ease-out);
+  }
+
+  .industryArtFrame {
+    position: absolute;
+    inset: 0;
+  }
+
+  .industryArt img {
+    object-fit: contain;
+    opacity: 0;
+    transform: translateX(8%) scale(0.96);
+    transition: opacity 0.3s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+
+  .industryArt img[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Leaves the artwork's side clear. */
+  .industries .sectionHead {
+    max-width: min(680px, 60vw);
+  }
+
+  .industries .industryList {
+    max-width: min(50rem, 56vw);
+  }
+}
+
+/* The same small gap between tags and between rows. */
 .industryList {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: 2px;
 }
 
 .industryChip {
+  display: block; /* its padding counts towards the row, so the rows keep the gap */
+  line-height: 1.2;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   padding: 0.65rem 1.25rem;

@@ -5,12 +5,15 @@ import { RevealGroup } from "@/components/motion/RevealGroup";
 import { SwiftUpText } from "@/components/motion/SwiftUpText";
 import Link from "next/link";
 import type { SiteContent } from "@/lib/content";
+import type { LanguageGroup } from "@/lib/mega-menu";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import styles from "./Footer.module.css";
 
 type FooterProps = {
   locale: string;
-  languageSwitcher: SiteContent["common"]["languageSwitcher"];
+  /** Name of the language menu, and its columns (the header's). */
+  languageTitle: string;
+  languages: LanguageGroup[];
   footer: SiteContent["footer"];
   org: SiteContent["org"];
 };
@@ -27,7 +30,7 @@ const SOCIAL_LINKS: {
   { key: "youtube", label: "YouTube", icon: "/brand/social/youtube.svg" },
 ];
 
-export function Footer({ locale, footer, org, languageSwitcher }: FooterProps) {
+export function Footer({ locale, footer, org, languageTitle, languages }: FooterProps) {
   const localePrefix = `/${locale}`;
   const year = new Date().getFullYear();
 
@@ -112,9 +115,7 @@ export function Footer({ locale, footer, org, languageSwitcher }: FooterProps) {
               &copy; {year} {org.legalName}. {footer.legal}
             </span>
           </FadeIn>
-          <FadeIn as="span" whenVisible delay={0.1} className={styles.lang}>
-            <LanguageSwitcher locale={locale} placement="up" copy={languageSwitcher} />
-          </FadeIn>
+          <LanguageSwitcher locale={locale} title={languageTitle} languages={languages} />
         </div>
       </div>
     </footer>

@@ -21,13 +21,14 @@ export default async function SiteLayout({
 }) {
   const { locale } = await params;
   const site = getSiteContent(locale);
+  const languages = getLanguageMenu(locale);
 
   return (
     <>
       <a href="#main" className="visually-hidden">
         {site.common.skipToContent}
       </a>
-      <Header locale={locale} nav={site.nav.primary} cta={site.nav.cta} common={site.common} mega={getMegaMenus(locale)} languages={getLanguageMenu(locale)} />
+      <Header locale={locale} nav={site.nav.primary} cta={site.nav.cta} common={site.common} mega={getMegaMenus(locale)} languages={languages} />
       <main id="main" className={styles.main}>{children}</main>
       <ChatWidget
         locale={locale}
@@ -35,7 +36,7 @@ export default async function SiteLayout({
         form={site.forms.contact}
         aiPolicyHref={isCompanyPagePublished(locale, "ai") ? `/${locale}/about/ai` : null}
       />
-      <Footer locale={locale} footer={site.footer} org={site.org} languageSwitcher={site.common.languageSwitcher} />
+      <Footer locale={locale} footer={site.footer} org={site.org} languageTitle={site.common.languageSwitcher.title} languages={languages} />
     </>
   );
 }

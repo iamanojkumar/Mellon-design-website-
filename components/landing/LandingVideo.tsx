@@ -132,6 +132,7 @@ export function LandingVideo({
   return (
     <section
       className={overlap ? `${styles.section} ${styles.overlap}` : styles.section}
+      data-flat={overlap ? "" : undefined}
       aria-labelledby={video.heading ? "landing-video-heading" : undefined}
       aria-label={video.heading ? undefined : video.title}
     >

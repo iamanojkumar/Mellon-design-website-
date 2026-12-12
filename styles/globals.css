@@ -102,6 +102,30 @@ svg {
   max-width: 100%;
 }
 
+/* Sections as stacked sheets: every section after a page's first has rounded top corners and
+   lies over the end of the one above, whose background shows behind the corners. Applies to
+   the direct children of <main id="main"> (site, landing and legal pages). The section above
+   gets an empty strip of its own background to be covered (a transparent bottom border, which
+   the background paints under), so no padding changes and no content is covered. Class styles
+   win over all of this: a section only sets its background. `data-flat` opts a section out. */
+:where(#main) > :where(section, article):has(~ section) {
+  border-bottom: var(--sheet) solid transparent;
+}
+
+:where(#main) > :where(section, article):has(+ [data-flat]) {
+  border-bottom: 0;
+}
+
+:where(#main) > :where(section, article) ~ section:not([data-flat]) {
+  position: relative;
+  margin-top: calc(-1 * var(--sheet));
+  border-radius: var(--sheet) var(--sheet) 0 0;
+}
+
+:where(#main > :where(section, article) ~ section:not([data-flat])) {
+  background-color: var(--color-bg);
+}
+
 button {
   font: inherit;
   color: inherit;

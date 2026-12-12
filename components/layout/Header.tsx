@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import "flag-icons/css/flag-icons.min.css";
 import type { SiteContent } from "@/lib/content";
 import { AnimatedLogo } from "@/components/brand/AnimatedLogo";
 import { Cta } from "@/components/cta/Cta";
 import { FadeIn } from "@/components/motion/HeroSequence";
 import { LanguageIcon } from "@/components/layout/LanguageIcon";
+import { LanguageLink, WIDE_GROUP_MIN } from "@/components/layout/LanguageLink";
 import { NavSlideLink } from "@/components/layout/NavSlideLink";
 import { getLocaleConfig } from "@/lib/locale";
-import { localeHref, readPageLocales } from "@/lib/locale-links";
+import { readPageLocales } from "@/lib/locale-links";
 import type { LanguageGroup, MegaMenus } from "@/lib/mega-menu";
 import styles from "./Header.module.css";
 
@@ -34,9 +34,6 @@ const DESKTOP = "(min-width: 900px)";
 /** Milliseconds the mega-menu stays open after the pointer leaves it. */
 const MEGA_CLOSE_DELAY = 150;
 const MENU_CLOSE_MS = 500; // .sheet's clip-path transition
-
-/** A mega-menu category with more entries than this spans two columns. */
-const WIDE_GROUP_MIN = 5;
 
 /** Key of the language panel, beside the nav hrefs that key the others. */
 const LANGUAGE = "language";
@@ -280,21 +277,13 @@ export function Header({ locale, nav, cta, common, mega = {}, languages }: Heade
 
   /** One locale's link, for the bar's panel and the menu's. */
   const languageLink = (item: LanguageGroup["items"][number], className: string) => (
-    // A locale change swaps <html lang>, fonts and market theme, so load the new locale as a
-    // fresh document (no curtain, no in-place remount of the whole tree).
-    <a
-      href={localeHref(item.code, { locale, pathname, pageLocales: pageLocales ?? null })}
-      hrefLang={item.code}
-      lang={item.code}
+    <LanguageLink
+      item={item}
+      locale={locale}
+      pathname={pathname}
+      pageLocales={pageLocales ?? null}
       className={className}
-      aria-current={item.code === locale ? "true" : undefined}
-      data-no-transition
-    >
-      <span className={styles.languageName}>
-        <span className={`fi fi-${item.market.toLowerCase()} ${styles.flag}`} aria-hidden="true" />
-        {item.country}
-      </span>
-    </a>
+    />
   );
 
   return (
